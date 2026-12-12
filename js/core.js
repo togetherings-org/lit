@@ -7,7 +7,7 @@
     lessons/NN/<language>.json  the lesson's edition in that language: the introduction page, the keys
                                 taught, the advice and the practice sentences
     lang/<language>.json        the wording on screen and the finger names (read with EduGame.t)
-  The EduGame Kit's helper picks the language, and finds the nearest file of each: a UK English learner (en-GB)
+  The Edugame Kit's helper picks the language, and finds the nearest file of each: a UK English learner (en-GB)
   gets keyboards/en-GB.json and, while there's no lessons/NN/en-GB.json, the English edition lessons/NN/en.json.
 */
 var TT = {

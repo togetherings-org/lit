@@ -243,7 +243,7 @@ kbd.keycap { display: inline-block; min-width: 1.6em; padding: 0 .35em; border: 
 .side-image.result { float: none; margin: 0; width: min(100%, 9rem); }
 .figure, #page-results .buttons { clear: both; }
 
-/* The Options panel is the EduGame Kit's (edugame.js); the header above is its header, in LIT's colours. */
+/* The Options panel is the Edugame Kit's (edugame.js); the header above is its header, in LIT's colours. */
 
 #capture { position: absolute; left: 0; top: 0; width: 1px; height: 1px; opacity: 0; }
 

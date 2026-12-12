@@ -1,5 +1,5 @@
 """
-Play steps for EduGame Kit's real-Kolibri test (the "Real Kolibri" job in
+Play steps for Edugame Kit's real-Kolibri test (the "Real Kolibri" job in
 .github/workflows/build.yml; on your own computer: edugame kolibri-test .).
 
 The kit sets up a throwaway Kolibri, adds the first lesson's zip to a channel and opens it in

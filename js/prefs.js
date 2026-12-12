@@ -1,7 +1,7 @@
 /*
   prefs.js - the hands' skin tone, one of the learner's choices in the Options panel.
 
-  The Options button and panel are the EduGame Kit's (edugame.js): Appearance (light, dark or auto) and Language
+  The Options button and panel are the Edugame Kit's (edugame.js): Appearance (light, dark or auto) and Language
   come with it, and this file adds the skin tone. The choice is kept with the learner's save, so it follows them.
   Defaults come from config.js (skinTone, skinTones); the names are words in lang/ (skin.light, skin.dark ...).
   The tone is applied by changing CSS variables, so it shows straight away, even while the panel is open.

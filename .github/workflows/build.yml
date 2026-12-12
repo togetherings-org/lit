@@ -1,11 +1,11 @@
-# Checks every lesson and builds the zips, on every pull request and every change to main. The steps are EduGame Kit's
+# Checks every lesson and builds the zips, on every pull request and every change to main. The steps are Edugame Kit's
 # (its game.yml workflow), at the kit release named after "@": Dependabot (.github/dependabot.yml) opens a
 # pull request here when a new kit release comes out, and these checks run on it.
 #
 #   * Every push: the zips are in the run's "Artifacts" (Actions tab > the run > game-zips), so you can try
 #     them without installing anything. Kit / Browser plays every lesson and language on the kit's test page;
 #     Kit / Real Kolibri plays lesson 1 in a real Kolibri (tests/kolibri_play.py), or the lessons a pull request
-#     changes when it changes only those; Kit / Games page plays lesson 1 on the Kolibri Games games page.
+#     changes when it changes only those; Kit / Games page plays lesson 1 on the Edugame Hub games page.
 #   * A pull request that changes only documents (*.md, docs/ ...) skips the slow checks.
 #   * Publish a release (Releases > Draft a new release, with a tag like v0.24.0 that matches "version" in
 #     edugame.json): a few bundles are attached to it (release-bundles), each a zip of the lesson zips:
@@ -31,7 +31,7 @@ permissions:
 jobs:
   kit:
     name: Kit
-    uses: togetherings/edugame-kit/.github/workflows/game.yml@v0.5.1
+    uses: togetherings/edugame-kit/.github/workflows/game.yml@v0.6.1
     with:
       # LIT's own check: a sentence using an untaught key, a key with no finger ... fails the build
       tests: node tests/check_lessons.js && node tests/engine_test.js
@@ -44,7 +44,7 @@ jobs:
       release-bundles: true
       # Every lesson is the same game with other words, so playing the first in Kolibri is enough
       kolibri-packages: 1
-      # Lesson 1 on the Kolibri Games games page too, with the same play steps
+      # Lesson 1 on the Edugame Hub games page too, with the same play steps
       games-page: true
 
   # The name the "Protect main" ruleset asks for (see docs/platforms/GITHUB_PAGES.md in the kit): it passes only

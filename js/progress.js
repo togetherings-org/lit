@@ -1,10 +1,10 @@
 /*
-  progress.js - the learner's best result in this lesson, kept by the EduGame Kit's helper (edugame.js).
+  progress.js - the learner's best result in this lesson, kept by the Edugame Kit's helper (edugame.js).
 
   Each lesson edition has its own scoreboard ("board"): its id, like "en-01" or "fr-01" (lessons/NN/<language>.json).
   For each board the helper keeps the BEST passed attempt: the highest accuracy, then the highest speed
-  (edugame.json: scoring). It saves it with the learner: in Kolibri (SCORM suspend_data), on the Kolibri Games
-  games page, or in this browser. Kolibri Games shows scoreboards from it.
+  (edugame.json: scoring). It saves it with the learner: in Kolibri (SCORM suspend_data), on the Edugame Hub
+  games page, or in this browser. Edugame Hub shows scoreboards from it.
 
   WHAT IS SENT TO KOLIBRI (and what is deliberately NOT): when an attempt reaches the pass marks (config.js), the
   status "passed". NO SCORE IS EVER SENT: Kolibri reads a SCORM score as "percent completed", so it would not mark

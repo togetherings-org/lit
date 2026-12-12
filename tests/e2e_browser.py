@@ -1,5 +1,5 @@
 """
-Plays every lesson in Chromium on the EduGame Kit's test page (as a learning system, like Kolibri), in each
+Plays every lesson in Chromium on the Edugame Kit's test page (as a learning system, like Kolibri), in each
 language: Page 1 -> 2 -> 3, types every sentence, and checks that
 
   * the lesson ends as passed, the learning system gets "passed" and no score, and the result is kept on
@@ -12,7 +12,7 @@ lesson's result on the menu, Next lesson, the header's Lessons link, and Options
 
     python -m tests.e2e_browser [--screenshots DIR]
 
-Needs EduGame Kit (pip install git+https://github.com/togetherings/edugame-kit) and Playwright.
+Needs Edugame Kit (pip install git+https://github.com/togetherings/edugame-kit) and Playwright.
 """
 import argparse
 import json
@@ -166,6 +166,11 @@ def play(page, game, lesson, slips=False):
     """Plays the lesson. With slips, the first sentence has two (a missed letter and a swap): each must count as
     one mistake and be marked, and the sentence must end at its last letter, with no extra key."""
     game.locator("#startBtn").click()
+    if slips:
+        # The kit's list of keys, opened and closed again first: typing must still reach the lesson (before kit
+        # 0.6.1 the closed list stayed on the page, hidden, and LIT ignored the keyboard).
+        game.locator("html").evaluate("() => { EduGame.openKeys(); EduGame.closeKeys(); }")
+        assert not game.locator("html").evaluate("() => EduGame.panelOpen()"), "no panel open after closing the list"
     total = int(re.search(r"(\d+)\D*$", game.locator("#progressText").inner_text()).group(1))
     for n in range(total):
         game.locator("#progressText:has-text('%d')" % (n + 1)).wait_for()
@@ -196,7 +201,7 @@ def intro(ed):
 def open_test_page(page, base, code, mode="scorm"):
     """The kit's test page with a fresh game in language `code` (and `mode`, unless None), once the test page has
     settled: each of its controls reopens the game, "Delete the save" only after it has closed, so a click straight
-    after could land in a page on its way out (<body data-game="open">, EduGame Kit 0.4.0)."""
+    after could land in a page on its way out (<body data-game="open">, Edugame Kit 0.4.0)."""
     page.goto(base)
     page.locator("#game").wait_for()
     page.locator("#reset").click()

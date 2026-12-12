@@ -23,7 +23,7 @@ TT.config = {
                                // (How many sentences are picked is set per list in the lesson file.)
 
   // ---------- APPEARANCE ----------
-  // Light, dark or auto, and the language, are the EduGame Kit's Options (edugame.json "options" sets the
+  // Light, dark or auto, and the language, are the Edugame Kit's Options (edugame.json "options" sets the
   // appearance a learner starts with). The skin tone of the hands is LIT's own option in the same panel; the
   // learner's choice is kept with their save and wins over this default.
   skinTone: "dark",            // which skin tone the hands start with: one of the ids below

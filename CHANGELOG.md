@@ -1,7 +1,7 @@
 # Changelog
 
 LIT used three-digit version numbers up to 022. From 0.23.0 it uses `major.minor.patch`, like the other games made
-with EduGame Kit.
+with Edugame Kit.
 
 ## 0.26.0
 
@@ -52,6 +52,10 @@ with EduGame Kit.
 - **Colours that are easier to see:** a darker red for mistakes (behind white letters, and for red words and marks:
   4.5:1 or more), darker letters on the keys not taught yet (they stay grey), and a lighter swap mark (⇄) in the
   dark theme. Checked in the browser on every page of a lesson and the menu, in both themes.
+- **Typing works again after the list of keys (⌨) or About has been open.** Those panels used to stay on the page,
+  hidden, after closing, so LIT thought a panel was still open and ignored the keyboard. With Edugame Kit 0.6.1 they
+  close properly, and LIT asks the kit whether a panel is open (`EduGame.panelOpen()`).
+- Made with Edugame Kit 0.6.1 (was 0.5.1). Kolibri Games is now Edugame Hub: the links and names say so.
 
 ## 0.25.0
 

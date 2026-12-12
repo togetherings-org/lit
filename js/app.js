@@ -6,7 +6,7 @@
     prefs.js    -> the hands' skin tone (an option in the kit's Options panel)
     engine.js   -> counts right/wrong keys, speed and the timer
     hands.js    -> the two hand pictures
-    progress.js -> remembers the result (through the EduGame Kit's helper)
+    progress.js -> remembers the result (through the Edugame Kit's helper)
   Pages:  1 introduction  ->  2 new keys  ->  3 practice  ->  4 results
   (Page 1 is the lesson's "intro": anything that doesn't fit on Page 2; a lesson without it starts at Page 2.)
   The Options button is in the kit's header at the top of the page; its panel lays over any page.
@@ -787,8 +787,9 @@
   }
 
   // A plain character from the keyboard (not already combined by the system): dead keys are handled here.
-  // While the Options panel is open over the page, typing is for the panel, not the lesson.
-  function optionsOpen() { return !!document.querySelector(".eg-overlay"); }
+  // While one of the kit's panels is open over the page (Options, the list of keys, About), typing is for the panel,
+  // not the lesson.
+  function optionsOpen() { return EduGame.panelOpen(); }
 
   function receiveTyped(ch) {
     if (!session || session.finished || locked || optionsOpen()) { return; }
@@ -959,7 +960,7 @@
   document.addEventListener("click", function () { if (practiceVisible() && !optionsOpen()) { capture.focus(); } });
 
   // ---------------------------------------------------------------- another language (Options)
-  // The Options button and panel are the EduGame Kit's (appearance, language, and the skin tone from prefs.js).
+  // The Options button and panel are the Edugame Kit's (appearance, language, and the skin tone from prefs.js).
   // A new language means another keyboard and another edition of the lesson: they are loaded, and the page the
   // learner was on is drawn again in the new language (an attempt in progress is stopped: back to Page 2).
   function currentPage() {

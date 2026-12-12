@@ -1,6 +1,6 @@
 # Notes for working on this repository
 
-- LIT (Lessons In Typing) is a **Scored Game** made with EduGame Kit (github.com/togetherings/edugame-kit): plain
+- LIT (Lessons In Typing) is a **Scored Game** made with Edugame Kit (github.com/togetherings/edugame-kit): plain
   JavaScript at the top of the repository, built as **one zip per lesson** (`packages` in `edugame.json`), with a
   scoreboard per lesson and language (`<language>-NN`, like `en-03`) and a menu page for the website (`menu.html`).
 - Lessons are in `lessons/NN/<edition>.json`; keyboards in `keyboards/`. A sentence may only use keys taught so far:
@@ -13,6 +13,6 @@
   without a tap. LIT saves each finished attempt.
 - Every update: bump `version` in `edugame.json` (or add to the unreleased one) and the CHANGELOG, then run
   `node tests/check_lessons.js`, `node tests/engine_test.js`, `edugame check .` and `python -m tests.e2e_browser`.
-  GitHub also plays lesson 1 in a real Kolibri and on the Kolibri Games games page (`tests/kolibri_play.py`).
+  GitHub also plays lesson 1 in a real Kolibri and on the Edugame Hub games page (`tests/kolibri_play.py`).
 - Changes reach `main` through pull requests only; the owner merges and publishes releases (tag `vX.Y.Z`). LIT 1.0.0
   is planned once the planned lessons are done.

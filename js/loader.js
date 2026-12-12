@@ -2,7 +2,7 @@
   loader.js - finds this zip's lesson and the learner's language, loads the keyboard and the lesson for them,
   then starts the program (js/app.js).
 
-  The EduGame Kit's helper (edugame.js) does the choosing:
+  The Edugame Kit's helper (edugame.js) does the choosing:
     - which lesson: EduGame.config.package.config.lesson ("01"), set per package in edugame.json
     - which language: the learner's choice in Options, then Kolibri's, the browser's, the default
   and the loading: EduGame.loadLanguage("lessons/01", {merge: false}) gives the nearest edition of the lesson

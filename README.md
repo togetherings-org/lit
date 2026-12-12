@@ -5,7 +5,7 @@
 A touch-typing tutor for the [Kolibri](https://learningequality.org/kolibri/) offline learning platform, in several
 languages and keyboard layouts. Each lesson is an HTML5 app packaged as **one zip** (`index.html` at its root) that
 you upload to a channel in Kolibri Studio as an HTML5 app. It is a Scored Game made with
-[EduGame Kit](https://github.com/togetherings/edugame-kit), so the [Kolibri Games](https://github.com/togetherings/kolibri-games)
+[Edugame Kit](https://github.com/togetherings/edugame-kit), so the [Edugame Hub](https://github.com/togetherings/edugame-hub)
 plugin can show scoreboards for it. Plain HTML, CSS and JavaScript: no frameworks, no network access, so it loads
 quickly and works offline.
 
@@ -40,11 +40,11 @@ for 9-12, 10 for 13, 15 and 16; lesson 14 needs 100% accuracy; reviews #1-#4: 10
   other learning systems, since they need one zip per lesson to record each lesson as passed. Every push's zips are also in the Build run's Artifacts (game-zips).
 * **Live site** (GitHub Pages): [togetherings.github.io/lit](https://togetherings.github.io/lit/) - the menu and every
   lesson in each language, to try or share a link. Nothing is reported to a coach there, and progress is kept in the browser only.
-* Or build them yourself with [EduGame Kit](https://github.com/togetherings/edugame-kit) (see below).
+* Or build them yourself with [Edugame Kit](https://github.com/togetherings/edugame-kit) (see below).
 
 ## Repository layout
 
-LIT is a Scored Game made with EduGame Kit. Three kinds of material, each in its own place: **words** in `lang/`,
+LIT is a Scored Game made with Edugame Kit. Three kinds of material, each in its own place: **words** in `lang/`,
 **content** (keyboards and lessons) in `keyboards/` and `lessons/`, and **settings** in `config.js` and `edugame.json`.
 
 ```
@@ -63,7 +63,7 @@ tests/                     check_lessons.js and engine_test.js (no browser neede
                            lesson and language),
                            kolibri_play.py (play steps for the kit's real-Kolibri test)
 .github/workflows/         checks and builds on every push; attaches the zips to a release; publishes the site
-.github/dependabot.yml     a pull request here for each EduGame Kit release (and for the GitHub actions)
+.github/dependabot.yml     a pull request here for each Edugame Kit release (and for the GitHub actions)
 ```
 
 A *language* is a code: `en` (English, US keyboard), `en-GB` (English, UK keyboard), `fr` (French, AZERTY) and `es-la`
@@ -73,7 +73,7 @@ A *language* is a code: `en` (English, US keyboard), `en-GB` (English, UK keyboa
 
 **Gallium** (`en-gallium`, English on the Gallium layout) is a keyboard with lessons of its own: `lessons/g01` to
 `g12` and reviews `gr1` to `gr3` (`en-gallium.json`), packages `gallium-01` ... and `gallium-review-1` ... in `edugame.json`, listed for `en-gallium` only. The other
-lessons leave it out, as `separate_languages` in `edugame.json` (EduGame Kit 0.3.12) says. So it has only its own
+lessons leave it out, as `separate_languages` in `edugame.json` (Edugame Kit 0.3.12) says. So it has only its own
 bundle (`lit-en-gallium-...zip`, never in `lit-all-languages`) and its own menu on the website (`/en-gallium/`), and
 the menu never suggests it for the other lessons, or the other way round. Its keyboard (`keyboards/en-gallium.json`) is drawn split, with the keys in straight columns: the
 Colstag letters from [Gallium](https://github.com/GalileoBlues/Gallium), and the other keys where a US keyboard has
@@ -84,13 +84,13 @@ anything that doesn't fit on Page 2, like lesson 1's "what is touch typing?" or 
 leave it out and the lesson starts at the new keys), Page 2 (`title`, `advice`,
 the keys) and the sentences.
 
-The **Options** button is EduGame Kit's, in the header at the top of the page: Appearance (light, dark or auto),
+The **Options** button is Edugame Kit's, in the header at the top of the page: Appearance (light, dark or auto),
 Language, and LIT's own choice, the hands' skin tone. The appearance is kept on the device; the language and skin tone
 are kept with the learner, so they follow them in Kolibri.
 
 ## Building
 
-Install EduGame Kit (`pip install git+https://github.com/togetherings/edugame-kit.git`), then:
+Install Edugame Kit (`pip install git+https://github.com/togetherings/edugame-kit.git`), then:
 
 ```
 edugame preview .                          play it in the kit's test page (as Kolibri, or as a website)
@@ -135,7 +135,7 @@ RACHEL, the standalone copy, and LIT's code, with LIT's own wording in `lang/` (
 
 ## Kit updates
 
-The workflows call EduGame Kit's own (`game.yml` and `game-pages.yml`, at a kit release like `@v0.3.4`). When the kit
+The workflows call Edugame Kit's own (`game.yml` and `game-pages.yml`, at a kit release like `@v0.3.4`). When the kit
 has a new release, Dependabot opens a pull request here moving them on, and the checks run on it with the new kit:
 merge it when **Checks passed** passes, after reading the release's **What games need to do**. See the kit's
 `docs/UPDATING.md`.
@@ -211,8 +211,8 @@ to pick at random each attempt; `0` = unused) and the `sentences`. An attempt ty
 
 When the pass marks are reached the SCORM 1.2 status `passed` is sent (Kolibri currently ignores `completed`). **No
 score is ever sent**: Kolibri reads a score as "percent completed" and would not finish the lesson unless accuracy
-reached 100%. EduGame Kit's helper keeps the best passed result (accuracy, then speed) for each edition's board
-(`en-01`, `fr-01` ...) in SCORM `suspend_data`, so it follows the learner across devices, and the Kolibri Games plugin
+reached 100%. Edugame Kit's helper keeps the best passed result (accuracy, then speed) for each edition's board
+(`en-01`, `fr-01` ...) in SCORM `suspend_data`, so it follows the learner across devices, and Edugame Hub
 shows scoreboards from it.
 
 ## Testing
@@ -221,7 +221,7 @@ shows scoreboards from it.
 node tests/check_lessons.js        lesson checks, no browser needed (this also runs in the workflow)
 node tests/engine_test.js          how mistakes, accuracy and speed are counted (this also runs in the workflow)
 python3 -m tests.e2e_browser       plays every lesson in every language in Chromium, then the website and its standalone
-                                   copy (needs EduGame Kit and Playwright)
+                                   copy (needs Edugame Kit and Playwright)
 edugame kolibri-test .             plays every lesson in a throwaway real Kolibri (--packages 1: only lesson 1, as the
                                    workflow does; needs kolibri and Playwright)
 ```

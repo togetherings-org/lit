@@ -1,7 +1,7 @@
 /*
   menu.js - the menu of lessons (menu.html), on the website and in the standalone copy.
 
-  EduGame.site() (the EduGame Kit) lists the lessons in this page's language, each with its title, description,
+  EduGame.site() (the Edugame Kit) lists the lessons in this page's language, each with its title, description,
   address and config (config.lesson: "03"). Each lesson is one button: the whole oval opens it. A passed lesson shows a
   tick and its best result; the first lesson not passed yet is highlighted as the next one. Every lesson stays open.
   A review (config.review) has a star for its number, and takes a whole row, under the lessons it covers.
