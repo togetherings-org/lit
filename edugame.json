@@ -8,7 +8,7 @@
   "color": "#1c3557",
   "options": { "theme": "auto" },
   "content": ["keyboards", "lessons"],
-  "exclude": ["art/*", "tools/*", "tests/*", "README.md", "CHANGELOG.md", "CLAUDE.md", "site/*", "_site/*"],
+  "exclude": ["art/*", "tools/*", "tests/*", "README.md", "ACCESSIBILITY.md", "CHANGELOG.md", "CLAUDE.md", "site/*", "_site/*"],
   "scoring": {
     "fields": [
       { "key": "acc", "label": "score.accuracy", "unit": "%", "order": "desc", "min": 0, "max": 100, "total": "average" },
@@ -317,5 +317,6 @@
     }
   ],
   "authors": ["Togetherings"],
-  "license": "MIT"
+  "license": "MIT",
+  "catalogue": {"category": "lesson", "kolibri": {"categories": ["digital_literacy"], "activities": ["practice"]}, "themes": ["computers"], "players": "solo"}
 }

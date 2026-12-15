@@ -42,6 +42,11 @@ for 9-12, 10 for 13, 15 and 16; lesson 14 needs 100% accuracy; reviews #1-#4: 10
   lesson in each language, to try or share a link. Nothing is reported to a coach there, and progress is kept in the browser only.
 * Or build them yourself with [Edugame Kit](https://github.com/togetherings-org/edugame-kit) (see below).
 
+## Accessibility
+
+[ACCESSIBILITY.md](ACCESSIBILITY.md) says what it does so that everyone can play it (the keyboard, screen
+readers, colour, text size, motion, and touch), and what it doesn't do yet.
+
 ## Repository layout
 
 LIT is a Scored Game made with Edugame Kit. Three kinds of material, each in its own place: **words** in `lang/`,
