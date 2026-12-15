@@ -12,7 +12,7 @@ lesson's result on the menu, Next lesson, the header's Lessons link, and Options
 
     python -m tests.e2e_browser [--screenshots DIR]
 
-Needs Edugame Kit (pip install git+https://github.com/togetherings/edugame-kit) and Playwright.
+Needs Edugame Kit (pip install git+https://github.com/togetherings-org/edugame-kit) and Playwright.
 """
 import argparse
 import json
@@ -311,7 +311,7 @@ def check_site(browser, shots):
     from edugame import pages
 
     work = tempfile.mkdtemp(prefix="lit-site-")
-    pages.build_pages(GAME, os.path.join(work, "lit"), repo="togetherings/lit")
+    pages.build_pages(GAME, os.path.join(work, "lit"), repo="togetherings-org/lit")
     server, base = serve_folder(work)
     try:
         context = browser.new_context(locale="en-US", viewport={"width": 1000, "height": 800})

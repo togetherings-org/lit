@@ -12,4 +12,4 @@ updates:
       # Other actions together in one pull request; the kit in its own, with its release notes.
       actions:
         patterns: ["*"]
-        exclude-patterns: ["togetherings/edugame-kit*"]
+        exclude-patterns: ["togetherings-org/edugame-kit*"]

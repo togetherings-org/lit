@@ -1,6 +1,6 @@
 # Notes for working on this repository
 
-- LIT (Lessons In Typing) is a **Scored Game** made with Edugame Kit (github.com/togetherings/edugame-kit): plain
+- LIT (Lessons In Typing) is a **Scored Game** made with Edugame Kit (github.com/togetherings-org/edugame-kit): plain
   JavaScript at the top of the repository, built as **one zip per lesson** (`packages` in `edugame.json`), with a
   scoreboard per lesson and language (`<language>-NN`, like `en-03`) and a menu page for the website (`menu.html`).
 - Lessons are in `lessons/NN/<edition>.json`; keyboards in `keyboards/`. A sentence may only use keys taught so far:
