@@ -17,5 +17,8 @@
 - Every update: add to the CHANGELOG, then run
   `node tests/check_lessons.js`, `node tests/engine_test.js`, `edugame check .` and `python -m tests.e2e_browser`.
   GitHub also plays lesson 1 in a real Kolibri and on the Edugame Hub games page (`tests/kolibri_play.py`).
+- **ACCESSIBILITY.md** says what the game does for the keyboard, screen readers, colour, text size, motion, and
+  touch, and its known gaps. Keep it true: when a change adds or breaks one of these, update it in the same
+  pull request.
 - Changes reach `main` through pull requests only; the owner merges and publishes releases (tag `vX.Y.Z`). LIT 1.0.0
   is planned once the planned lessons are done.
