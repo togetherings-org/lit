@@ -31,7 +31,7 @@ permissions:
 jobs:
   kit:
     name: Kit
-    uses: togetherings-org/edugame-kit/.github/workflows/game.yml@v0.6.1
+    uses: togetherings-org/edugame-kit/.github/workflows/game.yml@v0.6.3
     with:
       # LIT's own check: a sentence using an untaught key, a key with no finger ... fails the build
       tests: node tests/check_lessons.js && node tests/engine_test.js
