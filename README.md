@@ -1,17 +1,17 @@
 # LIT: Lessons In Typing
 
-**[Play it](https://togetherings.github.io/lit/)** · [Download LIT](https://github.com/togetherings/lit/releases/latest)
+**[Play it](https://faya.togetherings.org/lit/)** · [Download LIT](https://github.com/togetherings-org/lit/releases/latest)
 
 A touch-typing tutor for the [Kolibri](https://learningequality.org/kolibri/) offline learning platform, in several
 languages and keyboard layouts. Each lesson is an HTML5 app packaged as **one zip** (`index.html` at its root) that
 you upload to a channel in Kolibri Studio as an HTML5 app. It is a Scored Game made with
-[Edugame Kit](https://github.com/togetherings/edugame-kit), so the [Edugame Hub](https://github.com/togetherings/edugame-hub)
+[Edugame Kit](https://github.com/togetherings-org/edugame-kit), so the [Edugame Hub](https://github.com/togetherings-org/edugame-hub)
 plugin can show scoreboards for it. Plain HTML, CSS and JavaScript: no frameworks, no network access, so it loads
 quickly and works offline.
 
-**[▶ Try LIT in your browser: togetherings.github.io/lit](https://togetherings.github.io/lit/)**: every lesson, in
+**[▶ Try LIT in your browser: faya.togetherings.org/lit](https://faya.togetherings.org/lit/)**: every lesson, in
 each of its languages and keyboards, from a menu. Each lesson has its own address, like
-`togetherings.github.io/lit/en/lesson-03/` (`en-gb` for the UK keyboard, `fr`, `es-la`; the Gallium lessons are at
+`faya.togetherings.org/lit/en/lesson-03/` (`en-gb` for the UK keyboard, `fr`, `es-la`; the Gallium lessons are at
 `en-gallium/gallium-01/` ...). Progress is kept in your
 browser only.
 
@@ -38,9 +38,9 @@ for 9-12, 10 for 13, 15 and 16; lesson 14 needs 100% accuracy; reviews #1-#4: 10
   Each bundle's `README.txt` lists its lessons. There is also **`lit-standalone-0.26.0.zip`**: every lesson with the
   menu, to use on its own without Kolibri or the internet (unzip it and open `index.html`). It isn't for Kolibri or
   other learning systems, since they need one zip per lesson to record each lesson as passed. Every push's zips are also in the Build run's Artifacts (game-zips).
-* **Live site** (GitHub Pages): [togetherings.github.io/lit](https://togetherings.github.io/lit/) - the menu and every
+* **Live site** (GitHub Pages): [faya.togetherings.org/lit](https://faya.togetherings.org/lit/) - the menu and every
   lesson in each language, to try or share a link. Nothing is reported to a coach there, and progress is kept in the browser only.
-* Or build them yourself with [Edugame Kit](https://github.com/togetherings/edugame-kit) (see below).
+* Or build them yourself with [Edugame Kit](https://github.com/togetherings-org/edugame-kit) (see below).
 
 ## Repository layout
 
@@ -90,7 +90,7 @@ are kept with the learner, so they follow them in Kolibri.
 
 ## Building
 
-Install Edugame Kit (`pip install git+https://github.com/togetherings/edugame-kit.git`), then:
+Install Edugame Kit (`pip install git+https://github.com/togetherings-org/edugame-kit.git`), then:
 
 ```
 edugame preview .                          play it in the kit's test page (as Kolibri, or as a website)
@@ -119,10 +119,10 @@ The site is made from `menu.html` and `js/menu.js` (`"pages": {"menu": ...}` in 
 zip):
 
 ```
-togetherings.github.io/lit/                  the menu in the visitor's language (the last one chosen, or the browser's)
-togetherings.github.io/lit/en/               the menu in English: every lesson as one button
-togetherings.github.io/lit/en/lesson-03/     lesson 3, English, US keyboard (en-gb: UK keyboard; fr; es-la)
-togetherings.github.io/lit/play/lesson-03/   an old address: goes to the new one
+faya.togetherings.org/lit/                  the menu in the visitor's language (the last one chosen, or the browser's)
+faya.togetherings.org/lit/en/               the menu in English: every lesson as one button
+faya.togetherings.org/lit/en/lesson-03/     lesson 3, English, US keyboard (en-gb: UK keyboard; fr; es-la)
+faya.togetherings.org/lit/play/lesson-03/   an old address: goes to the new one
 ```
 
 The kit adds a *Lessons* button to each lesson's header, and Options (⚙) changes language by going to the same lesson in
