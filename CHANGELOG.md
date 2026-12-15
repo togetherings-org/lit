@@ -56,6 +56,7 @@ with Edugame Kit.
   hidden, after closing, so LIT thought a panel was still open and ignored the keyboard. With Edugame Kit 0.6.1 they
   close properly, and LIT asks the kit whether a panel is open (`EduGame.panelOpen()`).
 - Made with Edugame Kit 0.6.1 (was 0.5.1). Kolibri Games is now Edugame Hub: the links and names say so.
+- Edugame Kit 0.6.5 (was 0.6.1): menus with sections, the kit's fixes, and its addresses after the move to togetherings-org.
 
 ## 0.25.0
 

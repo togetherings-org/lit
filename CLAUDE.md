@@ -11,7 +11,10 @@
   words, active voice, and the Oxford comma in English lists. Names that keep their capitals are in `_names`.
 - Games run in sandboxed frames (Kolibri): no forms that submit, `alert()`, pop-ups or downloads, and no `focus()`
   without a tap. LIT saves each finished attempt.
-- Every update: bump `version` in `edugame.json` (or add to the unreleased one) and the CHANGELOG, then run
+- **The version changes only in the first pull request after a release is published** (check the latest release
+  first), never again before the next release: a significant update bumps the minor number, a smaller one only the
+  patch; later pull requests add to that version's CHANGELOG section.
+- Every update: add to the CHANGELOG, then run
   `node tests/check_lessons.js`, `node tests/engine_test.js`, `edugame check .` and `python -m tests.e2e_browser`.
   GitHub also plays lesson 1 in a real Kolibri and on the Edugame Hub games page (`tests/kolibri_play.py`).
 - Changes reach `main` through pull requests only; the owner merges and publishes releases (tag `vX.Y.Z`). LIT 1.0.0
