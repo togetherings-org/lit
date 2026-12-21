@@ -5,7 +5,7 @@ with Edugame Kit.
 
 ## 0.26.0
 
-- **An icon** (it had none): two keyboard keys, F and J (the home keys found by touch), on Lit's navy square with a lighter edge, in the Edugame house style (Edugame Kit's docs/ICONS.md).
+- **An icon** (it had none): two keyboard keys, L and T (for LIT), on Lit's navy square with a lighter edge, in the Edugame house style (Edugame Kit's docs/ICONS.md).
 - **Reviews after lessons 4, 8 and 12**, in English (en and en-GB): no new keys, the keyboard hidden while typing, and
   a faster pass mark (10, 12 and 15 words a minute; 90% accuracy). Each has 8 sentences in two named parts: review 1
   the home row (3) and E I R U (5); reviews 2 and 3 the latest group's keys (5) and everything so far (3), 20 to pick
