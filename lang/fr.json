@@ -3,7 +3,7 @@
     "name": "Français (clavier AZERTY)",
     "dir": "ltr"
   },
-  "title": "LIT : leçons de frappe",
+  "title": "Dactylo Lit",
   "description": "Apprenez à taper sans regarder, une leçon à la fois.",
   "subtitle": "Leçons de dactylographie",
   "score.accuracy": "Précision",
@@ -14,7 +14,7 @@
   "score.all_lessons": "Toutes les leçons",
   "score.lessons_passed": "Leçons réussies",
   "option.skin": "Couleur de peau des mains",
-  "package.lesson_01": "LIT 1 : touches de départ de la main gauche",
+  "package.lesson_01": "Lit 1 : touches de départ de la main gauche",
   "package.lesson_01_about": "Les touches sous les doigts de la main gauche, et la barre d'espace.",
   "board.en_01": "Leçon 1 (anglais)",
   "board.fr_01": "Leçon 1 (français)",
@@ -89,10 +89,10 @@
   "reviewKeysHeading": "Touches de cette révision",
   "practiseLesson": "leçon {n}",
   "reviewPassed": "Révision terminée ! Bravo.",
-  "kit.get_download": "Téléchargez LIT depuis la {link}. Chaque leçon est un zip, et le même zip fonctionne dans :",
-  "kit.get_code_link": "Le code de LIT",
+  "kit.get_download": "Téléchargez Dactylo Lit depuis la {link}. Chaque leçon est un zip, et le même zip fonctionne dans :",
+  "kit.get_code_link": "Le code de Dactylo Lit",
   "about": [
-    "LIT apprend à taper sans regarder le clavier, chaque doigt sur ses propres touches. Chaque leçon apprend quelques nouvelles touches, avec des images qui montrent où vont les doigts, puis des phrases qui n'utilisent que les touches déjà apprises.",
+    "Dactylo Lit apprend à taper sans regarder le clavier, chaque doigt sur ses propres touches. Chaque leçon apprend quelques nouvelles touches, avec des images qui montrent où vont les doigts, puis des phrases qui n'utilisent que les touches déjà apprises. Lit veut dire « Lessons In Typing » (leçons de frappe).",
     "Vous réussissez une leçon en tapant ses phrases assez vite et sans trop d'erreurs. Des révisions, toutes les quatre leçons, reprennent les touches avec le clavier caché."
   ]
 }

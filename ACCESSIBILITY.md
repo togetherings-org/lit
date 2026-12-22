@@ -1,6 +1,6 @@
 # Accessibility
 
-What LIT does so that everyone can play it, and what it doesn't do yet. If something stops you from playing,
+What Lit Typing does so that everyone can play it, and what it doesn't do yet. If something stops you from playing,
 please [open an issue](../../issues/new/choose) and say what you use (a keyboard, a screen reader, a phone ...):
 we'd like to fix it.
 
@@ -14,7 +14,7 @@ we'd like to fix it.
   inside while they're open (Escape closes them).
 - **The player's language**, chosen in Options.
 
-## What LIT does
+## What Lit Typing does
 
 - **Keyboard:** typing is the whole lesson, on a real keyboard. Menus and buttons work with Tab and Enter.
 - **Colour isn't alone:** each kind of mistake has its own mark as well as its colour (a badge with the key typed, a dashed box for a missed letter, ⇄ for swapped letters, a small tab for an extra one), and the keyboard picture names its keys.

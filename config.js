@@ -24,7 +24,7 @@ TT.config = {
 
   // ---------- APPEARANCE ----------
   // Light, dark or auto, and the language, are the Edugame Kit's Options (edugame.json "options" sets the
-  // appearance a learner starts with). The skin tone of the hands is LIT's own option in the same panel; the
+  // appearance a learner starts with). The skin tone of the hands is Lit Typing's own option in the same panel; the
   // learner's choice is kept with their save and wins over this default.
   skinTone: "dark",            // which skin tone the hands start with: one of the ids below
   skinTones: [                 // the choices in the Options panel (names are in lang/: skin.light, skin.tan ...)

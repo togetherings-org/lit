@@ -1,6 +1,8 @@
-# LIT: Lessons In Typing
+# Lit Typing
 
-**[Play it](https://faya.togetherings.org/lit/)** · [Download LIT](https://github.com/togetherings-org/lit/releases/latest)
+**[Play it](https://faya.togetherings.org/lit/)** · [Download Lit Typing](https://github.com/togetherings-org/lit/releases/latest)
+
+Lit stands for Lessons In Typing (it was called LIT until version 0.26.0).
 
 A touch-typing tutor for the [Kolibri](https://learningequality.org/kolibri/) offline learning platform, in several
 languages and keyboard layouts. Each lesson is an HTML5 app packaged as **one zip** (`index.html` at its root) that
@@ -9,7 +11,7 @@ you upload to a channel in Kolibri Studio as an HTML5 app. It is a Scored Game m
 plugin can show scoreboards for it. Plain HTML, CSS and JavaScript: no frameworks, no network access, so it loads
 quickly and works offline.
 
-**[▶ Try LIT in your browser: faya.togetherings.org/lit](https://faya.togetherings.org/lit/)**: every lesson, in
+**[▶ Try Lit Typing in your browser: faya.togetherings.org/lit](https://faya.togetherings.org/lit/)**: every lesson, in
 each of its languages and keyboards, from a menu. Each lesson has its own address, like
 `faya.togetherings.org/lit/en/lesson-03/` (`en-gb` for the UK keyboard, `fr`, `es-la`; the Gallium lessons are at
 `en-gallium/gallium-01/` ...). Progress is kept in your
@@ -49,7 +51,7 @@ readers, colour, text size, motion, and touch), and what it doesn't do yet.
 
 ## Repository layout
 
-LIT is a Scored Game made with Edugame Kit. Three kinds of material, each in its own place: **words** in `lang/`,
+Lit Typing is a Scored Game made with Edugame Kit. Three kinds of material, each in its own place: **words** in `lang/`,
 **content** (keyboards and lessons) in `keyboards/` and `lessons/`, and **settings** in `config.js` and `edugame.json`.
 
 ```
@@ -90,7 +92,7 @@ leave it out and the lesson starts at the new keys), Page 2 (`title`, `advice`,
 the keys) and the sentences.
 
 The **Options** button is Edugame Kit's, in the header at the top of the page: Appearance (light, dark or auto),
-Language, and LIT's own choice, the hands' skin tone. The appearance is kept on the device; the language and skin tone
+Language, and Lit Typing's own choice, the hands' skin tone. The appearance is kept on the device; the language and skin tone
 are kept with the learner, so they follow them in Kolibri.
 
 ## Building
@@ -134,8 +136,8 @@ The kit adds a *Lessons* button to each lesson's header, and Options (⚙) chang
 that language (or that language's menu, if the lesson isn't written in it yet). A passed lesson's results page has
 *Next lesson*. The menu shows each passed lesson's best result and highlights the first lesson not passed yet. It
 finds results by the lesson's board id, which must be `<language>-NN` (`tests/check_lessons.js` checks). Under the
-lessons, **Download LIT** comes from the kit (`<section data-eg="get">`): the latest release, Kolibri, Moodle, and
-RACHEL, the standalone copy, and LIT's code, with LIT's own wording in `lang/` (`kit.get_download`,
+lessons, **Download Lit Typing** comes from the kit (`<section data-eg="get">`): the latest release, Kolibri, Moodle, and
+RACHEL, the standalone copy, and Lit Typing's code, with Lit Typing's own wording in `lang/` (`kit.get_download`,
 `kit.get_code_link`).
 
 ## Kit updates

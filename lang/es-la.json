@@ -3,7 +3,7 @@
     "name": "Español (Latinoamérica)",
     "dir": "ltr"
   },
-  "title": "LIT: lecciones de mecanografía",
+  "title": "Mecanografía Lit",
   "description": "Aprende a escribir al tacto, una lección a la vez.",
   "subtitle": "Lecciones de mecanografía",
   "score.accuracy": "Precisión",
@@ -14,7 +14,7 @@
   "score.all_lessons": "Todas las lecciones",
   "score.lessons_passed": "Lecciones superadas",
   "option.skin": "Color de piel de las manos",
-  "package.lesson_01": "LIT 1: teclas base de la mano izquierda",
+  "package.lesson_01": "Lit 1: teclas base de la mano izquierda",
   "package.lesson_01_about": "Las teclas bajo los dedos de la mano izquierda, y la barra espaciadora.",
   "board.en_01": "Lección 1 (inglés)",
   "board.fr_01": "Lección 1 (francés)",
@@ -89,10 +89,10 @@
   "reviewKeysHeading": "Teclas de este repaso",
   "practiseLesson": "lección {n}",
   "reviewPassed": "¡Repaso completo! Bien hecho.",
-  "kit.get_download": "Descarga LIT desde la {link}. Cada lección es un zip, y el mismo zip funciona en:",
-  "kit.get_code_link": "El código de LIT",
+  "kit.get_download": "Descarga Mecanografía Lit desde la {link}. Cada lección es un zip, y el mismo zip funciona en:",
+  "kit.get_code_link": "El código de Mecanografía Lit",
   "about": [
-    "LIT enseña a escribir sin mirar el teclado, con cada dedo en sus propias teclas. Cada lección enseña algunas teclas nuevas, con imágenes de dónde van los dedos, y luego oraciones que usan solo las teclas aprendidas hasta ahora.",
+    "Mecanografía Lit enseña a escribir sin mirar el teclado, con cada dedo en sus propias teclas. Cada lección enseña algunas teclas nuevas, con imágenes de dónde van los dedos, y luego oraciones que usan solo las teclas aprendidas hasta ahora. Lit viene de «Lessons In Typing» (lecciones de mecanografía).",
     "Completas una lección cuando escribes sus oraciones con suficiente rapidez y precisión. Los repasos, cada cuatro lecciones, vuelven a practicar las teclas con el teclado oculto."
   ]
 }

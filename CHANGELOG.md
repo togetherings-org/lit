@@ -5,6 +5,10 @@ with Edugame Kit.
 
 ## 0.26.0
 
+- **LIT is now Lit Typing** (togetherings-org/plans#19): "Dactylo Lit" in French and "Mecanografía Lit" in Latin
+  American Spanish, the same names as Edugame Kit's. Each lesson is "Lit 3: ...", "Lit Gallium 3: ...", and About says
+  that Lit stands for Lessons In Typing. Ids, saves, scoreboards, the repository, and download file names don't change,
+  so nobody's progress is lost.
 - **An icon** (it had none): two keyboard keys, L and T (for LIT), on Lit's navy square with a lighter edge, in the Edugame house style (Edugame Kit's docs/ICONS.md).
 - **Reviews after lessons 4, 8 and 12**, in English (en and en-GB): no new keys, the keyboard hidden while typing, and
   a faster pass mark (10, 12 and 15 words a minute; 90% accuracy). Each has 8 sentences in two named parts: review 1
