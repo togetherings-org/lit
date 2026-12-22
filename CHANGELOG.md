@@ -59,6 +59,10 @@ with Edugame Kit.
 - Made with Edugame Kit 0.6.1 (was 0.5.1). Kolibri Games is now Edugame Hub: the links and names say so.
 - Edugame Kit 0.6.5 (was 0.6.1): the kit's fixes, and its addresses after the move to togetherings-org.
 - Edugame Kit 0.6.6 (its games page check now opens the game a second time for real). ACCESSIBILITY.md says what LIT does so that everyone can play it, and its known gaps. For the website: a `catalogue` section in edugame.json (a lesson) and a `subtitle` word.
+- Edugame Kit 0.6.7 (was 0.6.6): each zip has a picture of the icon for RACHEL's home page, the website has a tab
+  icon and an icon for phones' home screens, and each release has the icon's sizes in `<game>-<version>-icons.zip` (with a
+  wide picture for Kolibri Studio). The Faya Games website now builds again by itself when the game's site is published
+  (`secrets: inherit` in `pages.yml`).
 
 ## 0.25.0
 
