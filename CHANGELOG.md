@@ -5,6 +5,9 @@ with Edugame Kit.
 
 ## 0.26.0
 
+- **Edugame Kit 0.7.0:** the menu page has the kit's footer, with the page's views on the website, and the header has
+  the icon beside the name and How to play (?) in place of the list of keys.
+
 - **LIT is now Lit Typing** (togetherings-org/plans#19): "Dactylo Lit" in French and "Mecanografía Lit" in Latin
   American Spanish, the same names as Edugame Kit's. Each lesson is "Lit 3: ...", "Lit Gallium 3: ...", and About says
   that Lit stands for Lessons In Typing. Ids, saves, scoreboards, the repository, and download file names don't change,
