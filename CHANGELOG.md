@@ -5,6 +5,22 @@ with Edugame Kit.
 
 ## 0.26.0
 
+- **Lessons 17 to 20** (en and en-GB, #37), 30 sentences each, 10 words a minute and 90% accuracy to pass:
+  - **17:** the apostrophe, hyphen, question mark, and exclamation mark (' - ? !).
+  - **18:** the colon, quotation marks, parentheses (brackets in the UK edition), and slash (: " ( ) /).
+  - **19:** # $ % & and @, with email addresses and prices; the UK edition adds the pound sign (£) and some prices in
+    pounds.
+  - **20:** Tab and Enter, in two parts: new lines with Enter, and lists lined up with Tab. A new line starts in the
+    sentence after each ↵.
+- **Review #5** after lesson 20, the last one (#38): punctuation (3), symbols (3), and lines and lists with Tab and
+  Enter (2), 20 sentences to pick from in each part; 12 words a minute, 90% accuracy, with the keyboard hidden.
+- **UK editions where keys are in other places** (#39): `"` is Shift and 2 on a UK keyboard, `@` is Shift and ', `#`
+  has its own key, and `£` is Shift and 3. So lessons 18 and 19 and Review #5 have a UK edition with its own pictures,
+  advice and scoreboard (en-gb-18, en-gb-19, en-gb-r5): passing one on a UK keyboard doesn't pass it on a US one, or
+  the other way round. Lessons 17 and 20 are the same on both keyboards. The menu finds each lesson's result from the
+  edition the keyboard uses (`config.editions` in `edugame.json`); every earlier lesson keeps its scoreboard.
+- **Page 1's pictures with Shift** show each key's shifted symbol (? on the / key), as they already showed capitals.
+
 - **Edugame Kit 0.7.0:** the menu page has the kit's footer, with the page's views on the website, and the header has
   the icon beside the name and How to play (?) in place of the list of keys.
 

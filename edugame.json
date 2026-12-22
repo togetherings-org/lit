@@ -26,7 +26,10 @@
                  "en-09": "board.en_09", "en-10": "board.en_10", "en-11": "board.en_11", "en-12": "board.en_12",
                  "en-13": "board.en_13", "en-14": "board.en_14",
                  "en-15": "board.en_15", "en-16": "board.en_16",
+                 "en-17": "board.en_17", "en-18": "board.en_18", "en-gb-18": "board.en_gb_18",
+                 "en-19": "board.en_19", "en-gb-19": "board.en_gb_19", "en-20": "board.en_20",
                  "en-r1": "board.en_r1", "en-r2": "board.en_r2", "en-r3": "board.en_r3", "en-r4": "board.en_r4",
+                 "en-r5": "board.en_r5", "en-gb-r5": "board.en_gb_r5",
                  "en-g01": "board.en_g01", "en-g02": "board.en_g02", "en-g03": "board.en_g03", "en-g04": "board.en_g04",
                  "en-g05": "board.en_g05", "en-g06": "board.en_g06", "en-g07": "board.en_g07", "en-g08": "board.en_g08",
                  "en-g09": "board.en_g09", "en-g10": "board.en_g10", "en-g11": "board.en_g11", "en-g12": "board.en_g12",
@@ -195,6 +198,46 @@
       "languages": ["en", "en-GB"],
       "files": ["lessons/r4/*"],
       "config": { "lesson": "r4", "review": 4, "settings": { "thresholds": { "accuracy": 90, "wpm": 12 }, "showKeyboard": false } }
+    },
+    {
+      "id": "lesson-17",
+      "title": "package.lesson_17",
+      "description": "package.lesson_17_about",
+      "languages": ["en", "en-GB"],
+      "files": ["lessons/17/*"],
+      "config": { "lesson": "17", "settings": { "thresholds": { "accuracy": 90, "wpm": 10 } } }
+    },
+    {
+      "id": "lesson-18",
+      "title": "package.lesson_18",
+      "description": "package.lesson_18_about",
+      "languages": ["en", "en-GB"],
+      "files": ["lessons/18/*"],
+      "config": { "lesson": "18", "editions": ["en-GB"], "settings": { "thresholds": { "accuracy": 90, "wpm": 10 } } }
+    },
+    {
+      "id": "lesson-19",
+      "title": "package.lesson_19",
+      "description": "package.lesson_19_about",
+      "languages": ["en", "en-GB"],
+      "files": ["lessons/19/*"],
+      "config": { "lesson": "19", "editions": ["en-GB"], "settings": { "thresholds": { "accuracy": 90, "wpm": 10 } } }
+    },
+    {
+      "id": "lesson-20",
+      "title": "package.lesson_20",
+      "description": "package.lesson_20_about",
+      "languages": ["en", "en-GB"],
+      "files": ["lessons/20/*"],
+      "config": { "lesson": "20", "settings": { "thresholds": { "accuracy": 90, "wpm": 10 } } }
+    },
+    {
+      "id": "review-5",
+      "title": "package.review_5",
+      "description": "package.review_5_about",
+      "languages": ["en", "en-GB"],
+      "files": ["lessons/r5/*"],
+      "config": { "lesson": "r5", "review": 5, "editions": ["en-GB"], "settings": { "thresholds": { "accuracy": 90, "wpm": 12 }, "showKeyboard": false } }
     },
     {
       "id": "gallium-01",

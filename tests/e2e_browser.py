@@ -121,12 +121,29 @@ def saved(page):
     return store, json.loads(store.get("cmi.suspend_data") or "{}")
 
 
+KEYS = {"\u21e5": "Tab", "\u21b5": "Enter"}      # in a sentence, ⇥ is the Tab key and ↵ the Enter key
+
+
 def with_slips(text):
     """The sentence typed with two slips: a letter left out, and two neighbouring letters swapped."""
-    gone = next(i for i in range(2, len(text) - 1) if text[i] != " " and text[i] != text[i + 1])
+    plain = lambda c: c != " " and c not in KEYS
+    gone = next(i for i in range(2, len(text) - 1) if plain(text[i]) and text[i] != text[i + 1])
     t = text[:gone] + text[gone + 1:]
-    sw = next(i for i in range(gone + 2, len(t) - 2) if t[i] != t[i + 1] and " " not in t[i:i + 2])
+    sw = next(i for i in range(gone + 2, len(t) - 2) if t[i] != t[i + 1] and plain(t[i]) and plain(t[i + 1]))
     return t[:sw] + t[sw + 1] + t[sw] + t[sw + 2:]
+
+
+def type_text(page, text, delay=70):
+    """Types a sentence as a learner would: Tab and Enter are pressed (the page shows them as ⇥ and ↵)."""
+    piece = ""
+    for c in text:
+        if c in KEYS:
+            page.keyboard.type(piece, delay=delay)
+            page.keyboard.press(KEYS[c])
+            piece = ""
+        else:
+            piece += c
+    page.keyboard.type(piece, delay=delay)
 
 
 def play_stepwise(page, game, ed):
@@ -174,9 +191,9 @@ def play(page, game, lesson, slips=False):
     total = int(re.search(r"(\d+)\D*$", game.locator("#progressText").inner_text()).group(1))
     for n in range(total):
         game.locator("#progressText:has-text('%d')" % (n + 1)).wait_for()
-        text = game.locator("#sentence").inner_text().replace("\u00a0", " ")
+        text = game.locator("#sentence").inner_text().replace("\u00a0", " ").replace("\n", "")   # a new line after ↵
         game.locator("#sentence").click()
-        page.keyboard.type(with_slips(text) if slips and n == 0 else text, delay=70)   # about 170 words a minute
+        type_text(page, with_slips(text) if slips and n == 0 else text)   # about 170 words a minute
         if slips and n == 0:
             marks = game.locator("#sentence .miss, #sentence .swap-first, #sentence .bad, #sentence .extra").count()
             assert marks == 2, "two slips, two marks (%d)" % marks
@@ -359,6 +376,21 @@ def check_site(browser, shots):
         assert page.title() == GAME.text("title", "fr")
         if shots:
             page.screenshot(path=os.path.join(shots, "site-menu-fr.png"), full_page=True)
+        # Lesson 18 on a UK keyboard: its own edition and scoreboard (" is somewhere else), so passing it there
+        # doesn't pass it on a US keyboard. Lesson 1 is the same on both, so it stays passed on both menus.
+        page.goto(base + "lit/en-gb/lesson-18/")
+        page.locator("#touchNext").click()
+        assert "on a UK keyboard" in page.locator("#keysBody").inner_text()        # the UK advice: " is Shift and 2
+        assert page.locator("#keysBody h2").inner_text() == edition("18", "en-GB")["title"]
+        play(page, page, "18")
+        page.goto(base + "lit/en-gb/")
+        page.locator("button.lesson").first.wait_for()
+        assert "passed" in page.locator("button[data-lesson=lesson-18]").get_attribute("class")
+        assert "passed" in page.locator("button[data-lesson=lesson-01]").get_attribute("class")
+        page.goto(base + "lit/en/")
+        page.locator("button.lesson").first.wait_for()
+        assert "passed" not in page.locator("button[data-lesson=lesson-18]").get_attribute("class")
+        assert "passed" in page.locator("button[data-lesson=lesson-01]").get_attribute("class")
         page.goto(base + "lit/en-gallium/")                          # Gallium: its own lessons, numbered from 1
         page.locator("button.lesson").first.wait_for()
         gallium = [p for p in GAME.packages() if languages(p["id"]) == ["en-gallium"]]

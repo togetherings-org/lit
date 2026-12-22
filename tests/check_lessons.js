@@ -6,7 +6,9 @@
   file ...) is an error. It also checks that every edition's board id is unique, and that each lesson is a package.
   A lesson is checked in its package's "languages" (all the game's languages if it doesn't list them), and each of
   those must have an edition in its own language: fr-CA may use fr.json and en-GB en.json, but French getting the
-  English lesson (a missing fr.json) is an error. List only the languages a lesson is written in.
+  English lesson (a missing fr.json) is an error. List only the languages a lesson is written in. A lesson that needs
+  its own edition for one keyboard (lessons/18/en-GB.json: keys in other places) lists it in its package's
+  config.editions, and that edition's board is "en-gb-18", so a pass on one keyboard isn't a pass on the other.
 */
 const fs = require("fs"), path = require("path"), vm = require("vm");
 const root = path.join(__dirname, "..");
@@ -50,8 +52,14 @@ fs.readdirSync(path.join(root, "lessons")).sort().forEach(function (lesson) {
                     "or leave " + code + " out of the package's \"languages\" in edugame.json");
       return;
     }
-    // The menu (js/menu.js) finds each lesson's best result by this rule
-    if (id !== from.split("-")[0] + "-" + lesson) { warnings.push(code + ": the board id must be \"" + from.split("-")[0] + "-" + lesson + "\", not \"" + id + "\" (js/menu.js relies on it)"); }
+    // The menu (js/menu.js) finds each lesson's best result by this rule: "<language>-NN" after the edition file's
+    // language ("en-03" for en.json, and for Gallium's en-gallium.json "en-g03"), except an edition for one keyboard
+    // that its package's config.editions lists (lessons/18/en-GB.json: "en-gb-18")
+    const editions = ((pkg && pkg.config && pkg.config.editions) || []).map(e => e.toLowerCase());
+    const own = editions.indexOf(from.toLowerCase()) >= 0;
+    if (editions.indexOf(code.toLowerCase()) >= 0 && from !== code) { warnings.push(code + ": config.editions lists " + code + " but there's no lessons/" + lesson + "/" + code + ".json"); }
+    const want = (own ? from.toLowerCase() : from.split("-")[0]) + "-" + lesson;
+    if (id !== want) { warnings.push(code + ": the board id must be \"" + want + "\", not \"" + id + "\" (js/menu.js relies on it; an edition for one keyboard is listed in its package's config.editions)"); }
     if (boards[id] && boards[id] !== lesson + "/" + from) { warnings.push(code + ": the board id \"" + id + "\" is also used by lessons/" + boards[id]); }
     boards[id] = lesson + "/" + from;
     sandbox.kb = kb.data; sandbox.les = les.data; sandbox.code = code;

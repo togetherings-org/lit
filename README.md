@@ -26,7 +26,7 @@ and everything typed after it still counts. Accuracy is (letters - mistakes) / l
 right (5 to a word) per minute of typing: the clock stops from the end of a sentence until the next sentence's first
 key. The lesson is *passed* when the accuracy and speed targets are both reached: 90% and 8 words a minute in
 `config.js`, with faster targets in later lessons (each package's settings in `edugame.json`: 10 for lessons 6-8, 12
-for 9-12, 10 for 13, 15 and 16; lesson 14 needs 100% accuracy; reviews #1-#4: 10, 12, 15, 12). Every page's text belongs to the lesson, in each language.
+for 9-12, 10 for 13 and 15-20; lesson 14 needs 100% accuracy; reviews #1-#5: 10, 12, 15, 12, 12). Every page's text belongs to the lesson, in each language.
 
 ## Get the zips
 
@@ -182,6 +182,10 @@ merge it when **Checks passed** passes, after reading the release's **What games
    - A lesson written only in some languages lists them in its package: `"languages": ["en", "en-GB"]`. Only
      those get its zips, and `tests/check_lessons.js` fails if a listed language has no edition of its own (French
      would otherwise get the English lesson). en-GB uses `en.json` and its own UK keyboard.
+   - Where keys are in other places on the UK keyboard (lessons 18 and 19, and Review #5: `"`, `#`, `@` and `£`),
+     the lesson has a UK edition too, `lessons/18/en-GB.json`, with its own pictures and advice and its own scoreboard
+     (`"id": "en-gb-18"`), so passing it on one keyboard doesn't pass it on the other. Its package lists it in
+     `config.editions` (`["en-GB"]`), which is how the menu finds its result.
 3. Add the lesson to `packages` in `edugame.json` (copy lesson 1's: `id`, `title`, `description`, `files`, and
    `config.lesson`), with its title and description in each `lang/<language>.json` (`package.lesson_02` ...), and
    its scoreboards to `scoring.boards.names` (`"en-02": "board.en_02"` ...). Settings that differ for this lesson go in

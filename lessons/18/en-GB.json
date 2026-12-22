@@ -1,0 +1,166 @@
+{
+ "_notes": {
+  "about": "Lesson 18 in English for the UK keyboard (en-GB). Its own edition, because \" is Shift and 2 here, not Shift and ' as on a US keyboard: the same sentences as en.json, with its own pictures and advice, and its own scoreboard (en-gb-18), so a pass on one keyboard doesn't count on the other. js/menu.js finds it through the package's config.editions.",
+  "intro": "Page 1, before the keys: anything that doesn't fit on Page 2 (lesson 1: \"what is touch typing?\"). Leave it out and the lesson starts at the new keys. \"title\" and \"paragraphs\"; in a paragraph, **bold** and [E] (a key drawn as a key: [space], [;], [Tab] ...). \"picture\": \"hands\" (the default: the hands over the lesson's keyboard), \"none\", or a picture file in images/ (with \"pictureAlt\", what it shows). With \"hands\": \"reach\" sends fingers to keys ({\"lm\": \"e\", \"rm\": \"i\"}: lp lr lm li, rp rr rm ri; keys \"e\", \";\", \"ShiftL\", \"ShiftR\" ...; the others stay home), and \"keys\" says which keys show: \"letters\" (the default), \"shift\", \"symbols\" or \"all\".",
+  "hideHand": "\"left\", \"right\" or \"none\": that hand isn't drawn on Page 2, and its column of new keys isn't listed.",
+  "sentenceLists": "Up to four lists: name (shown above the typing box, or \"\"), count (how many to pick at random each attempt; 0 = unused) and sentences. Use real words, and only keys taught so far. Lesson 1 has no end mark because \";\" hasn't been taught. Write ⇥ for the Tab key and ↵ for Enter.",
+  "allowBackspace": "true: Backspace works (from lesson 15 on). Accuracy is judged on what's left, so a mistake that's been fixed doesn't count; fixing is optional except in a list with \"fixAll\": true."
+ },
+ "id": "en-gb-18",
+ "title": "Lesson 18: Colon, quotation marks, brackets, and slash",
+ "intro": {
+  "title": "More punctuation: : \" ( ) and /",
+  "paragraphs": [
+   "Three of these keys are on the right, so they need the left Shift: [:] is Shift and [;], and the brackets [(] and [)] are Shift and [9] and [0].",
+   "On a UK keyboard, [\"] is Shift and [2]: hold the right Shift and press [2] with your left ring finger. The slash [/] needs no Shift: your right little finger reaches down from [;]."
+  ],
+  "keys": "symbols",
+  "reaches": [
+   {
+    "reach": {
+     "lp": "ShiftL",
+     "rp": ";"
+    },
+    "caption": "[:]: left Shift and [;]"
+   },
+   {
+    "reach": {
+     "rp": "ShiftR",
+     "lr": "2"
+    },
+    "caption": "[\"]: right Shift and [2]"
+   },
+   {
+    "reach": {
+     "lp": "ShiftL",
+     "rr": "9",
+     "rp": "0"
+    },
+    "caption": "[(] and [)]: left Shift, then [9] or [0]"
+   },
+   {
+    "reach": {
+     "rp": "/"
+    },
+    "caption": "[/]: right little finger, down from [;]"
+   }
+  ]
+ },
+ "knownKeys": [
+  "a",
+  "s",
+  "d",
+  "f",
+  "j",
+  "k",
+  "l",
+  ";",
+  "e",
+  "i",
+  "r",
+  "u",
+  "g",
+  "h",
+  "w",
+  "o",
+  "t",
+  "y",
+  "q",
+  "p",
+  "v",
+  "m",
+  "b",
+  "n",
+  "c",
+  "x",
+  "z",
+  ",",
+  ".",
+  "ShiftL",
+  "ShiftR",
+  "Caps",
+  "Backspace",
+  "1",
+  "2",
+  "3",
+  "4",
+  "5",
+  "space",
+  "6",
+  "7",
+  "8",
+  "9",
+  "0",
+  "'",
+  "-",
+  "?",
+  "!"
+ ],
+ "newKeys": [
+  ":",
+  "\"",
+  "(",
+  ")",
+  "/"
+ ],
+ "advice": [
+  "[:] is Shift and [;]: hold the left [ShiftL] and press [;] with your right little finger.",
+  "[\"] is Shift and [2] on a UK keyboard: hold the right [ShiftR] and press [2] with your left ring finger. Quotation marks come in pairs, before and after the words someone says.",
+  "[(] is Shift and [9] (right ring finger), and [)] is Shift and [0] (right little finger). Hold the left Shift for both.",
+  "[/] is on the bottom row, down from [;]: press it with your right little finger, no Shift."
+ ],
+ "allowBackspace": true,
+ "sentenceLists": [
+  {
+   "name": "",
+   "count": 6,
+   "sentences": [
+    "Bring three things: a pen, a ruler, and an eraser.",
+    "Fatu said, \"I will be there at 9.\"",
+    "The meeting is on Monday (not Tuesday).",
+    "Each pupil needs a pen and/or a pencil.",
+    "The school day starts at 8:30.",
+    "Musa asked, \"Where is the library?\"",
+    "Freetown (the capital) is by the sea.",
+    "Half of 10 is 5, and 1/2 of 8 is 4.",
+    "Note: the shop closes at 6:00 in the evening.",
+    "\"Good morning,\" said the teacher.",
+    "Abu (my cousin) plays for the school team.",
+    "The speed limit here is 50 km/h.",
+    "Grandmother always says, \"Learn something new every day.\"",
+    "Pack these for the trip: water, bread, and a hat.",
+    "Mariama's phone number is in the book (page 4).",
+    "Ask your teacher: \"May I go out?\"",
+    "The film starts at 7:45 and ends at 9:30.",
+    "Kadiatu wrote \"Sierra Leone\" on the map.",
+    "Use a pen (blue or black) for the exam.",
+    "Answer yes/no: is it raining?",
+    "Ibrahim (age 12) won the reading prize.",
+    "\"Don't be late!\" shouted Sorie.",
+    "The road is closed (for repairs) until Friday.",
+    "Rule 1: always wash your hands before you eat.",
+    "This shop is open 24/7.",
+    "My mother said, \"Supper is ready.\"",
+    "The answer (on page 9) is wrong.",
+    "Ramatu's address: 14 Main Road, Bo.",
+    "He asked, \"Is it far?\" and we said, \"No.\"",
+    "The bus to Kenema leaves at 7:15 (be early!)."
+   ]
+  },
+  {
+   "name": "",
+   "count": 0,
+   "sentences": []
+  },
+  {
+   "name": "",
+   "count": 0,
+   "sentences": []
+  },
+  {
+   "name": "",
+   "count": 0,
+   "sentences": []
+  }
+ ]
+}
