@@ -243,7 +243,7 @@ kbd.keycap { display: inline-block; min-width: 1.6em; padding: 0 .35em; border: 
 .side-image.result { float: none; margin: 0; width: min(100%, 9rem); }
 .figure, #page-results .buttons { clear: both; }
 
-/* The Options panel is the Edugame Kit's (edugame.js); the header above is its header, in LIT's colours. */
+/* The Options panel is the Edugame Kit's (edugame.js); the header above is its header, in Lit Typing's colours. */
 
 #capture { position: absolute; left: 0; top: 0; width: 1px; height: 1px; opacity: 0; }
 
@@ -270,7 +270,7 @@ button.lesson { width: 100%; height: 100%; display: flex; align-items: center; g
 .lesson.next .about { color: var(--on-color); }
 .lesson.next .num { background: var(--paper); color: var(--ink); }
 .lesson .tag { display: inline-block; padding: 0 .5rem; border-radius: 999px; font-size: .75rem; background: var(--ink); color: var(--paper); vertical-align: middle; }
-#menuGet { margin-top: 1.2rem; }                      /* "Use LIT in your school", under the lessons */
+#menuGet { margin-top: 1.2rem; }                      /* "Download Lit Typing", under the lessons */
 #menuGet h2 { font-size: 1.15rem; margin: 0 0 .4rem; }
 #menuGet p, #menuGet li { margin: .3rem 0; }
 #menuGet a { color: var(--ink); font-weight: bold; }

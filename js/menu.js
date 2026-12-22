@@ -24,9 +24,9 @@
 
   function board(pkg) { return site.language.split("-")[0].toLowerCase() + "-" + pkg.config.lesson; }
 
-  // "LIT 3: Reaching up: E and I" -> "Reaching up: E and I" (the number is in the circle); "LIT Gallium 3: ..." too
+  // "Lit 3: Reaching up: E and I" -> "Reaching up: E and I" (the number is in the circle); "Lit Gallium 3: ..." too (and "LIT ...", the old name)
   function shortTitle(title) {
-    var s = title.replace(/^LIT\s+(?:[A-Za-z]+\s+)?\d+\s*:\s*/, "");
+    var s = title.replace(/^Lit\s+(?:[A-Za-z]+\s+)?\d+\s*:\s*/i, "");
     return s.charAt(0).toUpperCase() + s.slice(1);
   }
 
@@ -42,7 +42,7 @@
       b.type = "button";
       b.setAttribute("data-lesson", pkg.id);
       var text = make("span", "text");
-      var name = make("span", "name", review ? pkg.title.replace(/^LIT\s+(?:Gallium\s+)?/, "") : (best ? n + ". " : "") + shortTitle(pkg.title));
+      var name = make("span", "name", review ? pkg.title.replace(/^Lit\s+(?:Gallium\s+)?/i, "") : (best ? n + ". " : "") + shortTitle(pkg.title));
       text.appendChild(name);
       if (best) {
         passed++;

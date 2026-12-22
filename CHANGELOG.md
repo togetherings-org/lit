@@ -5,6 +5,11 @@ with Edugame Kit.
 
 ## 0.26.0
 
+- **LIT is now Lit Typing** (togetherings-org/plans#19): "Dactylo Lit" in French and "Mecanografía Lit" in Latin
+  American Spanish, the same names as Edugame Kit's. Each lesson is "Lit 3: ...", "Lit Gallium 3: ...", and About says
+  that Lit stands for Lessons In Typing. Ids, saves, scoreboards, the repository, and download file names don't change,
+  so nobody's progress is lost.
+- **An icon** (it had none): two keyboard keys, L and T (for LIT), on Lit's navy square with a lighter edge, in the Edugame house style (Edugame Kit's docs/ICONS.md).
 - **Reviews after lessons 4, 8 and 12**, in English (en and en-GB): no new keys, the keyboard hidden while typing, and
   a faster pass mark (10, 12 and 15 words a minute; 90% accuracy). Each has 8 sentences in two named parts: review 1
   the home row (3) and E I R U (5); reviews 2 and 3 the latest group's keys (5) and everything so far (3), 20 to pick
@@ -58,6 +63,10 @@ with Edugame Kit.
 - Made with Edugame Kit 0.6.1 (was 0.5.1). Kolibri Games is now Edugame Hub: the links and names say so.
 - Edugame Kit 0.6.5 (was 0.6.1): the kit's fixes, and its addresses after the move to togetherings-org.
 - Edugame Kit 0.6.6 (its games page check now opens the game a second time for real). ACCESSIBILITY.md says what LIT does so that everyone can play it, and its known gaps. For the website: a `catalogue` section in edugame.json (a lesson) and a `subtitle` word.
+- Edugame Kit 0.6.7 (was 0.6.6): each zip has a picture of the icon for RACHEL's home page, the website has a tab
+  icon and an icon for phones' home screens, and each release has the icon's sizes in `<game>-<version>-icons.zip` (with a
+  wide picture for Kolibri Studio). The Faya Games website now builds again by itself when the game's site is published
+  (`secrets: inherit` in `pages.yml`).
 
 ## 0.25.0
 

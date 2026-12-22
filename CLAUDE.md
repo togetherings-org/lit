@@ -1,6 +1,6 @@
 # Notes for working on this repository
 
-- LIT (Lessons In Typing) is a **Scored Game** made with Edugame Kit (github.com/togetherings-org/edugame-kit): plain
+- Lit Typing (LIT until 0.26.0; Lit stands for Lessons In Typing) is a **Scored Game** made with Edugame Kit (github.com/togetherings-org/edugame-kit): plain
   JavaScript at the top of the repository, built as **one zip per lesson** (`packages` in `edugame.json`), with a
   scoreboard per lesson and language (`<language>-NN`, like `en-03`) and a menu page for the website (`menu.html`).
 - Lessons are in `lessons/NN/<edition>.json`; keyboards in `keyboards/`. A sentence may only use keys taught so far:
@@ -10,7 +10,7 @@
   other language without the owner. Words players see are in `lang/*.json`: sentence case for everything, plain
   words, active voice, and the Oxford comma in English lists. Names that keep their capitals are in `_names`.
 - Games run in sandboxed frames (Kolibri): no forms that submit, `alert()`, pop-ups or downloads, and no `focus()`
-  without a tap. LIT saves each finished attempt.
+  without a tap. Lit Typing saves each finished attempt.
 - **The version changes only in the first pull request after a release is published** (check the latest release
   first), never again before the next release: a significant update bumps the minor number, a smaller one only the
   patch; later pull requests add to that version's CHANGELOG section.
@@ -20,5 +20,5 @@
 - **ACCESSIBILITY.md** says what the game does for the keyboard, screen readers, colour, text size, motion, and
   touch, and its known gaps. Keep it true: when a change adds or breaks one of these, update it in the same
   pull request.
-- Changes reach `main` through pull requests only; the owner merges and publishes releases (tag `vX.Y.Z`). LIT 1.0.0
+- Changes reach `main` through pull requests only; the owner merges and publishes releases (tag `vX.Y.Z`). Lit Typing 1.0.0
   is planned once the planned lessons are done.

@@ -168,7 +168,7 @@ def play(page, game, lesson, slips=False):
     game.locator("#startBtn").click()
     if slips:
         # The kit's list of keys, opened and closed again first: typing must still reach the lesson (before kit
-        # 0.6.1 the closed list stayed on the page, hidden, and LIT ignored the keyboard).
+        # 0.6.1 the closed list stayed on the page, hidden, and Lit Typing ignored the keyboard).
         game.locator("html").evaluate("() => { EduGame.openKeys(); EduGame.closeKeys(); }")
         assert not game.locator("html").evaluate("() => EduGame.panelOpen()"), "no panel open after closing the list"
     total = int(re.search(r"(\d+)\D*$", game.locator("#progressText").inner_text()).group(1))
@@ -422,7 +422,7 @@ def main():
     if errors:
         print("\n".join(errors))
         sys.exit("Browser errors (see above).")
-    print("LIT browser test passed.")
+    print("Lit Typing browser test passed.")
 
 
 if __name__ == "__main__":

@@ -5,6 +5,7 @@
   "version": "0.26.0",
   "languages": ["en", "en-GB", "fr", "es-la", "en-gallium"],
   "separate_languages": ["en-gallium"],
+  "icon": "icon.svg",
   "color": "#1c3557",
   "options": { "theme": "auto" },
   "content": ["keyboards", "lessons"],

@@ -31,9 +31,9 @@ permissions:
 jobs:
   kit:
     name: Kit
-    uses: togetherings-org/edugame-kit/.github/workflows/game.yml@v0.6.6
+    uses: togetherings-org/edugame-kit/.github/workflows/game.yml@v0.6.7
     with:
-      # LIT's own check: a sentence using an untaught key, a key with no finger ... fails the build
+      # Lit Typing's own check: a sentence using an untaught key, a key with no finger ... fails the build
       tests: node tests/check_lessons.js && node tests/engine_test.js
       # Every lesson and language played on the kit's test page (Playwright)
       browser-tests: python -m tests.e2e_browser --screenshots screenshots

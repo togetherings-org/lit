@@ -32,7 +32,7 @@ TT.progress = (function () {
     return EduGame.finish({ acc: accuracy, wpm: wpm }, { board: board, passed: passed }).then(function (r) {
       if (r.kept) { results[board] = r.kept; }
       return r;
-    }, function (err) { console.warn("LIT: the result could not be saved: " + (err && err.message)); });
+    }, function (err) { console.warn("Lit Typing: the result could not be saved: " + (err && err.message)); });
   }
 
   // The learner left an attempt unfinished

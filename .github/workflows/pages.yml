@@ -27,4 +27,5 @@ concurrency:
 jobs:
   pages:
     name: Pages
-    uses: togetherings-org/edugame-kit/.github/workflows/game-pages.yml@v0.6.6
+    uses: togetherings-org/edugame-kit/.github/workflows/game-pages.yml@v0.6.7
+    secrets: inherit
