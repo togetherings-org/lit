@@ -1,6 +1,8 @@
-# Lit Typing
+# <img src="icon.svg" alt="" width="32" height="32"> Lit Typing
 
-**[Play it](https://faya.games/lit/)** · [Download Lit Typing](https://github.com/togetherings-org/lit/releases/latest)
+Learn to touch type, one lesson at a time.
+
+**[Play it](https://faya.games/lit/)** · [Download Lit Typing](https://github.com/togetherings-org/lit/releases/latest) · [What's next](https://faya.games/plans/#lit)
 
 Lit stands for Lessons In Typing (it was called LIT until version 0.26.0).
 
@@ -251,3 +253,7 @@ edugame kolibri-test .             plays every lesson in a throwaway real Kolibr
 ## Licence
 
 MIT, see `LICENSE`. Check that you have the right to publish any pictures you add to `images/`.
+
+---
+
+A resource in [Faya Games](https://faya.games/), a project by [Togetherings](https://github.com/togetherings-org).

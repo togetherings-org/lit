@@ -8,7 +8,7 @@
 #     changes when it changes only those; Kit / Games page plays lesson 1 on the Edugame Hub games page.
 #   * A pull request that changes only documents (*.md, docs/ ...) skips the slow checks.
 #   * Publish a release (Releases > Draft a new release, with a tag like v0.24.0 that matches "version" in
-#     edugame.json): a few bundles are attached to it (release-bundles), each a zip of the lesson zips:
+#     edugame.json): a few bundles are attached to it, each a zip of the lesson zips:
 #     lit-all-languages-<version>.zip, and one for each language like lit-en-<version>.zip.
 name: Build
 
@@ -31,7 +31,7 @@ permissions:
 jobs:
   kit:
     name: Kit
-    uses: togetherings-org/edugame-kit/.github/workflows/game.yml@v0.7.0
+    uses: togetherings-org/edugame-kit/.github/workflows/game.yml@v0.8.0
     with:
       # Lit Typing's own check: a sentence using an untaught key, a key with no finger ... fails the build
       tests: node tests/check_lessons.js && node tests/engine_test.js
@@ -39,9 +39,6 @@ jobs:
       browser-tests: python -m tests.e2e_browser --screenshots screenshots
       # One zip per lesson and language too (in the run's Artifacts, game-zips)
       each-language: true
-      # A release gets a few bundles (zips of the lesson zips) instead of every zip: one with every language, and one
-      # for each language
-      release-bundles: true
       # Every lesson is the same game with other words, so playing the first in Kolibri is enough
       kolibri-packages: 1
       # Lesson 1 on the Edugame Hub games page too, with the same play steps
