@@ -1,0 +1,159 @@
+{
+ "_notes": {
+  "about": "Lesson 17 in English (en and en-GB, which has its own keyboard: these four keys are in the same places on both). The id is the lesson's scoreboard: never change it.",
+  "intro": "Page 1, before the keys: anything that doesn't fit on Page 2 (lesson 1: \"what is touch typing?\"). Leave it out and the lesson starts at the new keys. \"title\" and \"paragraphs\"; in a paragraph, **bold** and [E] (a key drawn as a key: [space], [;], [Tab] ...). \"picture\": \"hands\" (the default: the hands over the lesson's keyboard), \"none\", or a picture file in images/ (with \"pictureAlt\", what it shows). With \"hands\": \"reach\" sends fingers to keys ({\"lm\": \"e\", \"rm\": \"i\"}: lp lr lm li, rp rr rm ri; keys \"e\", \";\", \"ShiftL\", \"ShiftR\" ...; the others stay home), and \"keys\" says which keys show: \"letters\" (the default), \"shift\", \"symbols\" or \"all\".",
+  "hideHand": "\"left\", \"right\" or \"none\": that hand isn't drawn on Page 2, and its column of new keys isn't listed.",
+  "sentenceLists": "Up to four lists: name (shown above the typing box, or \"\"), count (how many to pick at random each attempt; 0 = unused) and sentences. Use real words, and only keys taught so far. Lesson 1 has no end mark because \";\" hasn't been taught. Write ⇥ for the Tab key and ↵ for Enter.",
+  "allowBackspace": "true: Backspace works (from lesson 15 on). Accuracy is judged on what's left, so a mistake that's been fixed doesn't count; fixing is optional except in a list with \"fixAll\": true."
+ },
+ "id": "en-17",
+ "title": "Lesson 17: Apostrophe, hyphen, question, and exclamation marks",
+ "intro": {
+  "title": "Punctuation: ' - ? and !",
+  "paragraphs": [
+   "Your right little finger types three of these: the apostrophe ['] beside [;], the hyphen [-] up in the number row, and the question mark, which is Shift and [/].",
+   "The exclamation mark is Shift and [1]. As with capitals, hold the Shift key on the other side from the key you press: the left Shift for [?], and the right Shift for [!]."
+  ],
+  "keys": "symbols",
+  "reaches": [
+   {
+    "reach": {
+     "rp": "'"
+    },
+    "caption": "[']: right little finger, one key to the right of [;]"
+   },
+   {
+    "reach": {
+     "rp": "-"
+    },
+    "caption": "[-]: right little finger, up to the number row"
+   },
+   {
+    "reach": {
+     "lp": "ShiftL",
+     "rp": "/"
+    },
+    "caption": "[?]: left Shift and [/]"
+   },
+   {
+    "reach": {
+     "rp": "ShiftR",
+     "lp": "1"
+    },
+    "caption": "[!]: right Shift and [1]"
+   }
+  ]
+ },
+ "knownKeys": [
+  "a",
+  "s",
+  "d",
+  "f",
+  "j",
+  "k",
+  "l",
+  ";",
+  "e",
+  "i",
+  "r",
+  "u",
+  "g",
+  "h",
+  "w",
+  "o",
+  "t",
+  "y",
+  "q",
+  "p",
+  "v",
+  "m",
+  "b",
+  "n",
+  "c",
+  "x",
+  "z",
+  ",",
+  ".",
+  "ShiftL",
+  "ShiftR",
+  "Caps",
+  "Backspace",
+  "1",
+  "2",
+  "3",
+  "4",
+  "5",
+  "space",
+  "6",
+  "7",
+  "8",
+  "9",
+  "0"
+ ],
+ "newKeys": [
+  "'",
+  "-",
+  "?",
+  "!"
+ ],
+ "advice": [
+  "['] is just to the right of [;]: press it with your right little finger, without moving your hand. It's in words like don't and Fatu's.",
+  "[-] is in the number row, to the right of [0]: reach up with your right little finger. It joins words, like well-known.",
+  "[?] is Shift and [/]: hold the left [ShiftL] and press [/] with your right little finger.",
+  "[!] is Shift and [1]: hold the right [ShiftR] and press [1] with your left little finger."
+ ],
+ "allowBackspace": true,
+ "sentenceLists": [
+  {
+   "name": "",
+   "count": 6,
+   "sentences": [
+    "Where is Fatu's school bag?",
+    "Musa's brother is twenty-one today!",
+    "Don't forget your exercise book.",
+    "What time does the market open?",
+    "Well done, Isatu!",
+    "It's a well-known song in Freetown.",
+    "Can you help me carry the water?",
+    "Mariama's mother sells fresh fish.",
+    "We can't play football in the rain.",
+    "How many pupils are in your class?",
+    "Look out, the bus is coming!",
+    "My uncle is a part-time teacher.",
+    "Isn't today a holiday?",
+    "Abu's farm is a two-hour walk from Bo.",
+    "What a beautiful morning!",
+    "Who's going to the beach on Saturday?",
+    "Kadiatu's little sister is six years old.",
+    "I'm sorry, I didn't hear you.",
+    "Is the shop open on Sunday?",
+    "Grandfather's mango tree is over forty years old.",
+    "Hurry up, we're late for school!",
+    "Which road goes to Makeni?",
+    "They're selling rice at the market.",
+    "Happy birthday, Aminata!",
+    "Sorie's team scored a last-minute goal.",
+    "Have you finished your homework?",
+    "That's the best cassava leaf I've ever eaten!",
+    "Ibrahim drew a well-made map of Sierra Leone.",
+    "Why didn't you call me yesterday?",
+    "Only three lessons to go after this one!"
+   ]
+  },
+  {
+   "name": "",
+   "count": 0,
+   "sentences": []
+  },
+  {
+   "name": "",
+   "count": 0,
+   "sentences": []
+  },
+  {
+   "name": "",
+   "count": 0,
+   "sentences": []
+  }
+ ]
+}

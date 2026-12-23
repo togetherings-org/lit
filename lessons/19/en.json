@@ -1,0 +1,172 @@
+{
+ "_notes": {
+  "about": "Lesson 19 in English for the US keyboard (en). The UK keyboard has its own edition (en-GB.json): # and @ are in other places there, and it adds the pound sign. The id is the lesson's scoreboard: never change it.",
+  "intro": "Page 1, before the keys: anything that doesn't fit on Page 2 (lesson 1: \"what is touch typing?\"). Leave it out and the lesson starts at the new keys. \"title\" and \"paragraphs\"; in a paragraph, **bold** and [E] (a key drawn as a key: [space], [;], [Tab] ...). \"picture\": \"hands\" (the default: the hands over the lesson's keyboard), \"none\", or a picture file in images/ (with \"pictureAlt\", what it shows). With \"hands\": \"reach\" sends fingers to keys ({\"lm\": \"e\", \"rm\": \"i\"}: lp lr lm li, rp rr rm ri; keys \"e\", \";\", \"ShiftL\", \"ShiftR\" ...; the others stay home), and \"keys\" says which keys show: \"letters\" (the default), \"shift\", \"symbols\" or \"all\".",
+  "hideHand": "\"left\", \"right\" or \"none\": that hand isn't drawn on Page 2, and its column of new keys isn't listed.",
+  "sentenceLists": "Up to four lists: name (shown above the typing box, or \"\"), count (how many to pick at random each attempt; 0 = unused) and sentences. Use real words, and only keys taught so far. Lesson 1 has no end mark because \";\" hasn't been taught. Write ⇥ for the Tab key and ↵ for Enter.",
+  "allowBackspace": "true: Backspace works (from lesson 15 on). Accuracy is judged on what's left, so a mistake that's been fixed doesn't count; fixing is optional except in a list with \"fixAll\": true."
+ },
+ "id": "en-19",
+ "title": "Lesson 19: Symbols # $ % & and @",
+ "intro": {
+  "title": "Symbols on the number row: # $ % & and @",
+  "paragraphs": [
+   "Each of these is Shift and a number: [@] is Shift and [2], [#] Shift and [3], [$] Shift and [4], [%] Shift and [5], and [&] Shift and [7].",
+   "The fingers are the ones you learned for the numbers. Hold the right Shift for a number typed by your left hand, and the left Shift for [&]. You'll find [@] in every email address, like musa@example.com."
+  ],
+  "keys": "symbols",
+  "reaches": [
+   {
+    "reach": {
+     "rp": "ShiftR",
+     "lr": "2"
+    },
+    "caption": "[@]: right Shift and [2]"
+   },
+   {
+    "reach": {
+     "rp": "ShiftR",
+     "lm": "3",
+     "li": "4"
+    },
+    "caption": "[#] and [$]: right Shift, then [3] or [4]"
+   },
+   {
+    "reach": {
+     "rp": "ShiftR",
+     "li": "5"
+    },
+    "caption": "[%]: right Shift and [5]"
+   },
+   {
+    "reach": {
+     "lp": "ShiftL",
+     "ri": "7"
+    },
+    "caption": "[&]: left Shift and [7]"
+   }
+  ]
+ },
+ "knownKeys": [
+  "a",
+  "s",
+  "d",
+  "f",
+  "j",
+  "k",
+  "l",
+  ";",
+  "e",
+  "i",
+  "r",
+  "u",
+  "g",
+  "h",
+  "w",
+  "o",
+  "t",
+  "y",
+  "q",
+  "p",
+  "v",
+  "m",
+  "b",
+  "n",
+  "c",
+  "x",
+  "z",
+  ",",
+  ".",
+  "ShiftL",
+  "ShiftR",
+  "Caps",
+  "Backspace",
+  "1",
+  "2",
+  "3",
+  "4",
+  "5",
+  "space",
+  "6",
+  "7",
+  "8",
+  "9",
+  "0",
+  "'",
+  "-",
+  "?",
+  "!",
+  ":",
+  "\"",
+  "(",
+  ")",
+  "/"
+ ],
+ "newKeys": [
+  "#",
+  "$",
+  "%",
+  "&",
+  "@"
+ ],
+ "advice": [
+  "[@] is Shift and [2]: hold the right [ShiftR] and press [2] with your left ring finger. It's in every email address.",
+  "[#] is Shift and [3] (left middle finger), and [$] is Shift and [4] (left index finger). Hold the right Shift.",
+  "[%] is Shift and [5]: the left index finger reaches up and in, with the right Shift.",
+  "[&] is Shift and [7]: hold the left [ShiftL] and press [7] with your right index finger. It means and, as in Fatu & Sons."
+ ],
+ "allowBackspace": true,
+ "sentenceLists": [
+  {
+   "name": "",
+   "count": 6,
+   "sentences": [
+    "Musa's email address is musa@example.com.",
+    "The shirt costs $12.",
+    "Our team won 80% of its games.",
+    "Fatu & Sons sells shoes in Bo.",
+    "Press # to hear the message again.",
+    "Write to Fatu at fatu.kamara@example.org.",
+    "A bag of rice costs $25 at the market.",
+    "About 60% of the class walk to school.",
+    "Abu & Isatu are cousins.",
+    "Ticket #27 is the winner!",
+    "The phone costs $150, plus $10 for the case.",
+    "Send your homework to class5@example.com.",
+    "Only 20% of the bread is left.",
+    "Salt & pepper are on the table.",
+    "Kemoh saved $40 this month.",
+    "My score went up from 70% to 85%.",
+    "Email the teacher at teacher@example.com before Friday.",
+    "Rice & beans make a good lunch.",
+    "Our school is #1 in the district!",
+    "A cup of tea costs $1.",
+    "Is 50% of 10 equal to 5?",
+    "Use #reading when you share the books you read.",
+    "The trip costs $300 for 20 pupils: $15 each.",
+    "Mariama's new address is mariama@example.net.",
+    "Sesay & Co. fix phones and radios.",
+    "The price of fish rose 10% this year.",
+    "Press 1, then #, to talk to a nurse.",
+    "Bring $2 for the school trip.",
+    "Ask your questions at help@example.com.",
+    "Room #12 (upstairs) is the computer room."
+   ]
+  },
+  {
+   "name": "",
+   "count": 0,
+   "sentences": []
+  },
+  {
+   "name": "",
+   "count": 0,
+   "sentences": []
+  },
+  {
+   "name": "",
+   "count": 0,
+   "sentences": []
+  }
+ ]
+}

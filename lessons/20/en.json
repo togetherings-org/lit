@@ -1,0 +1,157 @@
+{
+ "_notes": {
+  "about": "Lesson 20 in English (en and en-GB, which has its own keyboard: Tab and Enter are in the same places on both, though Enter is taller on a UK keyboard). The id is the lesson's scoreboard: never change it.",
+  "intro": "Page 1, before the keys: anything that doesn't fit on Page 2 (lesson 1: \"what is touch typing?\"). Leave it out and the lesson starts at the new keys. \"title\" and \"paragraphs\"; in a paragraph, **bold** and [E] (a key drawn as a key: [space], [;], [Tab] ...). \"picture\": \"hands\" (the default: the hands over the lesson's keyboard), \"none\", or a picture file in images/ (with \"pictureAlt\", what it shows). With \"hands\": \"reach\" sends fingers to keys ({\"lm\": \"e\", \"rm\": \"i\"}: lp lr lm li, rp rr rm ri; keys \"e\", \";\", \"ShiftL\", \"ShiftR\" ...; the others stay home), and \"keys\" says which keys show: \"letters\" (the default), \"shift\", \"symbols\" or \"all\".",
+  "hideHand": "\"left\", \"right\" or \"none\": that hand isn't drawn on Page 2, and its column of new keys isn't listed.",
+  "sentenceLists": "Up to four lists: name (shown above the typing box, or \"\"), count (how many to pick at random each attempt; 0 = unused) and sentences. Use real words, and only keys taught so far. Lesson 1 has no end mark because \";\" hasn't been taught. Write ⇥ for the Tab key and ↵ for Enter.",
+  "allowBackspace": "true: Backspace works (from lesson 15 on). Accuracy is judged on what's left, so a mistake that's been fixed doesn't count; fixing is optional except in a list with \"fixAll\": true."
+ },
+ "id": "en-20",
+ "title": "Lesson 20: Tab and Enter",
+ "intro": {
+  "title": "Lines and lists: Tab and Enter",
+  "paragraphs": [
+   "[Enter] starts a new line. It's at the right end of the home row: reach right with your right little finger, press it, and come back to [;].",
+   "[Tab] moves on to the next column, so words line up in a list. It's above [Caps]: reach up and left with your left little finger. In the practice, ⇥ means press Tab, and ↵ means press Enter."
+  ],
+  "keys": "all",
+  "reaches": [
+   {
+    "reach": {
+     "rp": "Enter"
+    },
+    "caption": "[Enter]: right little finger, out to the right"
+   },
+   {
+    "reach": {
+     "lp": "Tab"
+    },
+    "caption": "[Tab]: left little finger, up and left from [A]"
+   }
+  ]
+ },
+ "knownKeys": [
+  "a",
+  "s",
+  "d",
+  "f",
+  "j",
+  "k",
+  "l",
+  ";",
+  "e",
+  "i",
+  "r",
+  "u",
+  "g",
+  "h",
+  "w",
+  "o",
+  "t",
+  "y",
+  "q",
+  "p",
+  "v",
+  "m",
+  "b",
+  "n",
+  "c",
+  "x",
+  "z",
+  ",",
+  ".",
+  "ShiftL",
+  "ShiftR",
+  "Caps",
+  "Backspace",
+  "1",
+  "2",
+  "3",
+  "4",
+  "5",
+  "space",
+  "6",
+  "7",
+  "8",
+  "9",
+  "0",
+  "'",
+  "-",
+  "?",
+  "!",
+  ":",
+  "\"",
+  "(",
+  ")",
+  "/",
+  "#",
+  "$",
+  "%",
+  "&",
+  "@"
+ ],
+ "newKeys": [
+  "Tab",
+  "Enter"
+ ],
+ "advice": [
+  "[Enter] is at the right end of the home row: reach out with your right little finger, then come back to [;]. In the practice it's ↵, and a new line starts after it.",
+  "[Tab] is above [Caps]: reach up and left with your left little finger, then come back to [A]. In the practice it's ⇥.",
+  "Keep your other fingers on the home row while a little finger reaches out."
+ ],
+ "allowBackspace": true,
+ "sentenceLists": [
+  {
+   "name": "Enter: a new line",
+   "count": 3,
+   "sentences": [
+    "Dear Fatu,↵Thank you for your letter.",
+    "Shopping list:↵rice↵oil↵onions↵salt",
+    "Monday↵Tuesday↵Wednesday",
+    "Bo↵Kenema↵Makeni↵Freetown",
+    "Good morning!↵How are you?",
+    "Name: Musa Kamara↵Class: 5",
+    "1. Wash your hands.↵2. Eat your breakfast.",
+    "Things to bring:↵a pen↵a ruler↵a book",
+    "Dear Aunty Isatu,↵We arrived safely in Bo.",
+    "Question: Where is Bo?↵Answer: in the south.",
+    "Kadiatu Sesay↵14 Main Road↵Bo",
+    "Step 1: boil the water.↵Step 2: add the rice.",
+    "To do:↵sweep the yard↵fetch water↵read a book",
+    "Thank you,↵Ibrahim",
+    "January↵February↵March↵April"
+   ]
+  },
+  {
+   "name": "Tab: line up a list",
+   "count": 3,
+   "sentences": [
+    "Name⇥Age↵Musa⇥12",
+    "Item⇥Price↵Rice⇥$20",
+    "Monday⇥English↵Tuesday⇥science",
+    "Bo⇥south↵Makeni⇥north",
+    "Item⇥Price↵Bread⇥$2",
+    "Fatu⇥90%↵Abu⇥85%",
+    "8:00⇥Assembly↵8:30⇥Reading",
+    "Mango⇥5↵Banana⇥8↵Orange⇥3",
+    "Name:⇥Mariama Conteh↵Class:⇥5",
+    "Team A⇥3↵Team B⇥1",
+    "Day⇥Rain (mm)↵Monday⇥12",
+    "Pen⇥$1↵Ruler⇥$2↵Book⇥$5",
+    "Kenema⇥east↵Freetown⇥west",
+    "Isatu⇥Sorie⇥Kemoh",
+    "Name⇥Email↵Abu⇥abu@example.com"
+   ]
+  },
+  {
+   "name": "",
+   "count": 0,
+   "sentences": []
+  },
+  {
+   "name": "",
+   "count": 0,
+   "sentences": []
+  }
+ ]
+}

@@ -7,7 +7,9 @@
   A review (config.review) has a star for its number, and takes a whole row, under the lessons it covers.
 
   Results come from the helper (EduGame.ready().results): one board per lesson edition, named "<language>-<NN>" after
-  the lesson file's language ("en-03" for en and en-GB, "es-01" for es-la). tests/check_lessons.js checks that rule.
+  the lesson file's language ("en-03" for en and en-GB, "es-01" for es-la). A lesson whose keys sit in other places on
+  another keyboard has an edition of its own for it, listed in its package's config.editions (["en-GB"]), with its own
+  board ("en-gb-18"): passing it on one keyboard doesn't pass it on the other. tests/check_lessons.js checks that rule.
 */
 (function () {
   var t = EduGame.t;
@@ -22,7 +24,11 @@
     return e;
   }
 
-  function board(pkg) { return site.language.split("-")[0].toLowerCase() + "-" + pkg.config.lesson; }
+  function board(pkg) {
+    var code = site.language.toLowerCase();
+    var own = (pkg.config.editions || []).some(function (e) { return e.toLowerCase() === code; });
+    return (own ? code : code.split("-")[0]) + "-" + pkg.config.lesson;
+  }
 
   // "Lit 3: Reaching up: E and I" -> "Reaching up: E and I" (the number is in the circle); "Lit Gallium 3: ..." too (and "LIT ...", the old name)
   function shortTitle(title) {

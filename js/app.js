@@ -448,7 +448,7 @@
   // with a right-hand letter, then the right Shift with a left-hand letter. They fade from one to the next every few
   // seconds; the captions under the keyboard are buttons that show one picture and stop the turns. With
   // "reduce motion" set on the device, they only change when a caption is pressed. A picture with a Shift key in it
-  // shows the keyboard's letters as capitals.
+  // shows the keyboard's letters as capitals, and its symbols as shifted (? on the / key).
   var introFrames = null, frameShown = 0, frameTimer = null;
   function frameButtons() {
     var bar = make("div", "reach-frames");
@@ -468,7 +468,7 @@
     var reach = (introFrames[i] || {}).reach || {};
     var shifted = Object.keys(reach).some(function (f) { return /^Shift/.test(reach[f]); });
     var kb = introHolder.querySelector(".keyboard");
-    if (kb) { kb.classList.toggle("letters-up", shifted); }
+    if (kb) { kb.classList.toggle("letters-up", shifted); kb.classList.toggle("symbols-up", shifted); }   // ? on its key, not /
     document.querySelectorAll(".reach-frames button").forEach(function (b, n) {
       b.setAttribute("aria-pressed", n === i ? "true" : "false");
     });
@@ -727,6 +727,7 @@
       var span = make("span", cls, sentence.charAt(i) === " " ? "\u00a0" : sentence.charAt(i));
       if (typedKey !== null) { span.appendChild(make("span", "typed", typedKey)); }
       holder.appendChild(span);
+      if (specialByChar[sentence.charAt(i)] === "Enter") { holder.appendChild(make("br")); }   // a new line after Enter, as typed
     }
     holder = text;
     extras(sentence.length);
