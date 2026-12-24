@@ -29,6 +29,8 @@ with Edugame Kit.
   that Lit stands for Lessons In Typing. Ids, saves, scoreboards, the repository, and download file names don't change,
   so nobody's progress is lost.
 - **An icon** (it had none): two keyboard keys, L and T (for LIT), on Lit's navy square with a lighter edge, in the Edugame house style (Edugame Kit's docs/ICONS.md).
+- **Two wide logos in `art/`**, for places outside the game, like Lit's folder in Kolibri: `lit-wide.svg`, and
+  `lit-wide-typing.svg` with the word "Typing" (English only). They aren't in the downloads.
 - **Reviews after lessons 4, 8 and 12**, in English (en and en-GB): no new keys, the keyboard hidden while typing, and
   a faster pass mark (10, 12 and 15 words a minute; 90% accuracy). Each has 8 sentences in two named parts: review 1
   the home row (3) and E I R U (5); reviews 2 and 3 the latest group's keys (5) and everything so far (3), 20 to pick
