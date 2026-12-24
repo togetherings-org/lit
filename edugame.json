@@ -6,6 +6,7 @@
   "languages": ["en", "en-GB", "fr", "es-la", "en-gallium"],
   "separate_languages": ["en-gallium"],
   "icon": "icon.svg",
+  "icon_wide": "art/lit-wide.svg",
   "color": "#1c3557",
   "options": { "theme": "auto" },
   "content": ["keyboards", "lessons"],
@@ -44,6 +45,7 @@
       "id": "lesson-01",
       "title": "package.lesson_01",
       "description": "package.lesson_01_about",
+      "icon_wide": "art/wide/lesson-01.svg",
       "files": ["lessons/01/*"],
       "config": { "lesson": "01", "settings": {} }
     },
@@ -51,6 +53,7 @@
       "id": "lesson-02",
       "title": "package.lesson_02",
       "description": "package.lesson_02_about",
+      "icon_wide": "art/wide/lesson-02.svg",
       "languages": ["en", "en-GB"],
       "files": ["lessons/02/*"],
       "config": { "lesson": "02", "settings": {} }
@@ -59,6 +62,7 @@
       "id": "lesson-03",
       "title": "package.lesson_03",
       "description": "package.lesson_03_about",
+      "icon_wide": "art/wide/lesson-03.svg",
       "languages": ["en", "en-GB"],
       "files": ["lessons/03/*"],
       "config": { "lesson": "03", "settings": {} }
@@ -67,6 +71,7 @@
       "id": "lesson-04",
       "title": "package.lesson_04",
       "description": "package.lesson_04_about",
+      "icon_wide": "art/wide/lesson-04.svg",
       "languages": ["en", "en-GB"],
       "files": ["lessons/04/*"],
       "config": { "lesson": "04", "settings": {} }
@@ -75,6 +80,7 @@
       "id": "review-1",
       "title": "package.review_1",
       "description": "package.review_1_about",
+      "icon_wide": "art/wide/review-1.svg",
       "languages": ["en", "en-GB"],
       "files": ["lessons/r1/*"],
       "config": { "lesson": "r1", "review": 1, "settings": { "thresholds": { "accuracy": 90, "wpm": 10 }, "showKeyboard": false } }
@@ -83,6 +89,7 @@
       "id": "lesson-05",
       "title": "package.lesson_05",
       "description": "package.lesson_05_about",
+      "icon_wide": "art/wide/lesson-05.svg",
       "languages": ["en", "en-GB"],
       "files": ["lessons/05/*"],
       "config": { "lesson": "05", "settings": {} }
@@ -91,6 +98,7 @@
       "id": "lesson-06",
       "title": "package.lesson_06",
       "description": "package.lesson_06_about",
+      "icon_wide": "art/wide/lesson-06.svg",
       "languages": ["en", "en-GB"],
       "files": ["lessons/06/*"],
       "config": { "lesson": "06", "settings": { "thresholds": { "accuracy": 90, "wpm": 10 } } }
@@ -99,6 +107,7 @@
       "id": "lesson-07",
       "title": "package.lesson_07",
       "description": "package.lesson_07_about",
+      "icon_wide": "art/wide/lesson-07.svg",
       "languages": ["en", "en-GB"],
       "files": ["lessons/07/*"],
       "config": { "lesson": "07", "settings": { "thresholds": { "accuracy": 90, "wpm": 10 } } }
@@ -107,6 +116,7 @@
       "id": "lesson-08",
       "title": "package.lesson_08",
       "description": "package.lesson_08_about",
+      "icon_wide": "art/wide/lesson-08.svg",
       "languages": ["en", "en-GB"],
       "files": ["lessons/08/*"],
       "config": { "lesson": "08", "settings": { "thresholds": { "accuracy": 90, "wpm": 10 } } }
@@ -115,6 +125,7 @@
       "id": "review-2",
       "title": "package.review_2",
       "description": "package.review_2_about",
+      "icon_wide": "art/wide/review-2.svg",
       "languages": ["en", "en-GB"],
       "files": ["lessons/r2/*"],
       "config": { "lesson": "r2", "review": 2, "settings": { "thresholds": { "accuracy": 90, "wpm": 12 }, "showKeyboard": false } }
@@ -123,6 +134,7 @@
       "id": "lesson-09",
       "title": "package.lesson_09",
       "description": "package.lesson_09_about",
+      "icon_wide": "art/wide/lesson-09.svg",
       "languages": ["en", "en-GB"],
       "files": ["lessons/09/*"],
       "config": { "lesson": "09", "settings": { "thresholds": { "accuracy": 90, "wpm": 12 } } }
@@ -131,6 +143,7 @@
       "id": "lesson-10",
       "title": "package.lesson_10",
       "description": "package.lesson_10_about",
+      "icon_wide": "art/wide/lesson-10.svg",
       "languages": ["en", "en-GB"],
       "files": ["lessons/10/*"],
       "config": { "lesson": "10", "settings": { "thresholds": { "accuracy": 90, "wpm": 12 } } }
@@ -139,6 +152,7 @@
       "id": "lesson-11",
       "title": "package.lesson_11",
       "description": "package.lesson_11_about",
+      "icon_wide": "art/wide/lesson-11.svg",
       "languages": ["en", "en-GB"],
       "files": ["lessons/11/*"],
       "config": { "lesson": "11", "settings": { "thresholds": { "accuracy": 90, "wpm": 12 } } }
@@ -147,6 +161,7 @@
       "id": "lesson-12",
       "title": "package.lesson_12",
       "description": "package.lesson_12_about",
+      "icon_wide": "art/wide/lesson-12.svg",
       "languages": ["en", "en-GB"],
       "files": ["lessons/12/*"],
       "config": { "lesson": "12", "settings": { "thresholds": { "accuracy": 90, "wpm": 12 } } }
@@ -155,6 +170,7 @@
       "id": "review-3",
       "title": "package.review_3",
       "description": "package.review_3_about",
+      "icon_wide": "art/wide/review-3.svg",
       "languages": ["en", "en-GB"],
       "files": ["lessons/r3/*"],
       "config": { "lesson": "r3", "review": 3, "settings": { "thresholds": { "accuracy": 90, "wpm": 15 }, "showKeyboard": false } }
@@ -163,6 +179,7 @@
       "id": "lesson-13",
       "title": "package.lesson_13",
       "description": "package.lesson_13_about",
+      "icon_wide": "art/wide/lesson-13.svg",
       "languages": ["en", "en-GB"],
       "files": ["lessons/13/*"],
       "config": { "lesson": "13", "settings": { "thresholds": { "accuracy": 90, "wpm": 10 } } }
@@ -171,6 +188,7 @@
       "id": "lesson-14",
       "title": "package.lesson_14",
       "description": "package.lesson_14_about",
+      "icon_wide": "art/wide/lesson-14.svg",
       "languages": ["en", "en-GB"],
       "files": ["lessons/14/*"],
       "config": { "lesson": "14", "settings": { "thresholds": { "accuracy": 100, "wpm": 8 } } }
@@ -179,6 +197,7 @@
       "id": "lesson-15",
       "title": "package.lesson_15",
       "description": "package.lesson_15_about",
+      "icon_wide": "art/wide/lesson-15.svg",
       "languages": ["en", "en-GB"],
       "files": ["lessons/15/*"],
       "config": { "lesson": "15", "settings": { "thresholds": { "accuracy": 90, "wpm": 10 } } }
@@ -187,6 +206,7 @@
       "id": "lesson-16",
       "title": "package.lesson_16",
       "description": "package.lesson_16_about",
+      "icon_wide": "art/wide/lesson-16.svg",
       "languages": ["en", "en-GB"],
       "files": ["lessons/16/*"],
       "config": { "lesson": "16", "settings": { "thresholds": { "accuracy": 90, "wpm": 10 } } }
@@ -195,6 +215,7 @@
       "id": "review-4",
       "title": "package.review_4",
       "description": "package.review_4_about",
+      "icon_wide": "art/wide/review-4.svg",
       "languages": ["en", "en-GB"],
       "files": ["lessons/r4/*"],
       "config": { "lesson": "r4", "review": 4, "settings": { "thresholds": { "accuracy": 90, "wpm": 12 }, "showKeyboard": false } }
@@ -203,6 +224,7 @@
       "id": "lesson-17",
       "title": "package.lesson_17",
       "description": "package.lesson_17_about",
+      "icon_wide": "art/wide/lesson-17.svg",
       "languages": ["en", "en-GB"],
       "files": ["lessons/17/*"],
       "config": { "lesson": "17", "settings": { "thresholds": { "accuracy": 90, "wpm": 10 } } }
@@ -211,6 +233,7 @@
       "id": "lesson-18",
       "title": "package.lesson_18",
       "description": "package.lesson_18_about",
+      "icon_wide": "art/wide/lesson-18.svg",
       "languages": ["en", "en-GB"],
       "files": ["lessons/18/*"],
       "config": { "lesson": "18", "editions": ["en-GB"], "settings": { "thresholds": { "accuracy": 90, "wpm": 10 } } }
@@ -219,6 +242,7 @@
       "id": "lesson-19",
       "title": "package.lesson_19",
       "description": "package.lesson_19_about",
+      "icon_wide": "art/wide/lesson-19.svg",
       "languages": ["en", "en-GB"],
       "files": ["lessons/19/*"],
       "config": { "lesson": "19", "editions": ["en-GB"], "settings": { "thresholds": { "accuracy": 90, "wpm": 10 } } }
@@ -227,6 +251,7 @@
       "id": "lesson-20",
       "title": "package.lesson_20",
       "description": "package.lesson_20_about",
+      "icon_wide": "art/wide/lesson-20.svg",
       "languages": ["en", "en-GB"],
       "files": ["lessons/20/*"],
       "config": { "lesson": "20", "settings": { "thresholds": { "accuracy": 90, "wpm": 10 } } }
@@ -235,6 +260,7 @@
       "id": "review-5",
       "title": "package.review_5",
       "description": "package.review_5_about",
+      "icon_wide": "art/wide/review-5.svg",
       "languages": ["en", "en-GB"],
       "files": ["lessons/r5/*"],
       "config": { "lesson": "r5", "review": 5, "editions": ["en-GB"], "settings": { "thresholds": { "accuracy": 90, "wpm": 12 }, "showKeyboard": false } }

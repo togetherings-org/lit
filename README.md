@@ -66,11 +66,12 @@ lessons/
   01/                      LESSON 1, one edition per language:
     en.json  fr.json  es-la.json        the introduction page, keys taught, advice, practice sentences
   02/  03/  ...            the next lessons (English only so far: en.json, used by en and en-GB)
-art/                       the hand drawings (Inkscape SVGs), the source for js/hand-art.js, and the wide logos; none of it
-                           goes in the zips
+art/                       the hand drawings (Inkscape SVGs), the source for js/hand-art.js, the wide logos, and each
+                           lesson's wide picture (art/wide/); none of it goes in the zips
 tools/import_hands.py      rebuilds js/hand-art.js from art/
+tools/pictures.py          draws art/wide/ from the keys each lesson teaches (its letters are in glyphs.json)
 tests/                     check_lessons.js and engine_test.js (no browser needed), e2e_browser.py (plays every
-                           lesson and language),
+                           lesson and language), contrast.js (which text is hard to read: e2e_browser.py runs it),
                            kolibri_play.py (play steps for the kit's real-Kolibri test)
 .github/workflows/         checks and builds on every push; attaches the zips to a release; publishes the site
 .github/dependabot.yml     a pull request here for each Edugame Kit release (and for the GitHub actions)
@@ -193,7 +194,8 @@ merge it when **Checks passed** passes, after reading the release's **What games
    `config.lesson`), with its title and description in each `lang/<language>.json` (`package.lesson_02` ...), and
    its scoreboards to `scoring.boards.names` (`"en-02": "board.en_02"` ...). Settings that differ for this lesson go in
    its package's `config.settings`, like `{"thresholds": {"accuracy": 95, "wpm": 12}}`.
-4. Run `node tests/check_lessons.js`: it warns about any sentence using a key that has not been taught, and about
+4. Run `python3 tools/pictures.py` for its wide picture, and add `"icon_wide": "art/wide/lesson-02.svg"` to its package.
+5. Run `node tests/check_lessons.js`: it warns about any sentence using a key that has not been taught, and about
    keys without a finger. Then `edugame preview . --package lesson-02`.
 
 Keys in `knownKeys` / `newKeys`: case does not matter (`"A"`, `"a"`, `"TAB"`); `"space"` is the space bar; `"shift"` is
@@ -248,10 +250,15 @@ edugame kolibri-test .             plays every lesson in a throwaway real Kolibr
   the fingers, so Page 1's fingers can reach for keys (`js/hands.js`, `onKeyboard`: no outline, so the joins
   never show; the right hand rests turned 8 degrees, as real hands do, so its fingers curl the same way as the
   left hand's).
-* Wide logos (16:9), to use outside the game: `art/lit-wide.svg` (L I T on three keys) is the picture of Lit's folder in
-  the Faya Games channel on Kolibri, and works in every language. `art/lit-wide-typing.svg` has a bar that says "Typing"
-  under the keys, so it's for English only; nothing uses it yet. The letters are outlines, so they need no font. The
-  game's own icon is `icon.svg`.
+* Wide pictures (16:9), for Kolibri's cards (`"icon_wide"` in `edugame.json`): each lesson and review has its own,
+  `art/wide/<package>.svg`, with its number and the keys it teaches. `python3 tools/pictures.py` draws them; run it after
+  adding a lesson or changing its `newKeys` (GitHub's checks say when they're out of date), and never edit them by hand.
+  A lesson that teaches more than 5 keys needs a choice of which to show (`PICTURE_KEYS` in the script). Gallium's
+  lessons use the game's picture. Edugame Kit puts them all in each release's icons zip, never in the game's.
+* Wide logos (16:9), to use outside the game: `art/lit-wide.svg` (L I T on three keys) is the whole game's wide picture,
+  for Lit's folder in the Faya Games channel on Kolibri, and works in every language. `art/lit-wide-typing.svg` has a bar
+  that says "Typing" under the keys, so it's for English only; nothing uses it yet. The letters are outlines, so they
+  need no font. The game's own icon is `icon.svg`.
 * The picture beside the text (`images/lion-placeholder.png`) is a placeholder; the file names are set in `config.js` (`images`).
 * The AltGr layers of the UK and Latin American keyboards are not yet checked against the manufacturers' charts.
 
