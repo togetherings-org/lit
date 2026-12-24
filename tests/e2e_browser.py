@@ -10,7 +10,10 @@ language: Page 1 -> 2 -> 3, types every sentence, and checks that
 Then the website (edugame pages, with menu.html) and its standalone copy: the menu in the visitor's language, a passed
 lesson's result on the menu, Next lesson, the header's Lessons link, and Options going to the other language's page.
 
-    python -m tests.e2e_browser [--screenshots DIR]
+    python -m tests.e2e_browser [--screenshots DIR] [--only lesson-01,website]
+
+It types every lesson in real time, so all of it takes over 20 minutes. GitHub runs it in several jobs at once
+(build.yml's browser-jobs), each with its share of the lessons: EDUGAME_PART=2/4 runs what the second of four does.
 
 Needs Edugame Kit (pip install git+https://github.com/togetherings-org/edugame-kit) and Playwright.
 """
@@ -20,10 +23,11 @@ import os
 import re
 import sys
 import threading
+import time
 
 from playwright.sync_api import sync_playwright
 
-from edugame import cli, project as projects
+from edugame import cli, project as projects, testing
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 GAME = projects.load(ROOT)
@@ -423,13 +427,37 @@ def check_site(browser, shots):
     finally:
         server.shutdown()
         shutil.rmtree(work, ignore_errors=True)
-    print("website and standalone copy: OK")
+
+
+def seconds(package, lesson):
+    """About how long a lesson takes here, worked out from its sentences (type_text's speed, and the pause after each),
+    so that the jobs come out even without anyone timing a new lesson."""
+    total = 0
+    for code in languages(package):
+        total += 3                                       # opening it, Page 1, and the results
+        for one in edition(lesson, code).get("sentenceLists", []):
+            texts = one.get("sentences", [])
+            if one.get("count") and texts:
+                total += one["count"] * (0.07 * sum(len(t) for t in texts) / len(texts) + 0.75)
+    return round(total)
+
+
+WEBSITE = "website"
 
 
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--screenshots")
+    parser.add_argument("--only", help="run only these parts (package ids, and website), separated by commas")
     args = parser.parse_args()
+    parts = [(p["id"], seconds(p["id"], p["config"]["lesson"])) for p in GAME.packages()] + [(WEBSITE, 60)]
+    mine = testing.part(parts)
+    if args.only:
+        mine = args.only.split(",")
+        unknown = set(mine) - {name for name, _ in parts}
+        if unknown:
+            sys.exit("No such part: %s" % ", ".join(sorted(unknown)))
+    print("%d of %d parts, about %d minutes" % (len(mine), len(parts), sum(s for n, s in parts if n in mine) // 60 + 1), flush=True)
     if args.screenshots:
         os.makedirs(args.screenshots, exist_ok=True)
     errors = []
@@ -439,6 +467,9 @@ def main():
         context.on("page", lambda pg: (pg.on("pageerror", lambda e: errors.append(str(e))),
                                        pg.on("console", lambda m: problem(m) and errors.append(m.text))))
         for pkg in GAME.packages():
+            if pkg["id"] not in mine:
+                continue
+            started = time.time()
             server = cli.make_preview_server(ROOT, 0, package=pkg["id"])
             threading.Thread(target=server.serve_forever, daemon=True).start()
             base = "http://127.0.0.1:%d/" % server.server_address[1]
@@ -446,10 +477,13 @@ def main():
                 check(context, base, pkg["id"], pkg["config"]["lesson"], args.screenshots)
                 if "fr" in languages(pkg["id"]):
                     check_options(context, base, pkg["config"]["lesson"], args.screenshots)
-                print("%s: OK" % pkg["id"])
+                print("%s: OK (%d s)" % (pkg["id"], time.time() - started), flush=True)
             finally:
                 server.shutdown()
-        check_site(browser, args.screenshots)
+        if WEBSITE in mine:
+            started = time.time()
+            check_site(browser, args.screenshots)
+            print("website and standalone copy: OK (%d s)" % (time.time() - started), flush=True)
         browser.close()
     if errors:
         print("\n".join(errors))

@@ -86,6 +86,9 @@ with Edugame Kit.
   icon and an icon for phones' home screens, and each release has the icon's sizes in `<game>-<version>-icons.zip` (with a
   wide picture for Kolibri Studio). The Faya Games website now builds again by itself when the game's site is published
   (`secrets: inherit` in `pages.yml`).
+- The website moved to **faya.games** (it was faya.togetherings.org, which still leads there), so links to it changed.
+- **Edugame Kit 0.8.1** (was 0.7.0): each release also gets a ZIM file of the whole game, for Kiwix.
+- The README starts with the icon beside the name, and links to what's next.
 
 ## 0.25.0
 

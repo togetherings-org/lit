@@ -1,6 +1,8 @@
-# Lit Typing
+# <img src="icon.svg" alt="" width="32" height="32"> Lit Typing
 
-**[Play it](https://faya.togetherings.org/lit/)** · [Download Lit Typing](https://github.com/togetherings-org/lit/releases/latest)
+Learn to touch type, one lesson at a time.
+
+**[Play it](https://faya.games/lit/)** · [Download Lit Typing](https://github.com/togetherings-org/lit/releases/latest) · [What's next](https://faya.games/plans/#lit)
 
 Lit stands for Lessons In Typing (it was called LIT until version 0.26.0).
 
@@ -11,9 +13,9 @@ you upload to a channel in Kolibri Studio as an HTML5 app. It is a Scored Game m
 plugin can show scoreboards for it. Plain HTML, CSS and JavaScript: no frameworks, no network access, so it loads
 quickly and works offline.
 
-**[▶ Try Lit Typing in your browser: faya.togetherings.org/lit](https://faya.togetherings.org/lit/)**: every lesson, in
+**[▶ Try Lit Typing in your browser: faya.games/lit](https://faya.games/lit/)**: every lesson, in
 each of its languages and keyboards, from a menu. Each lesson has its own address, like
-`faya.togetherings.org/lit/en/lesson-03/` (`en-gb` for the UK keyboard, `fr`, `es-la`; the Gallium lessons are at
+`faya.games/lit/en/lesson-03/` (`en-gb` for the UK keyboard, `fr`, `es-la`; the Gallium lessons are at
 `en-gallium/gallium-01/` ...). Progress is kept in your
 browser only.
 
@@ -40,7 +42,7 @@ for 9-12, 10 for 13 and 15-20; lesson 14 needs 100% accuracy; reviews #1-#5: 10,
   Each bundle's `README.txt` lists its lessons. There is also **`lit-standalone-0.26.0.zip`**: every lesson with the
   menu, to use on its own without Kolibri or the internet (unzip it and open `index.html`). It isn't for Kolibri or
   other learning systems, since they need one zip per lesson to record each lesson as passed. Every push's zips are also in the Build run's Artifacts (game-zips).
-* **Live site** (GitHub Pages): [faya.togetherings.org/lit](https://faya.togetherings.org/lit/) - the menu and every
+* **Live site** (GitHub Pages): [faya.games/lit](https://faya.games/lit/) - the menu and every
   lesson in each language, to try or share a link. Nothing is reported to a coach there, and progress is kept in the browser only.
 * Or build them yourself with [Edugame Kit](https://github.com/togetherings-org/edugame-kit) (see below).
 
@@ -126,10 +128,10 @@ The site is made from `menu.html` and `js/menu.js` (`"pages": {"menu": ...}` in 
 zip):
 
 ```
-faya.togetherings.org/lit/                  the menu in the visitor's language (the last one chosen, or the browser's)
-faya.togetherings.org/lit/en/               the menu in English: every lesson as one button
-faya.togetherings.org/lit/en/lesson-03/     lesson 3, English, US keyboard (en-gb: UK keyboard; fr; es-la)
-faya.togetherings.org/lit/play/lesson-03/   an old address: goes to the new one
+faya.games/lit/                  the menu in the visitor's language (the last one chosen, or the browser's)
+faya.games/lit/en/               the menu in English: every lesson as one button
+faya.games/lit/en/lesson-03/     lesson 3, English, US keyboard (en-gb: UK keyboard; fr; es-la)
+faya.games/lit/play/lesson-03/   an old address: goes to the new one
 ```
 
 The kit adds a *Lessons* button to each lesson's header, and Options (⚙) changes language by going to the same lesson in
@@ -251,3 +253,7 @@ edugame kolibri-test .             plays every lesson in a throwaway real Kolibr
 ## Licence
 
 MIT, see `LICENSE`. Check that you have the right to publish any pictures you add to `images/`.
+
+---
+
+A resource in [Faya Games](https://faya.games/), a project by [Togetherings](https://github.com/togetherings-org).

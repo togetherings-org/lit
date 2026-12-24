@@ -11,11 +11,19 @@
   words, active voice, and the Oxford comma in English lists. Names that keep their capitals are in `_names`.
 - Games run in sandboxed frames (Kolibri): no forms that submit, `alert()`, pop-ups or downloads, and no `focus()`
   without a tap. Lit Typing saves each finished attempt.
+- **This project's `status` issue has only its version, what's next, and what's done**, in under 2,000 characters.
+  Anything still to do gets its own issue, and reference goes in `docs/` (togetherings-org/plans' README, "Current
+  progress").
+- **New issues** get the labels in togetherings-org/plans' README: `planned` or `idea`, `from-owner` or `from-claude`,
+  and a kind when one fits (`bug`, `accessibility`, `translation`, `documentation`, `help wanted`).
+- **Test pictures never go in the repository or the game's zip** (`screenshots/`, `kolibri-screenshots/`,
+  `games-page-screenshots/`).
 - **The version changes only in the first pull request after a release is published** (check the latest release
   first), never again before the next release: a significant update bumps the minor number, a smaller one only the
   patch; later pull requests add to that version's CHANGELOG section.
 - Every update: add to the CHANGELOG, then run
-  `node tests/check_lessons.js`, `node tests/engine_test.js`, `edugame check .` and `python -m tests.e2e_browser`.
+  `node tests/check_lessons.js`, `node tests/engine_test.js`, `edugame check .` and `python -m tests.e2e_browser` (over 20 minutes: `--only lesson-03,website` runs a part).
+  GitHub runs it in 4 jobs at once, sharing out the lessons by how long their sentences take to type.
   GitHub also plays lesson 1 in a real Kolibri and on the Edugame Hub games page (`tests/kolibri_play.py`).
 - **ACCESSIBILITY.md** says what the game does for the keyboard, screen readers, colour, text size, motion, and
   touch, and its known gaps. Keep it true: when a change adds or breaks one of these, update it in the same
