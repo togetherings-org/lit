@@ -66,7 +66,8 @@ lessons/
   01/                      LESSON 1, one edition per language:
     en.json  fr.json  es-la.json        the introduction page, keys taught, advice, practice sentences
   02/  03/  ...            the next lessons (English only so far: en.json, used by en and en-GB)
-art/                       the hand drawings (Inkscape SVGs): the source for js/hand-art.js
+art/                       the hand drawings (Inkscape SVGs), the source for js/hand-art.js, and the wide logos; none of it
+                           goes in the zips
 tools/import_hands.py      rebuilds js/hand-art.js from art/
 tests/                     check_lessons.js and engine_test.js (no browser needed), e2e_browser.py (plays every
                            lesson and language),
@@ -247,6 +248,10 @@ edugame kolibri-test .             plays every lesson in a throwaway real Kolibr
   the fingers, so Page 1's fingers can reach for keys (`js/hands.js`, `onKeyboard`: no outline, so the joins
   never show; the right hand rests turned 8 degrees, as real hands do, so its fingers curl the same way as the
   left hand's).
+* Wide logos (16:9), to use outside the game: `art/lit-wide.svg` (L I T on three keys) is the picture of Lit's folder in
+  the Faya Games channel on Kolibri, and works in every language. `art/lit-wide-typing.svg` has a bar that says "Typing"
+  under the keys, so it's for English only; nothing uses it yet. The letters are outlines, so they need no font. The
+  game's own icon is `icon.svg`.
 * The picture beside the text (`images/lion-placeholder.png`) is a placeholder; the file names are set in `config.js` (`images`).
 * The AltGr layers of the UK and Latin American keyboards are not yet checked against the manufacturers' charts.
 
