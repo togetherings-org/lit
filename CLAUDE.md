@@ -22,7 +22,8 @@
   first), never again before the next release: a significant update bumps the minor number, a smaller one only the
   patch; later pull requests add to that version's CHANGELOG section.
 - Every update: add to the CHANGELOG, then run
-  `node tests/check_lessons.js`, `node tests/engine_test.js`, `edugame check .` and `python -m tests.e2e_browser`.
+  `node tests/check_lessons.js`, `node tests/engine_test.js`, `edugame check .` and `python -m tests.e2e_browser` (over 20 minutes: `--only lesson-03,website` runs a part).
+  GitHub runs it in 4 jobs at once, sharing out the lessons by how long their sentences take to type.
   GitHub also plays lesson 1 in a real Kolibri and on the Edugame Hub games page (`tests/kolibri_play.py`).
 - **ACCESSIBILITY.md** says what the game does for the keyboard, screen readers, colour, text size, motion, and
   touch, and its known gaps. Keep it true: when a change adds or breaks one of these, update it in the same
