@@ -6,6 +6,7 @@ language: Page 1 -> 2 -> 3, types every sentence, and checks that
     the edition's own board (en-01, fr-01 ...)
   * the language changes in the kit's Options panel, with the lesson's own edition and keyboard
   * nothing is wider than a phone (390 px), and the browser shows no errors or warnings
+  * every page's text can be read, and its buttons found, in the light and the dark theme (tests/contrast.js)
 
 Then the website (edugame pages, with menu.html) and its standalone copy: the menu in the visitor's language, a passed
 lesson's result on the menu, Next lesson, the header's Lessons link, and Options going to the other language's page.
@@ -49,6 +50,23 @@ SANDBOX_WARNING = "can escape its sandboxing"
 
 def problem(message):
     return message.type == "error" or (message.type == "warning" and SANDBOX_WARNING not in message.text)
+
+
+with open(os.path.join(ROOT, "tests", "contrast.js"), encoding="utf-8") as f:
+    CONTRAST = f.read()
+
+
+def check_contrast(game, what):
+    """The page as it is now, in both themes: text at least 4.5:1 against what's behind it, and the edges of buttons
+    3:1 (tests/contrast.js). ACCESSIBILITY.md and the lessons' high contrast label in Kolibri say so."""
+    before = game.locator("html").evaluate("() => EduGame.theme()")
+    try:
+        for theme in ("light", "dark"):
+            game.locator("html").evaluate("(html, theme) => EduGame.setTheme(theme, false)", theme)
+            pale = game.locator("html").evaluate(CONTRAST)
+            assert not pale, "hard to see: %s, %s theme:\n  %s" % (what, theme, "\n  ".join(pale))
+    finally:
+        game.locator("html").evaluate("(html, theme) => EduGame.setTheme(theme, false)", before)
 
 
 def check_hands(game, page, code):
@@ -165,7 +183,10 @@ def play_stepwise(page, game, ed):
             continue
         note = game.locator("#sentence .type-note")
         if note.count():
-            notes.add(note.inner_text().split()[0])
+            kind = note.inner_text().split()[0]
+            if kind not in notes:
+                check_contrast(game, "the note \"%s ...\"" % kind)
+            notes.add(kind)
         if not slipped and game.locator("#strictNote").is_visible() and nxt not in ("q", "Backspace") \
                 and not game.locator("#sentence .type-note").count():
             slipped = True
@@ -173,6 +194,7 @@ def play_stepwise(page, game, ed):
             assert sentence.get_attribute("data-next") == "Backspace"
             assert game.locator("#sentence .ch.bad").count() == 1
             assert "fix" in game.locator("#sentence .type-note").inner_text()
+            check_contrast(game, "a mistake to fix")
             continue
         if nxt == "Backspace":
             page.keyboard.press("Backspace")
@@ -202,6 +224,7 @@ def play(page, game, lesson, slips=False):
             marks = game.locator("#sentence .miss, #sentence .swap-first, #sentence .bad, #sentence .extra").count()
             assert marks == 2, "two slips, two marks (%d)" % marks
             assert game.locator("#sentence .ok").count() == len(text) - 3, "everything else stays right"
+            check_contrast(game, "Page 3 with mistakes")
         page.wait_for_timeout(700)                   # the pause between sentences
     game.locator("#resultsBody .pass").wait_for()
     if slips:
@@ -254,12 +277,14 @@ def check(browser, base, package, lesson, shots):
             assert game.locator("#touchBody p kbd.keycap").count() == len(re.findall(r"\[[^\[\]\s][^\[\]]{0,11}\]", text)), code
             assert game.locator("#touchBody p strong").count() == len(re.findall(r"\*\*[^*]+\*\*", text)), code
             assert "**" not in game.locator("#touchBody").inner_text(), code
+            check_contrast(game, "%s, %s, Page 1" % (package, code))
             if shots and code == languages(package)[0]:
                 page.screenshot(path=os.path.join(shots, "%s-intro.png" % package))
             game.locator("#touchNext").click()
         if shots and code == languages(package)[0]:
             page.screenshot(path=os.path.join(shots, "%s-keys.png" % package))
         assert game.locator("#keysBody h2").inner_text() == ed["title"], code
+        check_contrast(game, "%s, %s, Page 2" % (package, code))
         # planned changes ({typed>fixed}) or "fix every mistake": played key by key as the page asks
         lists = [l for l in ed.get("sentenceLists", []) if l.get("count")]
         stepwise = any(l.get("fixAll") or any("{" in x for x in l.get("sentences", [])) for l in lists)
@@ -267,6 +292,7 @@ def check(browser, base, package, lesson, shots):
             play_stepwise(page, game, ed)
         else:
             play(page, game, lesson, slips=(code == languages(package)[0]))
+        check_contrast(game, "%s, %s, the results" % (package, code))
         store, record = saved(page)
         assert store["cmi.core.lesson_status"] == "passed" and "cmi.core.score.raw" not in store, store
         slipped = code == languages(package)[0] and not stepwise   # two slips in the first sentence: 2 mistakes in all
@@ -349,6 +375,9 @@ def check_site(browser, shots):
         assert page.locator("#menuGet a").first.get_attribute("href").endswith("/lit/releases/latest")
         assert "lit-standalone-" in page.locator("#menuGet").inner_text()
         assert "Kolibri" in page.locator("#menuGet").inner_text()
+        for button in ("lesson-01", "lesson-02", "review-1"):        # the next lesson, another, and a review, pointed at
+            page.locator("button[data-lesson=%s]" % button).hover()
+            check_contrast(page, "the menu, pointing at %s" % button)
         lessons.first.click()
         page.wait_for_url("**/lit/en/lesson-01/")
         assert page.locator(".eg-menu-link").inner_text().strip() == "Lessons"
@@ -362,6 +391,8 @@ def check_site(browser, shots):
         assert page.locator("button.lesson.passed").count() == 1
         assert page.locator("button.lesson.next").get_attribute("data-lesson") == "lesson-02"
         assert "%" in page.locator("button.lesson.passed .best").inner_text()
+        page.locator("button.lesson.passed").hover()
+        check_contrast(page, "the menu, pointing at a passed lesson")
         if shots:
             page.screenshot(path=os.path.join(shots, "site-menu.png"), full_page=True)
         lessons.nth(2).click()                                       # lesson 3, then British English: the same lesson

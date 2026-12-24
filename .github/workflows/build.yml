@@ -31,10 +31,11 @@ permissions:
 jobs:
   kit:
     name: Kit
-    uses: togetherings-org/edugame-kit/.github/workflows/game.yml@v0.8.1
+    uses: togetherings-org/edugame-kit/.github/workflows/game.yml@v0.9.0
     with:
       # Lit Typing's own check: a sentence using an untaught key, a key with no finger ... fails the build
-      tests: node tests/check_lessons.js && node tests/engine_test.js
+      # (and whether each lesson's wide picture is up to date with the keys it teaches)
+      tests: node tests/check_lessons.js && node tests/engine_test.js && python tools/pictures.py --check
       # Every lesson and language played on the kit's test page (Playwright)
       browser-tests: python -m tests.e2e_browser --screenshots screenshots
       browser-jobs: 4                      # ... in 4 jobs at once (about 6 minutes each, not over 20 as one)

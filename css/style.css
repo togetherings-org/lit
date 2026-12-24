@@ -86,8 +86,8 @@ button:focus-visible { outline: 4px solid var(--bad); outline-offset: 2px; }
 #practiceTop { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin-bottom: .5rem; }
 #progressText { margin: 0; color: var(--muted); }
 #capsWarning { background: var(--sun); color: var(--on-color); border-radius: 999px; padding: .05rem .8rem; font-weight: bold; font-size: .85rem; }
-/* the timer is deliberately small and faint: easy to ignore, easy to find */
-#timer { color: var(--muted); font-size: .85rem; opacity: .7; font-variant-numeric: tabular-nums; }
+/* the timer is deliberately small and quiet: easy to ignore, easy to find (no see-through text: it's too pale to read) */
+#timer { color: var(--muted); font-size: .85rem; font-variant-numeric: tabular-nums; }
 #sentence { font-family: Consolas, Menlo, "Courier New", monospace; font-size: clamp(1.4rem, 4.5vw, 2.1rem);
             line-height: 2.2; padding: .5rem; background: var(--field); border: 2px solid var(--ink); border-radius: 10px;
             min-height: 4rem; word-break: break-word; }
@@ -231,9 +231,9 @@ button:focus-visible { outline: 4px solid var(--bad); outline-offset: 2px; }
 .side-image { float: right; height: auto; margin: 0 0 .5rem 1rem; }
 .side-image.intro  { width: min(30%, 11rem); }
 .side-image.intro.own { width: min(40%, 16rem); }
-/* [E] in a lesson's own text: a key drawn as a key */
+/* [E] in a lesson's own text: a key drawn as a key (with its own colour, whatever button it's on) */
 kbd.keycap { display: inline-block; min-width: 1.6em; padding: 0 .35em; border: 1px solid var(--key-border);
-  border-bottom-width: 3px; border-radius: 5px; background: var(--field); font: inherit; font-weight: bold;
+  border-bottom-width: 3px; border-radius: 5px; background: var(--field); color: var(--ink); font: inherit; font-weight: bold;
   line-height: 1.4; text-align: center; }
 :root[data-theme="dark"] .side-image { background: #fff; border-radius: 12px; }   /* pictures with a white background stay tidy */
 /* results page: text on the left, the picture centred in the space to its right */
@@ -268,6 +268,7 @@ button.lesson { width: 100%; height: 100%; display: flex; align-items: center; g
 .lesson.passed .num { background: var(--ok); color: var(--on-ok); }
 .lesson.next { background: var(--sun); color: var(--on-color); }   /* the next lesson to do */
 .lesson.next .about { color: var(--on-color); }
+button.lesson:hover .about, button.lesson:hover .best { color: var(--on-color); }   /* on the yellow of a button pointed at */
 .lesson.next .num { background: var(--paper); color: var(--ink); }
 .lesson .tag { display: inline-block; padding: 0 .5rem; border-radius: 999px; font-size: .75rem; background: var(--ink); color: var(--paper); vertical-align: middle; }
 #menuGet { margin-top: 1.2rem; }                      /* "Download Lit Typing", under the lessons */

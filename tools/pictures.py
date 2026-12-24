@@ -1,0 +1,208 @@
+"""
+pictures.py - draws each lesson's and review's wide (16:9) picture, art/wide/<package>.svg, for Lit Typing's cards in
+Kolibri ("icon_wide" in edugame.json). They're never in the downloads; Edugame Kit adds them to each release's icons zip.
+
+    python tools/pictures.py            draw them all again
+    python tools/pictures.py --check    say which are out of date, and change nothing (GitHub's checks run this)
+
+A lesson has L, I, T on white keys, its number on a bigger white key, and the keys it teaches in gold. A review has its
+number and the word Review in gold. Everything comes from edugame.json and the lesson's own file (newKeys), so a new
+lesson gets its picture by running this. A picture has room for 5 keys: for a lesson that teaches more, the owner
+chooses which to show (PICTURE_KEYS). The owner approved how they look: ask before changing it.
+
+One picture serves every language of a lesson, so there are no words on them, apart from Review and the names on keys
+like Shift. Gallium's lessons (separate_languages) have none of their own: they use the game's, art/lit-wide.svg.
+
+Letters are drawn from tools/glyphs.json (DejaVu Sans Bold's outlines: ASCII, and French and Spanish letters), never as
+text, so the pictures look the same everywhere. Python's standard library only.
+"""
+import json
+import os
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+WIDTH, HEIGHT = 640, 360                        # the drawing's own units
+
+# For a lesson that teaches more than MOST_KEYS keys, which to show: {"lesson-21": ["*", "+", "=", "^", "["]}
+PICTURE_KEYS = {}
+
+# Lit Typing's colours, from its icon.svg
+NAVY = "#1c3557"
+WHITE = ("#f6f1e4", "#c9bfa6")                  # a key's top, and its edge
+GOLD = ("#fbbf24", "#c98a0c")
+
+MOST_KEYS = 5                                   # more than this in a row are too small to read
+KEY_NAMES = {"ShiftL": "Shift", "ShiftR": "Shift", "space": "Space"}
+
+
+class PictureError(Exception):
+    pass
+
+
+# ---------------------------------------------------------------- shapes
+
+_FONT = {}
+
+
+def font():
+    if not _FONT:
+        with open(os.path.join(ROOT, "tools", "glyphs.json"), encoding="utf-8") as f:
+            _FONT.update(json.load(f))
+    return _FONT
+
+
+def text_width(text, size):
+    return sum(glyph(ch)[0] for ch in text) * size / font()["units"]
+
+
+def glyph(ch):
+    try:
+        return font()["glyphs"][ch]
+    except KeyError:
+        raise PictureError("tools/glyphs.json has no outline for %r: add DejaVu Sans Bold's." % ch)
+
+
+def text(words, middle, baseline, size, colour):
+    x, scale, out = middle - text_width(words, size) / 2, size / font()["units"], []
+    for ch in words:
+        width, path = glyph(ch)
+        if path:
+            out.append('<path transform="translate(%.2f %.2f) scale(%.5f %.5f)" d="%s"/>' % (x, baseline, scale, -scale, path))
+        x += width * scale
+    return '<g fill="%s">%s</g>' % (colour, "".join(out))
+
+
+def key(x, y, w, h, label, size, colours, outlined=False):
+    """A key seen from the front: its edge shows below it. outlined: with a line of the background's colour round it,
+    for keys that overlap."""
+    top, edge = colours
+    line = ' stroke="%s" stroke-width="5"' % NAVY if outlined else ""
+    rect = '<rect x="%.2f" y="%.2f" width="%.2f" height="%.2f" rx="%.2f" fill="%s"%s/>'
+    return (rect % (x, y, w, h * 1.09, h * 0.17, edge, line) + rect % (x, y, w, h, h * 0.17, top, "")
+            + text(label, x + w / 2, y + h / 2 + size * 0.36, size, NAVY))
+
+
+def top_row(number, colours):
+    """L, I, T on overlapping white keys, and the number on a bigger key."""
+    lit, gap, number_width = 304, 30, 218 if len(number) > 1 else 150
+    left = (WIDTH - (lit + gap + number_width)) / 2
+    letters = "".join(key(left + i * 95, (24, 50, 24)[i], 114, 114, letter, 70, WHITE, outlined=True)
+                      for i, letter in enumerate("LIT"))
+    return letters + key(left + lit + gap, 16, number_width, 150, number, 124, colours)
+
+
+def bottom_row(labels):
+    """The gold keys: square ones for single characters, long ones for words (Backspace, Review)."""
+    y, h = 202, 130
+    if all(len(label) == 1 for label in labels):
+        gap = 16
+        w = min(h, (600 - (len(labels) - 1) * gap) / len(labels))
+        widths, size, y, h = [w] * len(labels), w * 0.58, y + (h - w) / 2, w
+    else:
+        gap, whole, side = 14, 580, 32                          # side: the least space beside a word
+        room = whole - gap * (len(labels) - 1)
+        size = 88 if len(labels) == 1 else 74
+        needs = lambda s: [h if len(label) == 1 else text_width(label, s) + 2 * side for label in labels]
+        while sum(needs(size)) > room and size > 30:
+            size -= 2
+        widths = needs(size)
+        if sum(widths) > room:
+            raise PictureError("These keys don't fit in a picture: %s." % " ".join(labels))
+        spare = (room - sum(widths)) / sum(len(label) > 1 for label in labels)
+        widths = [w if len(label) == 1 else w + spare for w, label in zip(widths, labels)]
+    x, out = (WIDTH - sum(widths) - gap * (len(widths) - 1)) / 2, []
+    for label, w in zip(labels, widths):
+        out.append(key(x, y, w, h, label, size, GOLD))
+        x += w + gap
+    return "".join(out)
+
+
+def lesson_svg(number, labels, review=False):
+    if review:
+        labels = ["Review"]
+    if not labels or len(labels) > MOST_KEYS:
+        raise PictureError("A picture shows 1 to %d keys, not %d." % (MOST_KEYS, len(labels)))
+    return ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 %d %d" width="%d" height="%d"><rect width="%d" height="%d" fill="%s"/>%s%s</svg>\n'
+            % (WIDTH, HEIGHT, WIDTH, HEIGHT, WIDTH, HEIGHT, NAVY, top_row(str(number), GOLD if review else WHITE), bottom_row(labels)))
+
+
+# ---------------------------------------------------------------- a package's picture
+
+def key_labels(new_keys):
+    """What's written on the gold keys: letters in capitals, one Shift for the left and right ones, and no space bar
+    beside other keys (it would make them all small)."""
+    out = []
+    for name in new_keys:
+        if name == "space" and len(new_keys) > 1:
+            continue
+        label = KEY_NAMES.get(name) or (name.upper() if len(name) == 1 else name)
+        if label not in out:
+            out.append(label)
+    return out
+
+
+def picture_of(package):
+    """The SVG for a package of edugame.json."""
+    config, name = package["config"], package["id"]
+    if config.get("review"):
+        return lesson_svg(config["review"], [], review=True)
+    # The English keys, or its first language's when it isn't written in English
+    languages = package.get("languages") or ["en"]
+    path = "lessons/%s/%s.json" % (config["lesson"], "en" if "en" in languages else languages[0])
+    with open(os.path.join(ROOT, path), encoding="utf-8") as f:
+        new_keys = json.load(f).get("newKeys") or []
+    chosen = PICTURE_KEYS.get(name)
+    if chosen:
+        unknown = [k for k in chosen if k not in new_keys]
+        if unknown:
+            raise PictureError("%s: PICTURE_KEYS has %s, which the lesson doesn't teach." % (name, " ".join(unknown)))
+        new_keys = chosen
+    labels = key_labels(new_keys)
+    if not labels:
+        raise PictureError("%s: %s lists no newKeys, so there's nothing to draw." % (name, path))
+    if len(labels) > MOST_KEYS:
+        raise PictureError("%s teaches %d keys (%s), and a picture has room for %d: the owner chooses which to show, in "
+                           "PICTURE_KEYS (tools/pictures.py)." % (name, len(labels), " ".join(labels), MOST_KEYS))
+    return lesson_svg(int(config["lesson"]), labels)
+
+
+def main():
+    check = "--check" in sys.argv[1:]
+    with open(os.path.join(ROOT, "edugame.json"), encoding="utf-8") as f:
+        game = json.load(f)
+    separate, problems, made = set(game.get("separate_languages", [])), [], set()
+    for package in game["packages"]:
+        if package.get("languages") and set(package["languages"]) <= separate:
+            continue
+        name = package["id"]
+        path = "art/wide/%s.svg" % name
+        made.add(name + ".svg")
+        if package.get("icon_wide") != path:
+            problems.append('%s: add "icon_wide": "%s" to its package in edugame.json.' % (name, path))
+        try:
+            svg = picture_of(package)
+        except PictureError as e:
+            problems.append(str(e))
+            continue
+        full = os.path.join(ROOT, path)
+        if check:
+            if not os.path.isfile(full):
+                problems.append("%s isn't there: run python tools/pictures.py." % path)
+                continue
+            with open(full, encoding="utf-8") as f:
+                if f.read() != svg:
+                    problems.append("%s is out of date: run python tools/pictures.py." % path)
+        else:
+            os.makedirs(os.path.dirname(full), exist_ok=True)
+            with open(full, "w", encoding="utf-8", newline="\n") as f:
+                f.write(svg)
+    folder = os.path.join(ROOT, "art", "wide")
+    for extra in sorted(set(os.listdir(folder) if os.path.isdir(folder) else []) - made):
+        problems.append("art/wide/%s belongs to no lesson in edugame.json." % extra)
+    if problems:
+        sys.exit("\n".join(problems))
+    print("%d wide pictures %s." % (len(made), "are up to date" if check else "drawn in art/wide/"))
+
+
+if __name__ == "__main__":
+    main()
