@@ -21,8 +21,13 @@
 - **The version changes only in the first pull request after a release is published** (check the latest release
   first), never again before the next release: a significant update bumps the minor number, a smaller one only the
   patch; later pull requests add to that version's CHANGELOG section.
-- **Wide pictures** (`art/wide/`, for Kolibri) are drawn by `python tools/pictures.py` from each lesson's `newKeys`:
-  run it for a new lesson, and never edit them by hand. The owner approved how they look: ask before changing it, and
+- **The look** (colours, title font, buttons, the lion's faces, badge, and counting keys) is Edugame Kit's bold look, set in
+  `edugame.json`'s `look` (the kit's docs/LOOK.md). The owner chose white on blue, with no cream, no key-shaped
+  buttons, and no light edge on buttons in the dark theme. `css/style.css` has the rest. The box for the sentence never
+  changes height within a lesson, and the keyboard never moves: `layoutPractice()` in `js/app.js` sizes both.
+- **Computer or Phone** (`phoneVersion` in `config.js`) is ready on the first page, but off until there's a phone version.
+- **Wide pictures** (`art/wide/`, for Kolibri), the lessons' logos (`images/logo/`), the counting keys, and
+  `js/lesson-keys.js` are made by `python tools/pictures.py` from each lesson's `newKeys`: run it for a new lesson, and never edit them by hand. The owner approved how they look: ask before changing it, and
   about which keys to show when a lesson teaches more than 5.
 - Every update: add to the CHANGELOG, then run
   `node tests/check_lessons.js`, `node tests/engine_test.js`, `python tools/pictures.py --check`, `edugame check .` and `python -m tests.e2e_browser` (over 20 minutes: `--only lesson-03,website` runs a part).

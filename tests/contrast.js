@@ -31,6 +31,9 @@
   const drawn = style => style.content !== "none" && style.content !== "normal";
   const words = style => drawn(style) ? style.content.replace(/^"|"$/g, "").trim() : "";
 
+  // Buttons and cards have a gradient from top to bottom. The page is checked twice: with each one's first colour, and
+  // with its last.
+  let pick = "first";
   // The fills an element puts behind its words: its own, and any layer it draws with ::before and ::after (the tall Enter key)
   function fills(el) {
     const layers = [getComputedStyle(el)];
@@ -38,7 +41,10 @@
       const s = getComputedStyle(el, p);
       if (drawn(s) && !words(s) && s.position === "absolute") { layers.push(s); }
     });
-    return layers.map(s => colour(s.backgroundColor));
+    return layers.map(s => {
+      const stops = (s.backgroundImage.match(/gradient\(.*\)/) || [""])[0].match(/rgba?\([^)]*\)/g);
+      return stops ? colour(stops[pick === "first" ? 0 : stops.length - 1]) : colour(s.backgroundColor);
+    });
   }
   // [the words' colour, the colour behind them], with every see-through layer between them and the page
   function seen(el, ink) {
@@ -70,12 +76,14 @@
     if (r < needed) { notes.add(what + ' "' + text.slice(0, 30) + '": ' + hex(pair[0]) + " on " + hex(pair[1]) + ", " + r.toFixed(2) + ":1"); }
   }
 
-  document.body.querySelectorAll("*").forEach(el => {
+  const look = () => document.body.querySelectorAll("*").forEach(el => {
     if (/^(SCRIPT|STYLE|NOSCRIPT|OPTION)$/.test(el.tagName) || !shown(el)) { return; }
     const style = getComputedStyle(el), inPicture = el instanceof SVGElement;
     const text = [...el.childNodes].filter(n => n.nodeType === 3).map(n => n.data).join(" ").trim();
     if (text && (!inPicture || el instanceof SVGTextContentElement)) {
-      check(name(el), text, seen(el, colour(inPicture ? style.fill : style.color)), TEXT);
+      const key = inPicture && el.parentElement.querySelector(".top");         // a new key drawn over a finger, on Page 2
+      check(name(el), text, key ? [colour(style.fill), colour(getComputedStyle(key).fill)].map(c => c.slice(0, 3))
+        : seen(el, colour(inPicture ? style.fill : style.color)), TEXT);
     }
     if (inPicture) { return; }
     ["::before", "::after"].forEach(p => {
@@ -90,5 +98,8 @@
       check(name(el) + " (its edge)", el.textContent.trim() || el.id, [best, page[1]], EDGE);
     }
   });
+  look();
+  pick = "last";
+  look();
   return [...notes];
 }

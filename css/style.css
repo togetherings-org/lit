@@ -1,25 +1,26 @@
-/* style.css - all the looks. Colours are variables at the top, so they are easy to change.
-   LIGHT colours are in :root; DARK mode overrides them in :root[data-theme="dark"] (js/prefs.js sets
-   data-theme from the "theme" setting / the learner's Options choice / the device's own setting). */
+/* style.css - all the looks. The page's colours, title font, buttons and pictures are the Edugame Kit's bold look, in Lit
+   Typing's colours (edugame.json: "look"; the kit's docs/LOOK.md): --eg-page, --eg-card, --eg-next ... The kit switches
+   them for the dark theme. The variables here are what only Lit Typing has: the typing, the keyboard and the hands. */
 :root {
-  --bg: #cfe8f3;           /* page background */
-  --paper: #fffdf7;        /* cards and the header */
-  --ink: #1d3557;          /* text and borders */
-  --muted: #5b6b7f;        /* quieter text */
-  --field: #ffffff;        /* white-ish boxes: buttons, the typing box */
-  --on-color: #1d3557;     /* text that sits on a pastel colour (keys, chips): always dark */
-  --sun: #f6c453;  --sun-hover: #fbd980;
-  --ok: #bfe6c3;   --on-ok: #1d3557;   --bad: #e4584a;
-  --bad-text: #b03a2e;                 /* red for words and marks: 4.5:1 or more on the page and the cards */
+  --bubble: #ffffff;       /* what the lion says, and the box for the typing */
+  --on-color: #1c3557;     /* text that sits on a pastel colour (keys): always dark */
+  --sun: #fbbf24;          /* the next letter, and the message over the box */
+  --ok: #bfe6c3;   --on-ok: #1c3557;
+  --bad-text: #b03a2e;                 /* red for words and marks: 4.5:1 or more on the bubble */
   --bad-fill: #b03a2e;                 /* red behind white text (a wrong key) */
-  --good: #1f7a3a; --warn: #b04a2a;    /* "Lesson complete" / "Not quite yet" text colours */
-  --notice-bg: #fff4d6;
-  --new-border: var(--ink);            /* the thick border on keys taught in THIS lesson */
-  --key-border: #999; --locked-bg: #ececec; --locked-fg: #666; --locked-border: #ccc;
-  --svg-key-stroke: #9aa5b1;
-  /* one colour per finger (also used for the keyboards and the hands) */
-  --f-lp: #f7b2ad; --f-lr: #f9d29c; --f-lm: #f6e58d; --f-li: #b8e0a2;
-  --f-ri: #9fd8e6; --f-rm: #a9bfef; --f-rr: #cdb4ee; --f-rp: #efb3d8; --f-lt: #d9d9d9; --f-rt: #d9d9d9;
+  --good: #1f7a3a; --warn: #b04a2a;    /* "Lesson complete" / "Not quite yet" */
+  --change: #8a5200;                   /* the letters to delete (the Backspace lesson) */
+  --done: linear-gradient(#1c7d55, #146a46 55%, #0d5236);  --done-edge: #0d5236;   /* a passed lesson's card */
+  --rule: #cfd9e5;                     /* a thin line in a bubble */
+  /* keys: white ones, like the logo's (tools/pictures.py), and the on-screen keyboard's locked ones */
+  --key-white: #f6f1e4; --key-white-edge: #c9bfa6;
+  --locked-bg: #34527c; --locked-edge: #284267; --locked-fg: #d3deec;
+  --next-key: #ff6b5c;                 /* the outline of the key to press next */
+  /* one colour per finger (also used for the keyboards and the hands), and its darker edge */
+  --f-lp: #f7b2ad; --f-lr: #f9d29c; --f-lm: #f6e58d; --f-li: #b8e0a2; --f-ri: #9fd8e6;
+  --f-rm: #a9bfef; --f-rr: #cdb4ee; --f-rp: #efb3d8; --f-lt: #d9d9d9; --f-rt: #d9d9d9;
+  --e-lp: #b5878a; --e-lr: #b69e7e; --e-lm: #b4ac73; --e-li: #87a982; --e-ri: #75a3b3;
+  --e-rm: #7c91ba; --e-rr: #9689b9; --e-rp: #af88a9; --e-lt: #9fa4aa; --e-rt: #9fa4aa;
   /* hand pictures */
   --hl: #e4584a;            /* outline drawn round a fingertip when its key is hovered (Page 2) */
   --skin: #4a2c1b;          /* skin tone (set from the Options page / config.js skinTones) */
@@ -29,73 +30,118 @@
 }
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --bg: #0d1626; --paper: #17233a; --ink: #e8eef8; --muted: #a3b3ca; --field: #223250;
-  --ok: #2e6a47; --on-ok: #f2fff6; --good: #7fe0a6; --warn: #ffa98a; --notice-bg: #4a3d12; --bad-text: #ff8a7a;
-  --new-border: #ffffff;
-  --key-border: #6e7f9c; --locked-bg: #26354f; --locked-fg: #a3b3ca; --locked-border: #34455f;
-  --svg-key-stroke: #566a8a;
+  --bubble: #213353;
+  --ok: #2e6a47; --on-ok: #f2fff6; --good: #7fe0a6; --warn: #ffa98a; --bad-text: #ff8a7a; --change: #e0a85a; --rule: #41587d;
+  --locked-bg: #2a3b59; --locked-edge: #21324e; --locked-fg: #b9c7dc;
   --hand-glow: drop-shadow(0 0 1.5px #fff) drop-shadow(0 0 4px rgba(255, 255, 255, .8));
+}
+/* A big window: everything a step bigger (the sizes are in rem), on top of the learner's own text size in Options */
+@media (min-width: 1600px) and (min-height: 850px) {
+  :root { font-size: 118.75%; }
+  :root[data-text-size="larger"] { font-size: 137.5% !important; } :root[data-text-size="largest"] { font-size: 156.25% !important; }
 }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
 html, body { margin: 0; }
-body { font-family: "Trebuchet MS", Verdana, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.5; }
+body { font-family: var(--eg-body-font); background: var(--eg-page); color: var(--eg-on-page); line-height: 1.5; }
+html[data-look] header.eg-header .eg-title { font-size: 1.3rem; }
+main { max-width: 80.6rem; margin: 0 auto; padding: 0 1rem .9rem; }
+h2, h3 { font-family: var(--eg-title-font); font-weight: 400; line-height: 1.2; }
+.load-error { font-weight: bold; }
+.only-heard { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }   /* for screen readers */
 
-header.eg-header { padding: .6rem 1rem; background: var(--paper); border-bottom: 3px solid var(--ink); }
-header.eg-header .eg-title { font-size: 1.3rem; }
-header.eg-header.eg-no-title { background: transparent; border-bottom: 0; }
-.load-error { color: var(--bad-text); font-weight: bold; }
-main { max-width: 52rem; margin: 0 auto; padding: 1rem; }
-section { background: var(--paper); border: 3px solid var(--ink); border-radius: 16px; padding: 1.25rem; }
-h2 { margin-top: 0; }
-h3 { margin-bottom: .3rem; }
+/* ---------- Buttons: the kit's (eg-button, and eg-next for the gold one). No shadows and no raised edges, only gradients.
+   On the dark theme they have no edge: they stand out by their colour. ---------- */
+.eg-button { font-size: 1.05rem; padding: .55rem 1.35rem; min-height: 2.75rem; }
+.eg-button.eg-next { font-size: 1.12rem; }
+.go-back::before { content: "\2039\00a0"; }
+main .eg-button:focus-visible { outline: 3px solid var(--eg-on-page); outline-offset: 3px; }
+.say .eg-button:focus-visible { outline-color: var(--eg-focus); }
+:root[data-theme="dark"] main .eg-button { border-color: transparent; background-clip: border-box; background-origin: border-box; }
+:root[data-theme="dark"] main .eg-button:not(.eg-next):not(:hover):not(:focus-visible) { background-image: linear-gradient(#5c75a3, #546c9a 50%, #4c6491); color: #fff; }
+/* (on a bubble, lighter ones: without an edge, a blue like the others would be lost there) */
+:root[data-theme="dark"] main .say .eg-button:not(.eg-next):not(:hover):not(:focus-visible) { background-image: linear-gradient(#b3c4e2, #8fa6cf); color: #13203a; }
+:root[data-theme="dark"] main .say .eg-button[aria-pressed="true"]:not(:hover):not(:focus-visible) { background-image: none; background: var(--eg-next) border-box; color: var(--eg-on-next); }
+.buttons { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .8rem; grid-column: 1 / -1; margin-top: 1rem; }
 
-/* buttons */
-button { font: inherit; font-weight: bold; padding: .65rem 1.1rem; border: 3px solid var(--ink);
-         border-radius: 12px; background: var(--field); color: var(--ink); cursor: pointer; }
-button.primary { background: var(--sun); color: var(--on-color); }
-button:hover:not(:disabled) { background: var(--sun-hover); color: var(--on-color); }
-button:disabled { opacity: .5; cursor: not-allowed; }
-button:focus-visible { outline: 4px solid var(--bad); outline-offset: 2px; }
-.buttons { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.25rem; }
+/* ---------- Every page: the lion on the left (.who), and what it says in its bubble (.say) ---------- */
+.scene { --who: 11rem; display: grid; grid-template-columns: var(--who) minmax(0, 1fr); gap: 0 2.4rem; align-items: center; align-content: center; }
+.who { display: flex; flex-direction: column; align-items: center; gap: 1.2rem; min-width: 0; }
+.lion { width: 100%; height: auto; display: block; }
+.logo { width: 100%; height: auto; display: block; }
+.say { position: relative; min-width: 0; background: var(--bubble); color: var(--eg-ink); border-radius: 1.6rem; padding: 1.25rem 1.8rem; }
+.say::after { content: ""; position: absolute; top: 50%; right: calc(100% - 1px); width: 34px; height: 44px; margin-top: -22px;
+              background: var(--bubble); clip-path: polygon(100% 0, 100% 100%, 0 78%); }      /* its point, towards the lion */
+.say h2 { margin: 0 0 .5em; font-size: 1.6rem; color: var(--eg-title); }
+.say p { margin: 0 0 .7em; } .say p:last-child { margin-bottom: 0; }
+/* the words, and a picture beside them */
+.cols { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 1.9rem; align-items: center; }
+.cols.only { grid-template-columns: minmax(0, 1fr); }
+/* [E] in a lesson's own text: a key drawn as a key (always white, whatever it's on) */
+/* (a key stays on one line with the comma or period after it) */
+.keep { white-space: nowrap; }
+kbd.keycap { display: inline-block; min-width: 1.6em; margin: 0 .1em .2em; padding: 0 .35em; border-radius: 6px; background: #fff; color: #1c3557;
+             box-shadow: 0 0 0 1px #9fb2c8, 0 4px 0 #9fb2c8; font: inherit; font-weight: bold; line-height: 1.4; text-align: center; }
 
-/* Page 2: new left-hand keys | the hands | new right-hand keys */
-.keylayout { display: grid; grid-template-columns: 1fr auto 1fr; grid-template-areas: "l h r"; column-gap: 1rem; align-items: start; margin: .5rem 0 0; }
-.keycol.left { grid-area: l; } .keycol.right { grid-area: r; text-align: right; } .keylayout .figure { grid-area: h; }
-.keycol h4 { margin: .2rem 0 .3rem; }
-.figure.small { width: 350px; max-width: 100%; min-width: 0; margin: 0 auto; }   /* the hands: 350px wide (less only if the screen is narrower) */
-.newkeys { list-style: none; padding: 0; margin: .25rem 0; }
-.newkeys li { display: flex; align-items: center; flex-wrap: wrap; gap: .1rem .6rem; margin: .35rem 0; }
-.keycol.right .newkeys li { flex-direction: row-reverse; text-align: right; }   /* key on the outside edge, as on the right hand */
-/* one hand hidden (lesson.hideHand): only that hand's column and picture are shown */
-.keylayout.one-hand { grid-template-columns: auto auto; justify-content: center; }
-.keylayout.one-hand.hide-right { grid-template-areas: "l h"; }
-.keylayout.one-hand.hide-left { grid-template-areas: "h r"; }
-@media (max-width: 48rem) {   /* narrow screens: the two lists side by side, the hands below them */
-  .keylayout { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "l r" "h h"; }
-  .keylayout.one-hand { grid-template-columns: minmax(0, 1fr); justify-content: stretch; }
-  .keylayout.one-hand.hide-right { grid-template-areas: "l" "h"; }
-  .keylayout.one-hand.hide-left { grid-template-areas: "r" "h"; }
-}
-/* hovering a coloured key or a listed key outlines its finger on the hands */
-#keysBody [data-finger]:hover { outline: 3px solid var(--hl); outline-offset: 1px; position: relative; z-index: 11; }
-.chip { display: inline-block; min-width: 4.5rem; text-align: center; padding: .15rem .6rem; color: var(--on-color); background: var(--fc, var(--field));
-        border: 2px solid var(--ink); border-radius: 8px; font-weight: bold; }
+/* ---------- Page 1: the introduction ---------- */
+#page-touch { --who: 21.25rem; column-gap: 2.25rem; }
+#page-touch .lion { width: 15.6rem; }
+#touchBody::after { top: 74%; }
+#touchBody h2 { font-size: 1.9rem; }
+#touchBody { font-size: 1.08rem; line-height: 1.45; }
+#touchBody .cols:not(.only) { grid-template-columns: minmax(0, .95fr) minmax(0, 1fr); }
+#touchBody .cols.only { font-size: 1.15rem; }
+.beside { min-width: 0; overflow: hidden; }
+.beside > img { display: block; max-width: 100%; height: auto; margin: 0 auto; border-radius: 12px; }
+/* "I'm typing on: Computer / Phone" (config.js phoneVersion) */
+.typing-on { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .7rem; margin-top: .8rem; padding-top: .8rem; border-top: 2px solid var(--rule); }
+.typing-on .eg-button { display: inline-flex; align-items: center; gap: .5rem; padding: .3rem .95rem; }
+.typing-on .eg-button[aria-pressed="true"]:not(:hover):not(:focus-visible) { background: var(--eg-chosen); color: var(--eg-on-chosen); }
+.typing-on svg { width: 1.4rem; height: 1.4rem; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 
-/* the sentence being typed */
-#practiceTop { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin-bottom: .5rem; }
-#progressText { margin: 0; color: var(--muted); }
-#capsWarning { background: var(--sun); color: var(--on-color); border-radius: 999px; padding: .05rem .8rem; font-weight: bold; font-size: .85rem; }
-/* the timer is deliberately small and quiet: easy to ignore, easy to find (no see-through text: it's too pale to read) */
-#timer { color: var(--muted); font-size: .85rem; font-variant-numeric: tabular-nums; }
-#sentence { font-family: Consolas, Menlo, "Courier New", monospace; font-size: clamp(1.4rem, 4.5vw, 2.1rem);
-            line-height: 2.2; padding: .5rem; background: var(--field); border: 2px solid var(--ink); border-radius: 10px;
-            min-height: 4rem; word-break: break-word; }
-.ch { display: inline-block; min-width: .6em; text-align: center; border-bottom: 3px solid transparent; }
+/* ---------- Page 2: the new keys. The buttons are at the bottom left, beside the keyboard, so it can be bigger ---------- */
+#page-keys { --who: 12.5rem; }
+#page-keys .lion { width: 10.6rem; }
+#keysBody { font-size: 1.1rem; }
+.new-key-hands svg { display: block; width: calc(var(--w) * .92px); max-width: 100%; height: auto; }
+.tip text { font: 700 17px var(--eg-title-font); fill: var(--on-color); }
+.tip .top { fill: var(--fc); } .tip .edge { fill: var(--fe); }
+.fo.resting { fill: none; stroke: none; }              /* a finger with no new key: only skin */
+.deck { min-width: 0; grid-column: 2; margin-top: 1rem; }
+#page-keys .buttons { grid-column: 1; grid-row: 2; align-self: end; flex-direction: column; align-items: stretch; gap: .7rem; margin: 0; }
+#page-keys .buttons .eg-button { padding-left: .6rem; padding-right: .6rem; }
+#page-keys .buttons .eg-next { font-size: 1.05rem; }
+#keysBest { display: flex; align-items: center; gap: .6rem; margin: 0 0 .3rem; font-size: .95rem; font-weight: 600; line-height: 1.3; }
+/* hovering a coloured key outlines its finger on the hands */
+#page-keys .key[data-finger]:hover { outline: 3px solid var(--next-key); outline-offset: 1px; position: relative; z-index: 11; }
+
+/* ---------- Page 3: typing. The box's height and letter size come from js/app.js (layoutPractice), once for a whole lesson ---------- */
+#page-practice { row-gap: .9rem; }
+#strip { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(max-content, 1fr) minmax(0, auto) minmax(max-content, 1fr); align-items: center;
+         gap: 1.1rem; height: 4.2rem; }
+@media (max-height: 700px) { #strip { height: 3.7rem; } }
+.strip-start, .strip-end { display: flex; align-items: center; gap: 1.1rem; }
+.strip-end { justify-content: flex-end; gap: 1.2rem; }
+#where p { margin: 0; white-space: nowrap; line-height: 1.25; }
+#progressText { font: 400 1.2rem/1.25 var(--eg-title-font); }
+#listName { max-width: 25rem; overflow: hidden; text-overflow: ellipsis; font-size: .95rem; font-weight: 600; }
+#counter .eg-progress { gap: 4px; }
+#counter img { height: 1.95rem; }
+#timer { font: 400 1.7rem/1 var(--eg-title-font); min-width: 4.2ch; text-align: right; font-variant-numeric: tabular-nums; }
+#message { margin: 0; padding: .2rem 1.2rem; border-radius: 1.1rem; font-size: 1.75rem; font-weight: 700; line-height: 1.25; text-align: center;
+           background: var(--sun); color: #1d1206; }
+#message:empty { visibility: hidden; }
+#message kbd.keycap { margin-bottom: .1em; line-height: 1.25; }
+#message.eg-answer { white-space: normal; background: var(--eg-card); }
+#message.eg-answer.eg-right { background: var(--eg-right); color: var(--eg-on-right); }
+#message.eg-answer.eg-wrong { background: var(--eg-wrong); color: var(--eg-on-wrong); }
+#page-practice .say { padding: 0; }
+#practiceDeck { margin-top: 0; }
+#sentence { font-family: Consolas, Menlo, "Courier New", monospace; font-size: 2.5rem; line-height: 1.62; padding: .3em .6em .32em; overflow: hidden;
+            text-align: left; }
+.word { white-space: nowrap; }              /* a word that doesn't fit goes down to the next line whole */
+.ch { display: inline-block; min-width: .6em; height: 1.62em; vertical-align: top; text-align: center; border-bottom: 3px solid transparent; }
 .ch.sym { font-family: "Segoe UI Symbol", "DejaVu Sans Mono", "Arial Unicode MS", sans-serif; }   /* Tab and Enter symbols */
-/* Page 3: name of the current sentence list, and the "fix every mistake" notice */
-#listName { margin: .1rem 0 .3rem; font-weight: bold; }
-#strictNote { margin: .3rem 0 .6rem; padding: .4rem .7rem; background: var(--notice-bg); border-left: 4px solid var(--sun); border-radius: 6px; font-size: .95rem; }
 .ch.ok  { background: var(--ok); color: var(--on-ok); }
 .ch.bad { background: var(--bad-fill); color: #fff; border-bottom-color: #7a1f16; text-decoration: underline wavy; } /* not colour alone */
 /* the four kinds of mistake (align.js), each with its own shape so colour is not the only sign */
@@ -111,51 +157,44 @@ button:focus-visible { outline: 4px solid var(--bad); outline-offset: 2px; }
 :root[data-theme="dark"] .ch.swap-first::after { color: #f2a33a; }   /* the swap mark, on the dark typing box */
 .extra { display: inline-block; width: .5em; margin: 0 -.05em; vertical-align: top; font-size: .55em; line-height: 1;
          color: #fff; background: var(--bad-fill); border-radius: 3px; text-align: center; padding: .1em 0; }
-#resultsBody .mistakes, #resultsBody .practise { margin-top: .4em; }
-.ch.cur { background: var(--sun); color: var(--on-color); border-bottom-color: var(--ink); }
-/* The note above the typing: a planned change to make (the Backspace lesson), or how to fix a mistake */
-#sentence.with-note { padding-top: 1.6em; }
-.tn-wrap { position: relative; display: inline; white-space: nowrap; }
-.type-note { position: absolute; bottom: 85%; left: 0; z-index: 2; white-space: nowrap; font-family: "Trebuchet MS", Verdana, sans-serif;
-        font-size: .5em; line-height: 1.35; color: var(--ink); background: var(--notice-bg); border: 2px solid #8a5200;
-        border-radius: 8px; padding: .15em .5em; }
-.type-note::after { content: ""; position: absolute; top: 100%; left: .8em; border: .45em solid transparent; border-top-color: #8a5200; }
-.type-note .keycap { font-size: .95em; padding: 0 .3em; }
-.ch.change { outline: 2px dashed #8a5200; outline-offset: -3px; }          /* letters to delete */
-:root[data-theme="dark"] .type-note, :root[data-theme="dark"] .type-note::after { border-color: #e0a85a; }
-:root[data-theme="dark"] .type-note::after { border-color: transparent; border-top-color: #e0a85a; }
-:root[data-theme="dark"] .ch.change { outline-color: #e0a85a; }
-/* Always occupies its line; only its visibility changes, so buttons below never jump. */
-#focusHint { color: var(--bad-text); font-weight: bold; margin: .4rem 0; min-height: 1.5em; visibility: hidden; }
-#focusHint.show { visibility: visible; }
-.note { background: var(--ok); color: var(--on-ok); border-radius: 8px; padding: .5rem .75rem; }
+.ch.cur { background: var(--sun); color: var(--on-color); border-bottom-color: currentColor; }
+.ch.change { outline: 2px dashed var(--change); outline-offset: -3px; }          /* letters to delete */
 
-/* results */
-.pass { color: var(--good); } .notyet { color: var(--warn); }
+/* ---------- Page 4: results ---------- */
+#page-results { --who: 18rem; padding-bottom: 2.5rem; }
+#resultsBody { display: flex; justify-content: space-between; align-items: center; gap: 1.5rem; padding: 1.8rem 2.4rem; font-size: 1.15rem; }
+#resultsBody h2 { font-size: 2.2rem; margin: 0; }
+.pass { color: var(--good) !important; } .notyet { color: var(--warn) !important; }
 .met::before { content: "\2713  "; color: var(--good); } .unmet::before { content: "\2717  "; color: var(--bad-text); }
+.eg-figures { margin: 1rem 0; }
+.eg-figures > * { display: flex; flex-direction: column; background: none; border-color: var(--eg-edge); }
+.eg-figures .name { font-weight: 600; } .eg-figures b { font-size: 2.3rem; } .eg-figures small { font-size: .5em; }
+.goal-badge { flex: none; text-align: center; font: 400 1.15rem/1.3 var(--eg-title-font); }
+.goal-badge img { display: block; width: 9.4rem; height: auto; margin: 0 auto .4rem; }
 
-/* on-screen keyboard: key size shrinks on narrow screens so all rows fit */
-/* width: max-content + auto side margins = the whole keyboard is centred as one block */
-/* every row is 15 key-widths wide, like a real keyboard; --key shrinks on narrow screens */
-.keyboard { --gap: 3px; --key: min(2.5rem, calc((100vw - 5.2rem) / 15 - 3px)); width: max-content; max-width: 100%; margin: 1rem auto; }
-.kb-row { display: flex; gap: var(--gap); margin-bottom: var(--gap); }
-/* Each key's look comes from three variables: --fc (fill), --bc (border colour), --bw (border width). */
-.key { position: relative; --fc: var(--field); --bc: var(--key-border); --bw: 1px;
+/* ---------- The on-screen keyboard. js/app.js sets --key, the size of a key, to fill the room there is ---------- */
+/* width: max-content + auto side margins = the whole keyboard is centred as one block; every row is 15 key-widths wide */
+.keyboard { --gap: 4px; --key: 1rem; --lip: calc(var(--key) * .11); width: max-content; margin: 0 auto; }
+.kb-row { display: flex; gap: var(--gap); margin-bottom: calc(var(--gap) + var(--lip)); }
+.kb-row:last-child { margin-bottom: var(--lip); }
+/* A key's look comes from two variables: --fc (its top) and --fe (its edge, showing below it, as on the logo). */
+.key { position: relative; --fc: var(--key-white); --fe: var(--key-white-edge);
        display: inline-flex; align-items: center; justify-content: center; flex: none; height: var(--key); white-space: nowrap;
        /* --w = how many normal-key widths wide (set per key by app.js: Tab 1.5, Enter 2.25, space 6.25 ...) */
        width: calc((var(--key) + var(--gap)) * var(--w, 1) - var(--gap));
-       background: var(--fc); border: var(--bw) solid var(--bc); color: var(--on-color);
-       border-radius: 6px; font-size: calc(var(--key) * .42); overflow: hidden; }
-  .f-lp { --fc: var(--f-lp); }
-  .f-lr { --fc: var(--f-lr); }
-  .f-lm { --fc: var(--f-lm); }
-  .f-li { --fc: var(--f-li); }
-  .f-ri { --fc: var(--f-ri); }
-  .f-rm { --fc: var(--f-rm); }
-  .f-rr { --fc: var(--f-rr); }
-  .f-rp { --fc: var(--f-rp); }
-  .f-lt { --fc: var(--f-lt); }
-  .f-rt { --fc: var(--f-rt); }
+       background: var(--fc); box-shadow: 0 var(--lip) 0 var(--fe); color: var(--on-color);
+       border-radius: calc(var(--key) * .17); font-size: calc(var(--key) * .42); }
+.key.long { font-size: calc(var(--key) * .34); }
+  .f-lp { --fc: var(--f-lp); --fe: var(--e-lp); }
+  .f-lr { --fc: var(--f-lr); --fe: var(--e-lr); }
+  .f-lm { --fc: var(--f-lm); --fe: var(--e-lm); }
+  .f-li { --fc: var(--f-li); --fe: var(--e-li); }
+  .f-ri { --fc: var(--f-ri); --fe: var(--e-ri); }
+  .f-rm { --fc: var(--f-rm); --fe: var(--e-rm); }
+  .f-rr { --fc: var(--f-rr); --fe: var(--e-rr); }
+  .f-rp { --fc: var(--f-rp); --fe: var(--e-rp); }
+  .f-lt { --fc: var(--f-lt); --fe: var(--e-lt); }
+  .f-rt { --fc: var(--f-rt); --fe: var(--e-rt); }
 /* normal / shifted labels. The keyboard gets "letters-up" (capitals) and/or "symbols-up" (shifted symbols);
    the Page 1 picture uses the single class "shifted" instead */
 .key .up, .key .ag, .key .as { display: none; }
@@ -165,41 +204,41 @@ button:focus-visible { outline: 4px solid var(--bad); outline-offset: 2px; }
 .keyboard.layer-ag .key.ltr .lo, .keyboard.layer-ag .key.sym .lo, .keyboard.layer-ags .key.ltr .lo, .keyboard.layer-ags .key.sym .lo { display: none; }
 .keyboard.layer-ag .key.ltr .ag, .keyboard.layer-ag .key.sym .ag { display: inline; }
 .keyboard.layer-ags .key.ltr .as, .keyboard.layer-ags .key.sym .as { display: inline; }
-.key.locked { --fc: var(--locked-bg); --bc: var(--locked-border); color: var(--locked-fg); }   /* after the f- rules so it wins */
-.key.new { --bw: 3px; --bc: var(--new-border); font-weight: bold; }
+/* Page 2: a new symbol typed with Shift shows on its key (@ on the 2 key); with both new, both show (' and ") */
+.key.sym.shows-shifted .lo { display: none; } .key.sym.shows-shifted .up, .key.sym.shows-both .up { display: inline; }
+.key.sym.shows-both .up { margin-left: .45em; } .keyboard.symbols-up .key.sym.shows-both .up { margin-left: 0; }
+.key.locked { --fc: var(--locked-bg); --fe: var(--locked-edge); color: var(--locked-fg); }   /* after the f- rules so it wins */
+.key.new { outline: 3px solid #fff; font-weight: bold; }
 /* the little raised bar on F and J */
 .key .bump { position: absolute; left: 50%; bottom: 13%; width: 36%; height: 3px; margin-left: -18%; background: currentColor; opacity: .5; border-radius: 2px; }
 /* The highlighted key must be drawn above its neighbours, or they cover its outline:
    position + z-index lift it out of the normal paint order. */
-.key.next { outline: 4px solid var(--bad); outline-offset: 1px; position: relative; z-index: 10; }
+.key.next { outline: 5px solid var(--next-key); outline-offset: 2px; z-index: 10; }
 .keyspacer { flex: none; height: var(--key); width: calc((var(--key) + var(--gap)) * var(--w, 1) - var(--gap)); visibility: hidden; }
 
 /* ISO Enter: ONE key in an L shape, two rows tall - full width on the top row, narrower on the row below.
-   It sits in the upper row and is drawn taller (the row below keeps a gap for it). The border and fill are two
-   layers cut to the L shape, so they follow the state colours (--bc, --bw, --fc) like every other key. */
-.key.isoenter { --U: calc(var(--key) + var(--gap)); height: calc(var(--key) * 2 + var(--gap)); align-self: flex-start;
-                margin-bottom: calc(-1 * (var(--key) + var(--gap))); background: none; border: 0; overflow: visible; }
-.key.isoenter::before, .key.isoenter::after { content: ""; position: absolute; inset: 0; }
-.key.isoenter::before { background: var(--bc);
+   It sits in the upper row and is drawn taller (the row below keeps a gap for it). Its edge and its top are two
+   layers cut to the L shape, so they follow the state colours (--fe, --fc) like every other key. */
+.key.isoenter { --U: calc(var(--key) + var(--gap)); --H: calc(var(--key) * 2 + var(--gap) + var(--lip)); height: var(--H); align-self: flex-start;
+                margin-bottom: calc(-1 * (var(--key) + var(--gap) + var(--lip))); background: none; box-shadow: none; border-radius: 0; }
+.key.isoenter::before, .key.isoenter::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: var(--H); border-radius: calc(var(--key) * .17);
   clip-path: polygon(0 0, 100% 0, 100% 100%, calc(var(--U) * .25) 100%, calc(var(--U) * .25) var(--key), 0 var(--key)); }
-.key.isoenter::after { background: var(--fc);
-  clip-path: polygon(var(--bw) var(--bw), calc(100% - var(--bw)) var(--bw), calc(100% - var(--bw)) calc(100% - var(--bw)),
-                     calc(var(--U) * .25 + var(--bw)) calc(100% - var(--bw)), calc(var(--U) * .25 + var(--bw)) calc(var(--key) - var(--bw)),
-                     var(--bw) calc(var(--key) - var(--bw))); }
+.key.isoenter::before { background: var(--fe); transform: translateY(var(--lip)); }
+.key.isoenter::after { background: var(--fc); }
 .key.isoenter .lbl { position: absolute; z-index: 1; left: 0; right: 0; top: 0; height: var(--key); display: flex; align-items: center; justify-content: center; }
 /* outlines cannot follow the L shape, so the highlight uses a shadow that does */
-.key.isoenter.next, #keysBody .key.isoenter[data-finger]:hover { outline: none; z-index: 10; }
-.key.isoenter.next { filter: drop-shadow(2px 0 0 var(--bad)) drop-shadow(-2px 0 0 var(--bad)) drop-shadow(0 2px 0 var(--bad)) drop-shadow(0 -2px 0 var(--bad)); }
-#keysBody .key.isoenter[data-finger]:hover { filter: drop-shadow(2px 0 0 var(--hl)) drop-shadow(-2px 0 0 var(--hl)) drop-shadow(0 2px 0 var(--hl)) drop-shadow(0 -2px 0 var(--hl)); }
+.key.isoenter.new, .key.isoenter.next, #page-keys .key.isoenter[data-finger]:hover { outline: none; z-index: 10; }
+.key.isoenter.new { filter: drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff); }
+.key.isoenter.next, #page-keys .key.isoenter[data-finger]:hover {
+  filter: drop-shadow(3px 0 0 var(--next-key)) drop-shadow(-3px 0 0 var(--next-key)) drop-shadow(0 3px 0 var(--next-key)) drop-shadow(0 -3px 0 var(--next-key)); }
 
-/* hand pictures (shapes carry class names only; the colours are all here) */
-.figure { margin: 1rem auto; max-width: 34rem; }
+/* ---------- Hand pictures (shapes carry class names only; the colours are all here) ---------- */
 .hands-svg { display: block; width: 100%; height: auto; }
 .skin { fill: var(--skin); stroke: var(--skin-outline); stroke-width: 3; stroke-linejoin: round; }
 /* Page 1: the lesson's keyboard with the hands over it (hands.js onKeyboard). The holder crops the arms. */
-.intro-keyboard { position: relative; width: max-content; max-width: 100%; margin: 1rem auto 0;
-                  overflow: hidden; clear: both; }
-.intro-keyboard .keyboard { margin: 0; }
+.intro-keyboard { position: relative; width: max-content; overflow: hidden; }
+.intro-keyboard .keyboard { --gap: 3px; margin: 0; }
+.intro-keyboard .key { outline: 0; }
 .intro-keyboard .key.off { visibility: hidden; }
 .hands-real { position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; }
 .hands-real path, .hands-real circle { fill: var(--skin); stroke: none; }
@@ -207,72 +246,134 @@ button:focus-visible { outline: 4px solid var(--bad); outline-offset: 2px; }
 .hands-real.reach-frame { opacity: 0; transition: opacity .6s; }
 .hands-real.reach-frame.shown { opacity: 1; }
 @media (prefers-reduced-motion: reduce) { .hands-real.reach-frame { transition: none; } }
-.reach-frames { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; margin: .6rem 0 0; }
-.reach-frames button { font-weight: normal; padding: .35rem .8rem; }
-.reach-frames button[aria-pressed="true"] { background: var(--sun); color: var(--on-color); }
+.reach-frames { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; margin: .6rem 0 0; padding: 4px; }
+.reach-frames .eg-button { font-size: 1rem; padding: .25rem .8rem; min-height: 2.4rem; }
+.reach-frames .eg-button[aria-pressed="true"]:not(:hover):not(:focus-visible) { background: var(--sun); color: var(--on-color); }
 .hands-over { opacity: var(--hand-opacity); pointer-events: none; filter: var(--hand-glow); }   /* the mouse "sees" the keys under the hands */
 .hands-open { filter: var(--hand-glow); }
-.bump { fill: var(--svg-key-stroke); }
 /* finger colours on Page 2: one rule per finger, using the same colours as the keyboard */
-.fo { stroke: var(--skin-outline); stroke-width: 2; opacity: .9; }
-.fo-lp { fill: var(--f-lp); } .fo-rp { fill: var(--f-rp); }
-.fo-lr { fill: var(--f-lr); } .fo-lm { fill: var(--f-lm); } .fo-li { fill: var(--f-li); }
-.fo-ri { fill: var(--f-ri); } .fo-rm { fill: var(--f-rm); } .fo-rr { fill: var(--f-rr); }
-.fo-lt { fill: var(--f-lt); } .fo-rt { fill: var(--f-rt); }
-/* the open hands are drawn larger than the keyboard hands, so their lines are thinner */
+.fo { stroke: var(--skin-outline); stroke-width: 1.8; opacity: .9; }
+.fo-lp { fill: var(--f-lp); }
+.fo-lr { fill: var(--f-lr); }
+.fo-lm { fill: var(--f-lm); }
+.fo-li { fill: var(--f-li); }
+.fo-ri { fill: var(--f-ri); }
+.fo-rm { fill: var(--f-rm); }
+.fo-rr { fill: var(--f-rr); }
+.fo-rp { fill: var(--f-rp); }
+.fo-lt { fill: var(--f-lt); }
+.fo-rt { fill: var(--f-rt); }
 .hands-open .skin { stroke-width: 3; }
-.hands-open .fo { stroke-width: 1.8; }
-.hands-open .hr { stroke-width: 4.5; }
-/* highlight rings: invisible until a finger is hovered on Page 2 */
-.hr { fill: none; stroke: var(--hl); stroke-width: 3; stroke-linejoin: round; visibility: hidden; pointer-events: none; }
+/* highlight rings: invisible until a finger's key is hovered on Page 2 */
+.hr { fill: none; stroke: var(--hl); stroke-width: 4.5; stroke-linejoin: round; visibility: hidden; pointer-events: none; }
 .hr.on { visibility: visible; }
-
-/* pictures floated beside the text; each place has its own size */
-.side-image { float: right; height: auto; margin: 0 0 .5rem 1rem; }
-.side-image.intro  { width: min(30%, 11rem); }
-.side-image.intro.own { width: min(40%, 16rem); }
-/* [E] in a lesson's own text: a key drawn as a key (with its own colour, whatever button it's on) */
-kbd.keycap { display: inline-block; min-width: 1.6em; padding: 0 .35em; border: 1px solid var(--key-border);
-  border-bottom-width: 3px; border-radius: 5px; background: var(--field); color: var(--ink); font: inherit; font-weight: bold;
-  line-height: 1.4; text-align: center; }
-:root[data-theme="dark"] .side-image { background: #fff; border-radius: 12px; }   /* pictures with a white background stay tidy */
-/* results page: text on the left, the picture centred in the space to its right */
-.result-layout { display: flex; align-items: center; gap: 1rem; }
-.result-text { flex: 0 1 auto; }
-.result-pic { flex: 1 1 0; min-width: 5rem; display: flex; justify-content: center; align-items: center; }
-.side-image.result { float: none; margin: 0; width: min(100%, 9rem); }
-.figure, #page-results .buttons { clear: both; }
-
-/* The Options panel is the Edugame Kit's (edugame.js); the header above is its header, in Lit Typing's colours. */
 
 #capture { position: absolute; left: 0; top: 0; width: 1px; height: 1px; opacity: 0; }
 
-/* The menu of lessons (menu.html: the website and the offline copy). Each lesson is one oval button. */
-#menuTop { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .3rem 1rem; margin-bottom: .8rem; }
-#menuTop h2 { margin: 0; }
-#menuSummary { color: var(--muted); font-weight: bold; }
-.lessons { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr; gap: .6rem; }
+/* ---------- The menu of lessons (menu.html: the website and the offline copy). Each lesson is one card ---------- */
+#page-menu, #menuGet { max-width: 70rem; margin: 0 auto 1.1rem; }
+#menuTop { display: grid; grid-template-columns: 18.5rem 9.4rem minmax(0, 1fr); gap: 0 2.1rem; align-items: center; margin: .25rem 0 1.1rem; }
+#menuTop .say { justify-self: start; padding: 1.1rem 1.9rem; }
+#menuTop h2 { margin: 0; font-size: 1.8rem; }
+#menuSummary { font-size: 1.15rem; font-weight: 600; }
+.group { margin: 0 0 1.15rem; }
+.group-top { display: flex; align-items: center; justify-content: space-between; gap: .6rem; margin: 0 0 .55rem; }
+.group-top h3 { margin: 0; font-size: 1.3rem; }
+.group-top .eg-progress { gap: 4px; flex: none; } .group-top img { height: 2.25rem; }
+.lessons { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr; gap: .7rem; }
 @media (min-width: 46rem) { .lessons { grid-template-columns: 1fr 1fr; } }   /* two columns on wide screens */
 .lessons li { margin: 0; }
 .lessons li.review { grid-column: 1 / -1; }   /* a review: the whole row, under the lessons it covers */
-.lesson.review .num { background: var(--sun); color: #1d3557; }          /* a review: a blue star on yellow */
-.lesson.review.passed .num { background: var(--ok); color: var(--on-ok); }
-button.lesson { width: 100%; height: 100%; display: flex; align-items: center; gap: .8rem; text-align: left; border-radius: 999px;
-                padding: .5rem 1.3rem .5rem .5rem; font-weight: normal; min-height: 4.2rem; }
-.lesson .num { flex: none; width: 2.9rem; height: 2.9rem; border-radius: 50%; border: 3px solid var(--ink); display: flex;
-               align-items: center; justify-content: center; font-weight: bold; font-size: 1.25rem; background: var(--field); color: var(--ink); }
-.lesson .text { display: flex; flex-direction: column; min-width: 0; line-height: 1.25; }
-.lesson .name { font-weight: bold; }
-.lesson .about { font-size: .88rem; color: var(--muted); }
-.lesson .best { font-size: .88rem; font-weight: bold; color: var(--good); }
-.lesson.passed .num { background: var(--ok); color: var(--on-ok); }
-.lesson.next { background: var(--sun); color: var(--on-color); }   /* the next lesson to do */
-.lesson.next .about { color: var(--on-color); }
-button.lesson:hover .about, button.lesson:hover .best { color: var(--on-color); }   /* on the yellow of a button pointed at */
-.lesson.next .num { background: var(--paper); color: var(--ink); }
-.lesson .tag { display: inline-block; padding: 0 .5rem; border-radius: 999px; font-size: .75rem; background: var(--ink); color: var(--paper); vertical-align: middle; }
-#menuGet { margin-top: 1.2rem; }                      /* "Download Lit Typing", under the lessons */
-#menuGet h2 { font-size: 1.15rem; margin: 0 0 .4rem; }
+button.lesson { width: 100%; height: 100%; min-height: 4.1rem; display: flex; align-items: center; gap: .8rem; padding: .5rem .9rem; text-align: left; cursor: pointer;
+                font: inherit; line-height: 1.25; background: var(--eg-plain); color: var(--eg-ink); border: 2px solid transparent; border-radius: 13px;
+                background-origin: border-box; }
+:root[data-theme="dark"] button.lesson:not(.passed):not(.next) { border-color: var(--eg-edge); }
+button.lesson.next { background: var(--eg-next) border-box; color: var(--eg-on-next); }          /* the next lesson to do */
+button.lesson.passed { background: var(--done) border-box; color: #fff; }
+button.lesson:hover { filter: brightness(1.06); }
+button.lesson.passed:hover { filter: none; border-color: #fff; }
+button.lesson:focus-visible { outline: 3px solid var(--eg-on-page); outline-offset: 2px; }
+.lesson .text { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.lesson .name { font: 400 1.03rem/1.25 var(--eg-title-font); }
+.lesson .about, .lesson .best { font-size: .88rem; }
+.lesson .about { color: var(--eg-quiet); } .lesson.next .about { color: inherit; }
+.lesson .best { font-weight: 600; }
+.lesson .num { flex: none; width: 2.6rem; height: 2.6rem; border-radius: 50%; border: 2px solid currentColor; display: flex; align-items: center; justify-content: center;
+               font: 400 1.2rem/1 var(--eg-mark-font); }
+.lesson.next .num { background: #fff; }
+.lesson.review:not(.passed) .num { background: var(--sun); color: #1d1206; border-color: #1d1206; }
+.lesson.passed .num { border-color: transparent; }
+.lesson .num img { width: 3.1rem; height: 3.1rem; flex: none; }
+/* the keys it teaches: white, like the logo's, on every card (with a thin edge on a pale one) */
+.lesson .keys { flex: none; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px; max-width: 11.5rem; }
+.lesson .keys i { min-width: 1.75rem; height: 1.75rem; margin-bottom: 3px; padding: 0 .35rem; border-radius: 6px; text-align: center;
+                  font: 400 .95rem/1.75rem var(--eg-title-font); background: var(--key-white); color: var(--on-color); box-shadow: 0 3px 0 var(--key-white-edge); }
+.lesson.next .keys i { box-shadow: 0 3px 0 #b27a1c; }
+.lesson:not(.passed):not(.next) .keys i { background: #f3ecdb; box-shadow: 0 3px 0 #b9ae93, 0 0 0 1px #b9ae93; }
+#menuGet h2 { font-size: 1.3rem; margin: 0 0 .4rem; }
 #menuGet p, #menuGet li { margin: .3rem 0; }
-#menuGet a { color: var(--ink); font-weight: bold; }
-#moreNote { margin: .9rem 0 0; padding: .4rem .7rem; background: var(--notice-bg); border-left: 4px solid var(--sun); border-radius: 6px; font-size: .95rem; }
+#menuGet a { color: inherit; font-weight: bold; }
+/* the kit's footer, in line with the cards */
+body > .eg-footer { max-width: 72rem; margin-top: 0; }
+#moreNote { margin: 0; padding: .6rem 1rem; background: var(--bubble); color: var(--eg-ink); border-radius: 13px; font-weight: 600; }
+
+/* ---------- Tablets and small windows ---------- */
+@media (max-width: 999px) {
+  .scene { column-gap: 1.75rem; }
+  #page-touch { --who: 12.5rem; } #page-touch .lion { width: 10rem; }
+  #touchBody .cols:not(.only) { grid-template-columns: minmax(0, 1fr); row-gap: 1rem; }
+  #page-keys { --who: 7rem; } #page-keys .lion { width: 100%; }
+  #keysBody .cols:not(.only) { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); }
+  #page-keys .deck, #page-keys .buttons { grid-column: 1 / -1; grid-row: auto; }
+  #page-keys .buttons { flex-direction: row-reverse; justify-content: flex-start; align-items: center; margin-top: 1rem; }
+  #keysBest { margin: 0 auto 0 0; }
+  #page-practice { --who: 6.9rem; }
+  #strip { gap: .7rem; } #counter img { height: 1.6rem; } #message { font-size: 1.25rem; }
+  #page-results { --who: 10.6rem; } .goal-badge img { width: 6.5rem; }
+  #menuTop { grid-template-columns: 12.5rem 6.9rem minmax(0, 1fr); gap: 0 1.75rem; }
+}
+@media (min-width: 1000px) and (max-height: 700px) { #touchBody { font-size: 1rem; } #page-touch .lion { width: 12.5rem; } #touchBody h2 { font-size: 1.6rem; margin-bottom: .35em; } #touchBody { padding-top: .9rem; padding-bottom: .9rem; } #page-touch .buttons { margin-top: .7rem; } .reach-frames { gap: .3rem; margin-top: .35rem; } .reach-frames .eg-button { min-height: 2rem; padding: .05rem .8rem; font-size: .95rem; line-height: 1.4; } .reach-frames kbd.keycap { margin-bottom: .1em; line-height: 1.2; } #keysBody { font-size: 1.02rem; padding: .9rem 1.6rem; } }
+/* a phone on its side */
+@media (max-height: 480px) {
+  main { padding: 0 .6rem .4rem; }
+  html[data-look] header.eg-header { padding: 3px 10px; } html[data-look] header.eg-header .eg-icon { height: 1.8rem; }
+  .say::after { width: 24px; height: 30px; margin-top: -15px; }
+  #page-touch { align-items: start; } #touchBody::after { top: 9rem; }
+  #page-practice { --who: 5.75rem; row-gap: .4rem; } #page-practice .say { border-radius: 1rem; }
+  #strip { height: 2.3rem; } #strip .eg-button { min-height: 0; padding: .15rem .75rem; font-size: .95rem; }
+  #progressText { font-size: 1rem; } #where { display: flex; gap: .6rem; } #listName { display: none; } #timer { font-size: 1.25rem; } #counter { display: none; } #message { font-size: 1.2rem; padding: 0 .8rem; }
+  #resultsBody { padding: 1rem 1.6rem; } #resultsBody h2 { font-size: 1.6rem; } .eg-figures { margin: .6rem 0; } .goal-badge img { width: 5rem; }
+  .key.next { outline-width: 3px; outline-offset: 1px; } .key.new { outline-width: 2px; }
+}
+/* an upright phone: the lion is over its bubble, and small beside the line at the top while typing */
+@media (max-width: 599px) {
+  main { padding: 0 .55rem .5rem; }
+  html[data-look] header.eg-header { flex-wrap: nowrap; padding: 5px 8px; gap: 8px; }
+  html[data-look] header.eg-header .eg-title { font-size: 1rem; line-height: 1.12; } html[data-look] header.eg-header .eg-icon { height: 1.9rem; }
+  html[data-look] header.eg-header .eg-buttons { gap: 6px; } html[data-look] header.eg-header .eg-buttons button { width: 38px; height: 36px; padding: 0; min-width: 0; }
+  html[data-look] header.eg-header .eg-menu-link { padding: .3rem .6rem; white-space: nowrap; }
+  .scene, #page-touch { grid-template-columns: minmax(0, 1fr); row-gap: 1.25rem; align-content: start; }
+  .who { flex-direction: row; justify-content: center; gap: .6rem; }
+  .say { border-radius: 1.25rem; padding: 1rem; } .say h2, #touchBody h2 { font-size: 1.4rem; }
+  .say::after, #touchBody::after { top: auto; bottom: calc(100% - 1px); right: auto; left: 50%; width: 34px; height: 24px; margin: 0 0 0 -17px; clip-path: polygon(0 100%, 100% 100%, 50% 0); }
+  .cols, #touchBody .cols:not(.only), #keysBody .cols:not(.only) { grid-template-columns: minmax(0, 1fr); row-gap: 1rem; }
+  .deck { grid-column: 1; }
+  .buttons, #page-keys .buttons { margin-top: 0; flex-wrap: wrap; } .buttons .eg-button { flex: 1; padding-left: .5rem; padding-right: .5rem; }
+  #page-touch .who { justify-content: space-between; } #page-touch .logo { width: 60%; } #page-touch .lion { width: 34%; } #page-touch .logo[hidden] + .lion { margin: 0 auto; }
+  #touchBody::after { left: 82%; }
+  .typing-on b { flex-basis: 100%; } .typing-on .eg-button { flex: 1; justify-content: center; }
+  #page-keys .lion { width: 6rem; } .new-key-hands svg { margin: 0 auto; } #keysBest { flex-basis: 100%; }
+  #page-keys .deck { margin-top: 0; }
+  #page-practice { position: relative; row-gap: .5rem; }
+  #page-practice .who { position: absolute; left: 0; top: 0; width: 3rem; }
+  #strip { display: flex; flex-wrap: wrap; align-content: flex-start; gap: .3rem .5rem; height: 6.4rem; padding-left: 3.6rem; }
+  .strip-start { gap: .5rem; } #strip .go-back { font-size: 0; min-height: 0; padding: .35rem .75rem; } #strip .go-back::before { content: "\2039"; font-size: 1.4rem; line-height: 1; }
+  .strip-end { margin-left: auto; } #counter { display: none; } #timer { font-size: 1.3rem; } #progressText { font-size: 1.05rem; } #where { white-space: normal; } #listName { max-width: 11rem; font-size: .85rem; }
+  #message { order: 3; flex: none; width: calc(100% + 3.6rem); margin-left: -3.6rem; min-height: 2.1rem; padding: .2rem .8rem; font-size: 1.2rem; }
+  #page-practice .say { border-radius: .95rem; } #page-practice .say::after { display: none; }
+  .key.next { outline-width: 3px; outline-offset: 0; } .key.new { outline-width: 2px; }
+  #page-results .lion { width: 9.4rem; } #resultsBody { flex-direction: column-reverse; align-items: flex-start; padding: 1rem; gap: .8rem; } #resultsBody h2 { font-size: 1.6rem; }
+  .goal-badge { display: flex; align-items: center; gap: .6rem; } .goal-badge img { width: 4rem; margin: 0; } .eg-figures b { font-size: 1.8rem; }
+  #menuTop { grid-template-columns: minmax(0, 1fr) 5.25rem; gap: .5rem .6rem; } #menuTop .say { grid-column: 1 / -1; justify-self: stretch; margin-top: .9rem; } #menuTop .say::after { left: 85%; }
+  .lesson .keys { max-width: 8.2rem; } .group-top img { height: 1.65rem; }
+}

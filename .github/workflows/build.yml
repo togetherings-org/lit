@@ -31,7 +31,7 @@ permissions:
 jobs:
   kit:
     name: Kit
-    uses: togetherings-org/edugame-kit/.github/workflows/game.yml@v0.9.0
+    uses: togetherings-org/edugame-kit/.github/workflows/game.yml@v0.10.0
     with:
       # Lit Typing's own check: a sentence using an untaught key, a key with no finger ... fails the build
       # (and whether each lesson's wide picture is up to date with the keys it teaches)

@@ -1,10 +1,12 @@
 <!doctype html>
 <!--
   Lit Typing - this page is only the "frame": empty pages that the JavaScript fills in.
-  The lesson (the touch-typing page, keys, finger advice, practice sentences), the keyboard and all the wording
+  The lesson (the introduction, keys, finger advice, practice sentences), the keyboard and all the wording
   live in lessons/, keyboards/ and lang/, so this file has no text of its own. data-t="<key>" marks a word from
   lang/<language>.json, which the Edugame Kit's helper fills in. The helper also adds the header at the top: the
   lesson's title and the Options button.
+
+  Every page has the lion on the left and what it says in a big bubble beside it (class "scene").
 
   Pages, in order:
     Page 1  The lesson's introduction  (its "intro": what is touch typing, leaving the home row ...; left out when it has none)
@@ -19,53 +21,62 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Lit Typing</title>
+<!-- First of all, so the page has its colours from the start (Edugame Kit's bold look: "look" in edugame.json) -->
+<script src="edugame-config.js"></script> <!-- made by the Edugame Kit: the words (lang/), settings and this lesson -->
+<script src="edugame.js"></script>        <!-- the kit's helper: saving, language, theme, the look, the header and Options -->
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
 <main>
   <!-- Page 1: the lesson's introduction -->
-  <section id="page-touch" hidden>
-    <div id="touchBody"></div>
+  <section id="page-touch" class="scene" hidden>
+    <div class="who">
+      <img id="lessonLogo" class="logo" alt="" hidden>    <!-- the lesson's number and keys: images/logo/, made by tools/pictures.py -->
+      <img class="lion" alt="" data-face-at="waiting">
+    </div>
+    <div id="touchBody" class="say"></div>
     <div class="buttons">
-      <button type="button" id="touchNext" class="primary" data-t="next"></button>
+      <button type="button" id="touchNext" class="eg-button eg-next" data-t="next"></button>
     </div>
   </section>
 
   <!-- Page 2: the new keys and which finger to use -->
-  <section id="page-keys" hidden>
-    <div id="keysBody"></div>
+  <section id="page-keys" class="scene" hidden>
+    <div class="who"><img class="lion" alt="" data-face-at="shown"></div>
+    <div id="keysBody" class="say"></div>
+    <div id="keysDeck" class="deck"><div id="keysKeyboard" class="keyboard"></div></div>
     <div class="buttons">
-      <button type="button" id="startBtn" class="primary" data-t="start"></button>
-      <button type="button" id="keysBack" data-t="back"></button>
+      <p id="keysBest" hidden></p>
+      <button type="button" id="startBtn" class="eg-button eg-next" data-t="start"></button>
+      <button type="button" id="keysBack" class="eg-button go-back" data-t="back"></button>
     </div>
   </section>
 
-  <!-- Page 3: typing practice -->
-  <section id="page-practice" hidden>
-    <div id="practiceTop">
-      <p id="progressText"></p>
-      <span id="capsWarning" hidden></span>
-      <span id="timer">0:00</span>
+  <!-- Page 3: typing practice. Nothing here changes size while typing, so the keyboard never moves (layout() in js/app.js) -->
+  <section id="page-practice" class="scene" hidden>
+    <div id="strip">
+      <div class="strip-start">
+        <button type="button" id="practiceBack" class="eg-button go-back" data-t="back"></button>
+        <div id="where"><p id="progressText"></p><p id="listName" hidden></p></div>
+      </div>
+      <!-- What to know now, one thing at a time: click to type, Caps Lock, what to change or fix, how the sentence went -->
+      <p id="message"></p>
+      <div class="strip-end"><span id="counter"></span><span id="timer">0:00</span></div>
     </div>
-    <p id="strictNote" hidden></p>
-    <p id="listName" hidden></p>
-    <div id="sentence" aria-live="off"></div>
-    <!-- Always takes up space (hidden with CSS visibility) so showing it never moves the buttons -->
-    <p id="focusHint" data-t="clickToType"></p>
-    <div id="practiceKeyboard" class="keyboard"></div>
-    <div class="buttons">
-      <button type="button" id="practiceBack" data-t="backToKeys"></button>
-    </div>
+    <div class="who"><img id="typingLion" class="lion" alt=""></div>
+    <div class="say"><div id="sentence" aria-live="off"></div></div>
+    <div id="practiceDeck" class="deck"><div id="practiceKeyboard" class="keyboard"></div></div>
   </section>
 
   <!-- Page 4: results -->
-  <section id="page-results" hidden>
-    <div id="resultsBody" aria-live="polite"></div>
+  <section id="page-results" class="scene" hidden>
+    <div class="who"><img id="resultsLion" class="lion" alt=""></div>
+    <div id="resultsBody" class="say" aria-live="polite"></div>
     <div class="buttons">
-      <button type="button" id="nextLessonBtn" class="primary" data-t="nextLesson" hidden></button> <!-- website only -->
-      <button type="button" id="retryBtn" class="primary" data-t="tryAgain"></button>
-      <button type="button" id="resultsBack" data-t="reviewKeys"></button>
+      <button type="button" id="nextLessonBtn" class="eg-button eg-next" data-t="nextLesson" hidden></button> <!-- website only -->
+      <button type="button" id="retryBtn" class="eg-button" data-t="tryAgain"></button>
+      <button type="button" id="resultsBack" class="eg-button go-back" data-t="reviewKeys"></button>
     </div>
   </section>
 </main>
@@ -75,8 +86,6 @@
        autocorrect="off" spellcheck="false" data-t-attr="aria-label:typeHere">
 
 <!-- ========== SCRIPTS (the order matters) ========== -->
-<script src="edugame-config.js"></script> <!-- made by the Edugame Kit: the words (lang/), settings and this lesson -->
-<script src="edugame.js"></script>        <!-- the kit's helper: saving, language, theme, the header and Options -->
 <script src="js/core.js"></script>        <!-- shared TT object -->
 <script src="config.js"></script>         <!-- settings and pass marks -->
 <script src="js/prefs.js"></script>       <!-- the hands' skin tone, an option in the Options panel -->
