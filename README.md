@@ -66,8 +66,8 @@ lessons/
   01/                      LESSON 1, one edition per language:
     en.json  fr.json  es-la.json        the introduction page, keys taught, advice, practice sentences
   02/  03/  ...            the next lessons (English only so far: en.json, used by en and en-GB)
-art/                       the hand drawings (Inkscape SVGs), the source for js/hand-art.js, the wide logos, and each
-                           lesson's wide picture (art/wide/); none of it goes in the zips
+art/                       the hand drawings (Inkscape SVGs), the source for js/hand-art.js, the wide logos, each lesson's
+                           wide picture (art/wide/), and the lion's faces (art/lion/); none of it goes in the zips
 tools/import_hands.py      rebuilds js/hand-art.js from art/
 tools/pictures.py          draws art/wide/ from the keys each lesson teaches (its letters are in glyphs.json)
 tests/                     check_lessons.js and engine_test.js (no browser needed), e2e_browser.py (plays every
@@ -259,6 +259,10 @@ edugame kolibri-test .             plays every lesson in a throwaway real Kolibr
   for Lit's folder in the Faya Games channel on Kolibri, and works in every language. `art/lit-wide-typing.svg` has a bar
   that says "Typing" under the keys, so it's for English only; nothing uses it yet. The letters are outlines, so they
   need no font. The game's own icon is `icon.svg`.
+* The lion (`art/lion/`): five faces, `smiling`, `surprised`, `excited`, `confused`, and `winking`, to replace the
+  placeholder below (#45). They're all the same size and in the same place, so one can be swapped for another. A page can
+  only show the ones copied to `images/`, since `art/` isn't in the zips. The smiling face was made with Google's Gemini
+  for Lit Typing, then redrawn as shapes; the other faces were made from it.
 * The picture beside the text (`images/lion-placeholder.png`) is a placeholder; the file names are set in `config.js` (`images`).
 * The AltGr layers of the UK and Latin American keyboards are not yet checked against the manufacturers' charts.
 

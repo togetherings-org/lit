@@ -15,6 +15,8 @@ with Edugame Kit.
   number and the keys it teaches, drawn by `tools/pictures.py` (`art/wide/`). The game's own is `art/lit-wide.svg`.
   They're in each release's icons zip, not in the game's.
 - **Edugame Kit 0.9.0** (was 0.8.1), for those pictures.
+- **A new lion**, as SVGs with five faces (`art/lion/`): smiling, surprised, excited, confused, and winking. No page shows
+  him yet: he'll replace the old lion when the pages are redesigned (#45).
 
 - **Lessons 17 to 20** (en and en-GB, #37), 30 sentences each, 10 words a minute and 90% accuracy to pass:
   - **17:** the apostrophe, hyphen, question mark, and exclamation mark (' - ? !).
