@@ -1153,6 +1153,7 @@
   if (window.ResizeObserver) { new ResizeObserver(layout).observe(document.querySelector("header.eg-header") || document.body); }   // (its pictures loaded, or a long title)
   document.addEventListener("edugame:textsizechange", layout);
   if (document.fonts && document.fonts.ready) { document.fonts.ready.then(layout); }
+  if (document.fonts && document.fonts.addEventListener) { document.fonts.addEventListener("loadingdone", layout); }   // (the typing font loads with the first sentence)
 
   // ---------------------------------------------------------------- another language (Options)
   // The Options button and panel are the Edugame Kit's (appearance, language, and the skin tone from prefs.js).

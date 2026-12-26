@@ -8,6 +8,7 @@
   "icon": "icon.svg",
   "icon_wide": "art/lit-wide.svg",
   "color": "#1c3557",
+  "fonts": { "text": "atkinson", "mono": true, "credits": ["DejaVu Sans Bold (Bitstream and the DejaVu team)"] },
   "options": { "theme": "auto" },
   "look": {
     "style": "bold",
@@ -24,7 +25,7 @@
     }
   },
   "content": ["keyboards", "lessons"],
-  "exclude": ["art/*", "tools/*", "tests/*", "README.md", "ACCESSIBILITY.md", "CHANGELOG.md", "CLAUDE.md", "site/*", "_site/*"],
+  "exclude": ["art/*", "docs/*", "tools/*", "tests/*", "README.md", "ACCESSIBILITY.md", "CHANGELOG.md", "CLAUDE.md", "site/*", "_site/*"],
   "scoring": {
     "fields": [
       { "key": "acc", "label": "score.accuracy", "unit": "%", "order": "desc", "min": 0, "max": 100, "total": "average" },
