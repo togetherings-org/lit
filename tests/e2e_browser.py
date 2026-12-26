@@ -184,10 +184,11 @@ def where(game):
     found = game.locator("#sentence").evaluate("""box => {
       const at = e => { const r = e.getBoundingClientRect(); return [r.left, r.top, r.width, r.height].map(Math.round); };
       const cut = [...box.querySelectorAll(".word")].filter(w => new Set([...w.querySelectorAll(".ch")].map(c => Math.round(c.getBoundingClientRect().top))).size > 1);
-      return { places: [at(box), at(document.getElementById("practiceKeyboard"))], cut: cut.map(w => w.textContent), hidden: box.scrollHeight > box.clientHeight + 2 };
+      return { places: [at(box), at(document.getElementById("practiceKeyboard"))], cut: cut.map(w => w.textContent), hidden: box.scrollHeight > box.clientHeight + 2 && [box.scrollHeight, box.clientHeight, box.clientWidth, box.style.fontSize,
+                 box.querySelector(".ch").getBoundingClientRect().width, box.innerText] };
     }""")
     assert not found["cut"], found["cut"]
-    assert not found["hidden"], "part of the sentence is out of sight"
+    assert not found["hidden"], "part of the sentence is out of sight: %s" % found["hidden"]
     return json.dumps(found["places"])
 
 

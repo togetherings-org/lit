@@ -61,7 +61,8 @@ edugame.json               the version, languages, scoring, and the packages: on
 config.js                  the DEFAULT settings (pass marks, timer, pictures, skin tones ...)
 index.html  css/  js/      the page frame, the look and the program (the same for every lesson)
 images/logo/               each lesson's logo, for its first page, and the menu's (made by tools/pictures.py)
-fonts/                     the titles' letters (DejaVu Sans Bold, only the ones the game uses: edugame fonts)
+fonts/                     the titles' letters (DejaVu Sans Bold, only the ones the game uses: edugame fonts). The other fonts are the kit's
+docs/translations/         a spreadsheet for translators for each language but English (edugame review)
 lang/<language>.json       the wording on screen in one language, and the finger and skin tone names
 keyboards/<language>.json  one physical keyboard: rows, Shift/AltGr layers, dead keys, which finger types which key
 lessons/
@@ -223,6 +224,9 @@ to pick at random each attempt; `0` = unused) and the `sentences`. An attempt ty
   `lang/sw.json` with the English words to translate; put the language's own name in `_language`. Then add
   `keyboards/sw.json` (copy the nearest keyboard) and an edition of each lesson, `lessons/NN/sw.json`, written for
   that language and keyboard.
+* **The spreadsheets for translators** (`docs/translations/`) have every word in `lang/` beside the English. Run `edugame review .` whenever words
+  change: GitHub's checks fail when they're out of date. Blank rows are mostly the names of lessons that are only in English so far.
+  They don't have a lesson's own text yet (its introduction and advice): that's in `lessons/01/fr.json` and `es-la.json`.
 * **New keyboard for a language** (like `en-GB`): add the code to `languages`, `keyboards/<code>.json`, and a
   `lang/<code>.json` with just its `_language` name. It uses its base language's lessons and words until it has its own.
 * Keyboard options: `isoEnter` (L-shaped Enter), `altGr` (an Alt and an AltGr key, plus two more layers on the keys),

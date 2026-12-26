@@ -31,7 +31,12 @@ with Edugame Kit.
 - **A wide picture for each lesson and review** (lessons 1 to 20 and Reviews #1 to #5), for its card in Kolibri: its
   number and the keys it teaches, drawn by `tools/pictures.py` (`art/wide/`). The game's own is `art/lit-wide.svg`.
   They're in each release's icons zip, not in the game's.
-- **Edugame Kit 0.10.0** (was 0.8.1), for those pictures and the new look.
+- **Edugame Kit 0.11.1** (was 0.8.1), for those pictures, the new look, and the fonts below.
+- **Easier to read:** the words are in Atkinson Hyperlegible Next, a font made for people with low vision, and the sentences to type
+  are in its version where every letter has the same width. Letters that look alike (I l 1, O 0) are easy to tell apart, and a sentence looks
+  the same on every device. Titles keep the logos' letters.
+- **Spreadsheets for translators** (`docs/translations/`): the French and Spanish menus, buttons, and messages, beside the English. Both languages are
+  marked as drafts there and in their files, since no fluent speaker has checked them. Players don't see that.
 - **A new lion**, as SVGs with five faces (`art/lion/`): smiling, surprised, excited, confused, and winking. He replaces the
   old picture of a lion on the first page.
 

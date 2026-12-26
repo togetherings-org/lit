@@ -9,6 +9,8 @@
 - Languages: English first (en, en-GB, en-gallium), then French; Latin American Spanish is `es-la` everywhere. No
   other language without the owner. Words players see are in `lang/*.json`: sentence case for everything, plain
   words, active voice, and the Oxford comma in English lists. Names that keep their capitals are in `_names`.
+  French and Spanish are drafts (`"_draft"`) until a fluent speaker checks them; players never see that. **Run `edugame review .` whenever words
+  change** and save `docs/translations/`: GitHub's checks fail otherwise (the kit's docs/LANGUAGES.md, "The standard for every game").
 - Games run in sandboxed frames (Kolibri): no forms that submit, `alert()`, pop-ups or downloads, and no `focus()`
   without a tap. Lit Typing saves each finished attempt.
 - **This project's `status` issue has only its version, what's next, and what's done**, in under 2,000 characters.

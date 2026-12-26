@@ -1088,17 +1088,19 @@
       });
     });
     var probe = make("span", "ch", "m");
-    probe.style.cssText = "position:absolute;visibility:hidden;font-size:100px";
+    probe.style.cssText = "position:absolute;visibility:hidden";
     box.appendChild(probe);
-    var letter = probe.getBoundingClientRect().width / 100 || 0.6;
-    box.removeChild(probe);
     var lines = Math.max(upright ? 4 : 2, own);
     var size = Math.min((upright || low ? 28 : 56) * scale(), room * (own > 2 ? 0.5 : 0.4) / (LINE * lines + PAD)), least = upright || low ? 16 : 20;
     function fits() {
-      var perLine = Math.floor((box.clientWidth - 1 - 2 * SIDE * size) / (size * letter));
+      // (measured at this size: some computers round each letter to a whole number of pixels)
+      probe.style.fontSize = size + "px";
+      var letter = probe.getBoundingClientRect().width || size * 0.6;
+      var perLine = Math.floor((box.clientWidth - 1 - 2 * SIDE * size) / letter);
       return longest.every(function (s) { return linesOf(s, perLine) <= lines; });
     }
     while (size > least && !fits()) { size -= 0.5; }
+    box.removeChild(probe);
     box.style.fontSize = size + "px";
     box.style.height = Math.ceil(size * (LINE * lines + PAD)) + "px";
     page.style.minHeight = Math.max(0, room) + "px";
@@ -1153,6 +1155,13 @@
   if (window.ResizeObserver) { new ResizeObserver(layout).observe(document.querySelector("header.eg-header") || document.body); }   // (its pictures loaded, or a long title)
   document.addEventListener("edugame:textsizechange", layout);
   if (document.fonts && document.fonts.ready) { document.fonts.ready.then(layout); }
+  // The typing font's letters may be wider than the device's own: get it now, not with the first sentence, and measure again
+  // once it's here, so that the box always has room for the whole sentence.
+  if (document.fonts && document.fonts.load) {
+    var typing = getComputedStyle(el("sentence")).fontFamily;
+    Promise.all(["400 20px ", "700 20px "].map(function (f) { return document.fonts.load(f + typing, "abc"); })).then(layout, function () {});
+    if (document.fonts.addEventListener) { document.fonts.addEventListener("loadingdone", layout); }
+  }
 
   // ---------------------------------------------------------------- another language (Options)
   // The Options button and panel are the Edugame Kit's (appearance, language, and the skin tone from prefs.js).
