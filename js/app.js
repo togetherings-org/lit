@@ -1088,17 +1088,19 @@
       });
     });
     var probe = make("span", "ch", "m");
-    probe.style.cssText = "position:absolute;visibility:hidden;font-size:100px";
+    probe.style.cssText = "position:absolute;visibility:hidden";
     box.appendChild(probe);
-    var letter = probe.getBoundingClientRect().width / 100 || 0.6;
-    box.removeChild(probe);
     var lines = Math.max(upright ? 4 : 2, own);
     var size = Math.min((upright || low ? 28 : 56) * scale(), room * (own > 2 ? 0.5 : 0.4) / (LINE * lines + PAD)), least = upright || low ? 16 : 20;
     function fits() {
-      var perLine = Math.floor((box.clientWidth - 1 - 2 * SIDE * size) / (size * letter));
+      // (measured at this size: some computers round each letter to a whole number of pixels)
+      probe.style.fontSize = size + "px";
+      var letter = probe.getBoundingClientRect().width || size * 0.6;
+      var perLine = Math.floor((box.clientWidth - 1 - 2 * SIDE * size) / letter);
       return longest.every(function (s) { return linesOf(s, perLine) <= lines; });
     }
     while (size > least && !fits()) { size -= 0.5; }
+    box.removeChild(probe);
     box.style.fontSize = size + "px";
     box.style.height = Math.ceil(size * (LINE * lines + PAD)) + "px";
     page.style.minHeight = Math.max(0, room) + "px";
