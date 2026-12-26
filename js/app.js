@@ -1153,7 +1153,13 @@
   if (window.ResizeObserver) { new ResizeObserver(layout).observe(document.querySelector("header.eg-header") || document.body); }   // (its pictures loaded, or a long title)
   document.addEventListener("edugame:textsizechange", layout);
   if (document.fonts && document.fonts.ready) { document.fonts.ready.then(layout); }
-  if (document.fonts && document.fonts.addEventListener) { document.fonts.addEventListener("loadingdone", layout); }   // (the typing font loads with the first sentence)
+  // The typing font's letters may be wider than the device's own: get it now, not with the first sentence, and measure again
+  // once it's here, so that the box always has room for the whole sentence.
+  if (document.fonts && document.fonts.load) {
+    var typing = getComputedStyle(el("sentence")).fontFamily;
+    Promise.all(["400 20px ", "700 20px "].map(function (f) { return document.fonts.load(f + typing, "abc"); })).then(layout, function () {});
+    if (document.fonts.addEventListener) { document.fonts.addEventListener("loadingdone", layout); }
+  }
 
   // ---------------------------------------------------------------- another language (Options)
   // The Options button and panel are the Edugame Kit's (appearance, language, and the skin tone from prefs.js).
