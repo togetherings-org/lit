@@ -5,16 +5,35 @@ with Edugame Kit.
 
 ## 0.26.0
 
+- **A new look for every page** (#45), in the style of Singe, with Lit's logos as the guide: white on blue, in a light and
+  a dark theme, titles in the logos' letters, and flat buttons with a gradient. It's Edugame Kit's bold look, in Lit
+  Typing's colours (`"look"` in `edugame.json`).
+  - **The lion is on every page**, big, and what a page says is in his speech bubble. While you type he only watches; after
+    each sentence he's glad or puzzled, and he looks surprised when Caps Lock is on.
+  - **The first page** has the lesson's own logo: its number and the keys it teaches (`images/logo/`).
+  - **The new keys** are each drawn over the finger that types them, on the hands in the bubble, and only those fingers are
+    coloured. The buttons are at the bottom left, so the keyboard is bigger.
+  - **Typing:** bigger letters, in a box that keeps its height for the whole lesson, so the keyboard never moves. A word
+    that doesn't fit goes down to the next line whole. A row of keys counts the sentences: gold with ! for each one done,
+    blank for the rest. What to know now (Caps Lock, what to change, how the sentence went) is large, in the middle,
+    over the box.
+  - **Results** show the goals beside what you reached, and a badge when you pass.
+  - **The menu** puts the lessons in groups, each with its review's name and a key for each lesson passed. A lesson's card
+    shows the keys it teaches, and a passed lesson is dark green with a badge.
+  - Everything is a step bigger on a large screen, and fits a phone.
+  - Lesson ids, saves, and scoreboards are the same as before.
 - **Text that was hard to read** now has the contrast ACCESSIBILITY.md promises (4.5:1), in both themes:
   - In the dark theme, the keys named on Page 1's chosen caption (like "@: right Shift and 2", lessons 15 to 20) were
     dark on dark, so they looked blank.
   - On the menu, a lesson's best result and its description were too pale on the yellow of a button pointed at.
-  - The timer was a little too pale. It's still small and gray.
+  - The timer was a little too pale. (It's also bigger now, with the new look.)
   - The browser test now measures every page of every lesson, and the menu, in both themes (`tests/contrast.js`).
 - **A wide picture for each lesson and review** (lessons 1 to 20 and Reviews #1 to #5), for its card in Kolibri: its
   number and the keys it teaches, drawn by `tools/pictures.py` (`art/wide/`). The game's own is `art/lit-wide.svg`.
   They're in each release's icons zip, not in the game's.
-- **Edugame Kit 0.9.0** (was 0.8.1), for those pictures.
+- **Edugame Kit 0.10.0** (was 0.8.1), for those pictures and the new look.
+- **A new lion**, as SVGs with five faces (`art/lion/`): smiling, surprised, excited, confused, and winking. He replaces the
+  old picture of a lion on the first page.
 
 - **Lessons 17 to 20** (en and en-GB, #37), 30 sentences each, 10 words a minute and 90% accuracy to pass:
   - **17:** the apostrophe, hyphen, question mark, and exclamation mark (' - ? !).

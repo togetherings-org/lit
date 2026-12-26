@@ -36,15 +36,8 @@ TT.config = {
     { id: "deep",   color: "#2f1b10" }
   ],
 
-  // ---------- IMAGES ----------
-  // Pictures shown beside the text. The files live in the "images" folder of the zip.
-  // Put a file name in quotes, or "" for no picture. Each place is set on its own.
-  images: {
-    folder: "images/",                  // folder (inside the zip) that holds the picture files
-    intro:  "lion-placeholder.png",     // Page 1, floated to the right of the lesson's introduction ("picture": "hands")
-    passed: "lion-placeholder.png",     // results page when the typing goal IS met
-    failed: "lion-placeholder.png"      // results page when the typing goal is NOT met
-  },
+  // ---------- PHONES ----------
+  phoneVersion: false,         // not ready yet: true shows "I'm typing on: Computer / Phone" on every lesson's first page
 
   // ---------- ON-SCREEN KEYBOARD ----------
   colorKeysOnPage1: true,      // colour the keys in Page 1's picture (the lesson's keyboard) to match their fingers

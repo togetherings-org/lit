@@ -4,12 +4,12 @@
     TT.hands.onKeyboard(holder, opts)      Page 1: the hands over the lesson's real keyboard (the one in "holder"),
                                            each fingertip on its home key or reaching for the key the lesson
                                            teaches. See "PAGE 1" below for opts.
-    TT.hands.backOfHands(alt, hide)        Page 2: the backs of both hands, each finger covered
+    TT.hands.backOfHands(alt, hide)        the backs of both hands, each finger covered
                                            by a coloured shape. hide = "left" or "right" draws only
                                            the other hand (nothing of the hidden hand is drawn, so its
                                            coloured fingertips and highlight rings are gone too).
-    TT.hands.openWidth(hide)               width of that picture in its own units (used to keep a
-                                           single hand the same size as a hand in the two-hand picture)
+    TT.hands.newKeys(alt, hide, keys)      Page 2's picture: the same hands, with each new key drawn over the
+                                           finger that types it, and only those fingers coloured
 
   THE HAND SHAPES are SVG path data in js/hand-art.js. That file is made by tools/import_hands.py
   from the two drawings in the art/ folder (left-hand-rest.svg and left-hand-open.svg, drawn in
@@ -209,7 +209,6 @@ TT.hands = (function () {
     if (hide === "left")  { return { x: 2 * mirror - b[2] - 6, w: b[2] - b[0] + 12, mirror: mirror, left: false, right: true }; }
     return { x: 0, w: full, mirror: mirror, left: true, right: true };
   }
-  function openWidth(hide) { return openGeometry(hide).w; }
 
   function backOfHands(alt, hide) {
     var art = TT.handArt.open, b = art.box, margin = 4, g = openGeometry(hide);
@@ -220,5 +219,37 @@ TT.hands = (function () {
       '</svg>';
   }
 
-  return { onKeyboard: onKeyboard, backOfHands: backOfHands, openWidth: openWidth, highlightFinger: highlightFinger };
+  // Page 2: the new keys over the fingers. keys: [{finger: "lm", label: "E"}, ...]. Several on one finger are stacked, the
+  // first nearest it; a word (Shift, Tab) reaches outwards from the little finger; the space bar is over the thumb, or
+  // between the two. The hands are cut at the wrist (WRIST), so they can be bigger. The width is in the picture's own units
+  // (style.css sizes it), so a hand is the same size in every lesson.
+  var TIPS = { p: [31, 44], r: [63, 9], m: [94.5, -5], i: [126, 10] }, KEY = 28, STEP = 34, WRIST = 232;
+  function newKeys(alt, hide, keys) {
+    var b = TT.handArt.open.box, g = openGeometry(hide), used = {}, stacked = {}, thumbs = false, drawn = "";
+    var left = g.x, right = g.x + g.w, top = b[1] - 4;
+    function key(x, y, w, finger, label) {
+      left = Math.min(left, x - 3); right = Math.max(right, x + w + 3); top = Math.min(top, y - 3);
+      drawn += '<g class="tip f-' + finger + '"><rect class="edge" x="' + r1(x) + '" y="' + r1(y + 3.5) + '" width="' + r1(w) + '" height="27" rx="5"/>' +
+        '<rect class="top" x="' + r1(x) + '" y="' + r1(y) + '" width="' + r1(w) + '" height="27" rx="5"/>' +
+        '<text x="' + r1(x + w / 2) + '" y="' + r1(y + 19.6) + '" text-anchor="middle">' + esc(label) + "</text></g>";
+    }
+    keys.forEach(function (k) {
+      var isRight = k.finger.charAt(0) === "r", which = k.finger.charAt(1);
+      var w = k.label.length > 1 ? k.label.length * 9.4 + 14 : KEY;
+      used[k.finger] = true;
+      if (which === "t") {
+        if (hide) { key(isRight ? 2 * g.mirror - 141 - w : 141, 64, w, k.finger, k.label); }
+        else if (!thumbs) { thumbs = true; key(g.mirror - w / 2, 58, w, k.finger, k.label); }
+        return;
+      }
+      var at = TIPS[which], n = stacked[k.finger] = (stacked[k.finger] || 0) + 1;
+      var x = w > KEY ? at[0] + KEY / 2 - w : at[0] - w / 2;
+      key(isRight ? 2 * g.mirror - x - w : x, at[1] - STEP * n, w, k.finger, k.label);
+    });
+    var svg = backOfHands(alt, hide).replace(/viewBox="[^"]*"/, 'viewBox="' + [left, top, right - left, WRIST - top].map(r1).join(" ") +
+      '" style="--w:' + r1(right - left) + '"').replace("</svg>", drawn + "</svg>");
+    return svg.replace(/class="fo fo-(\w\w)"/g, function (all, finger) { return used[finger] ? all : 'class="fo fo-' + finger + ' resting"'; });
+  }
+
+  return { onKeyboard: onKeyboard, backOfHands: backOfHands, newKeys: newKeys, highlightFinger: highlightFinger };
 })();

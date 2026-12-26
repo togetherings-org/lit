@@ -10,6 +10,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Lit Typing</title>
+<script src="edugame-config.js"></script> <!-- made by the Edugame Kit: the words, settings and where the lessons are -->
+<script src="edugame.js"></script>        <!-- the kit's helper: saving, language, theme, the look, the header and Options -->
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -17,10 +19,14 @@
 <main>
   <section id="page-menu">
     <div id="menuTop">
-      <h2 data-t="menuTitle"></h2>
-      <span id="menuSummary"></span>
+      <img class="logo" src="images/logo/lit.svg" alt="">
+      <img id="menuLion" class="lion" alt="">
+      <div class="say">
+        <h2 data-t="menuTitle"></h2>
+        <span id="menuSummary"></span>
+      </div>
     </div>
-    <ul id="lessonList" class="lessons"></ul>
+    <div id="lessonList"></div>
     <p id="moreNote" hidden></p>
   </section>
 
@@ -30,11 +36,10 @@
 <!-- The kit's footer ("Made with Edugame Kit."), where the website adds the page's views -->
 <footer class="eg-footer" data-eg="footer"></footer>
 
-<script src="edugame-config.js"></script> <!-- made by the Edugame Kit: the words, settings and where the lessons are -->
-<script src="edugame.js"></script>        <!-- the kit's helper: saving, language, theme, the header and Options -->
 <script src="js/core.js"></script>        <!-- shared TT object -->
 <script src="config.js"></script>         <!-- settings (the skin tones) -->
 <script src="js/prefs.js"></script>       <!-- the hands' skin tone, an option in the Options panel -->
+<script src="js/lesson-keys.js"></script> <!-- the keys each lesson teaches, made by tools/pictures.py -->
 <script src="js/menu.js"></script>        <!-- fills in the list of lessons -->
 </body>
 </html>

@@ -1,6 +1,13 @@
 """
-pictures.py - draws each lesson's and review's wide (16:9) picture, art/wide/<package>.svg, for Lit Typing's cards in
-Kolibri ("icon_wide" in edugame.json). They're never in the downloads; Edugame Kit adds them to each release's icons zip.
+pictures.py - draws the pictures made of keys:
+
+  art/wide/<package>.svg      each lesson's and review's wide (16:9) picture, for Lit Typing's cards in Kolibri ("icon_wide"
+                              in edugame.json). They're never in the downloads; Edugame Kit adds them to each release's icons zip.
+  images/logo/<package>.svg   the same keys with no background and nothing round them, for the lesson's first page
+                              (lesson-01-fr.svg: an edition with other keys, named by its lesson file's "logo")
+  images/logo/lit.svg         ... and the game's own (art/lit-wide.svg), for the menu
+  art/key-done.svg, art/key-todo.svg   the keys that count sentences and lessons ("look": "progress" in edugame.json)
+  js/lesson-keys.js           not a picture: the keys each lesson teaches, for the little keys on the menu's cards
 
     python tools/pictures.py            draw them all again
     python tools/pictures.py --check    say which are out of date, and change nothing (GitHub's checks run this)
@@ -18,6 +25,7 @@ text, so the pictures look the same everywhere. Python's standard library only.
 """
 import json
 import os
+import re
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -166,42 +174,121 @@ def picture_of(package):
     return lesson_svg(int(config["lesson"]), labels)
 
 
+# ---------------------------------------------------------------- the same keys for the game's own pages
+
+def logo(svg):
+    """A wide picture with no background, cut close round its keys, so they can be bigger on the page."""
+    svg = re.sub(r"<metadata>.*?</metadata>", "", svg, flags=re.S)
+    svg = re.sub(r"<rect (?:x=.0. y=.0. )?width=.%d. height=.%d. fill=.%s./>" % (WIDTH, HEIGHT, NAVY), "", svg, count=1)
+    rects = [[float(re.search(r"\b%s=.([-\d.]+)" % name, tag).group(1)) for name in ("x", "y", "width", "height")]
+             for tag in re.findall(r"<rect [^>]*>", svg)]
+    room = 3                                    # for the line round overlapping keys
+    left, top = min(r[0] for r in rects) - room, min(r[1] for r in rects) - room
+    right, bottom = max(r[0] + r[2] for r in rects) + room, max(r[1] + r[3] for r in rects) + room
+    box = (left, top, right - left, bottom - top)
+    inside = svg[svg.index(">") + 1:].strip()
+    return ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="%.1f %.1f %.1f %.1f" width="%.0f" height="%.0f">%s\n'
+            % (box + (box[2], box[3], inside)))
+
+
+def edition_logos(package):
+    """The logos for editions that teach other keys (French lesson 1 is Q S D F): {file: SVG}, for each of the lesson's
+    files with a "logo"."""
+    config, out = package["config"], {}
+    folder = os.path.join(ROOT, "lessons", config["lesson"])
+    for name in sorted(os.listdir(folder)):
+        with open(os.path.join(folder, name), encoding="utf-8") as f:
+            edition = json.load(f)
+        if edition.get("logo"):
+            out["images/logo/%s.svg" % edition["logo"]] = logo(lesson_svg(int(config["lesson"]), key_labels(edition["newKeys"])))
+    return out
+
+
+def counter_key(done):
+    """One key of the counters: gold with ! for each one done, and blank white for each still to do."""
+    top, edge = GOLD if done else WHITE
+    rect = '<rect x="1" y="%s" width="46" height="%s" rx="8.5" fill="%s"/>'
+    return ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 53" width="48" height="53">%s%s%s</svg>\n'
+            % (rect % (6, 46, edge), rect % (1, 45, top), text("!", 24, 34, 30, NAVY) if done else ""))
+
+
+def lesson_keys(game):
+    """js/lesson-keys.js: {"03": {"en": ["E", "I"]}, ...}, the keys each edition of a lesson teaches, as they're named on
+    its keyboard. Reviews aren't in it: their keys aren't new."""
+    out = {}
+    for package in game["packages"]:
+        config = package["config"]
+        if config.get("review"):
+            continue
+        folder, editions = os.path.join(ROOT, "lessons", config["lesson"]), {}
+        for name in sorted(os.listdir(folder)):
+            code = name[:-len(".json")]
+            with open(os.path.join(folder, name), encoding="utf-8") as f:
+                new_keys = json.load(f).get("newKeys") or []
+            with open(os.path.join(ROOT, "keyboards", name), encoding="utf-8") as f:
+                special = json.load(f).get("specialKeys") or {}
+            labels = []
+            for key_name in new_keys:
+                if key_name == "space" and len(new_keys) > 1:
+                    continue
+                label = (special.get(key_name) or {}).get("label") or (key_name.upper() if len(key_name) == 1 else key_name)
+                if label not in labels:
+                    labels.append(label)
+            editions[code.lower()] = labels
+        out[config["lesson"]] = editions
+    lines = ",\n".join("  %s: %s" % (json.dumps(k), json.dumps(v, ensure_ascii=False)) for k, v in out.items())
+    return ("/* GENERATED by tools/pictures.py from each lesson's newKeys: run it again instead of editing this file.\n"
+            "   The keys each lesson teaches, in each of its editions, for the little keys on the menu's cards (js/menu.js). */\n"
+            "TT.lessonKeys = {\n%s\n};\n" % lines)
+
+
 def main():
     check = "--check" in sys.argv[1:]
     with open(os.path.join(ROOT, "edugame.json"), encoding="utf-8") as f:
         game = json.load(f)
-    separate, problems, made = set(game.get("separate_languages", [])), [], set()
+    separate, problems, made = set(game.get("separate_languages", [])), [], {}
     for package in game["packages"]:
         if package.get("languages") and set(package["languages"]) <= separate:
             continue
         name = package["id"]
         path = "art/wide/%s.svg" % name
-        made.add(name + ".svg")
         if package.get("icon_wide") != path:
             problems.append('%s: add "icon_wide": "%s" to its package in edugame.json.' % (name, path))
         try:
-            svg = picture_of(package)
+            made[path] = picture_of(package)
         except PictureError as e:
             problems.append(str(e))
             continue
+        logos = {"images/logo/%s.svg" % name: logo(made[path])}
+        logos.update(edition_logos(package))
+        made.update(logos)
+        problems.extend('%s: add "%s" to its package\'s "files" in edugame.json.' % (name, file)
+                        for file in logos if file not in package["files"])
+    with open(os.path.join(ROOT, "art", "lit-wide.svg"), encoding="utf-8") as f:
+        made["images/logo/lit.svg"] = logo(f.read())
+    made["art/key-done.svg"], made["art/key-todo.svg"] = counter_key(True), counter_key(False)
+    made["js/lesson-keys.js"] = lesson_keys(game)
+    for path, content in made.items():
         full = os.path.join(ROOT, path)
         if check:
             if not os.path.isfile(full):
                 problems.append("%s isn't there: run python tools/pictures.py." % path)
                 continue
             with open(full, encoding="utf-8") as f:
-                if f.read() != svg:
+                if f.read() != content:
                     problems.append("%s is out of date: run python tools/pictures.py." % path)
         else:
             os.makedirs(os.path.dirname(full), exist_ok=True)
             with open(full, "w", encoding="utf-8", newline="\n") as f:
-                f.write(svg)
-    folder = os.path.join(ROOT, "art", "wide")
-    for extra in sorted(set(os.listdir(folder) if os.path.isdir(folder) else []) - made):
-        problems.append("art/wide/%s belongs to no lesson in edugame.json." % extra)
+                f.write(content)
+    for folder in ("art/wide", "images/logo"):
+        there = os.path.join(ROOT, folder)
+        for extra in sorted(os.listdir(there) if os.path.isdir(there) else []):
+            if "%s/%s" % (folder, extra) not in made:
+                problems.append("%s/%s belongs to no lesson in edugame.json." % (folder, extra))
     if problems:
         sys.exit("\n".join(problems))
-    print("%d wide pictures %s." % (len(made), "are up to date" if check else "drawn in art/wide/"))
+    print("%d pictures and lists %s." % (len(made), "are up to date" if check else "made"))
 
 
 if __name__ == "__main__":

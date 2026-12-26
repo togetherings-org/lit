@@ -20,8 +20,10 @@ we'd like to fix it.
 - **High contrast** in the lessons and the menu too: text 4.5:1 against what's behind it, and 3:1 for the edges of
   things to press, in both themes, with a mistake marked and a button pointed at as well. The browser test measures it
   on every page of every lesson (`tests/contrast.js`).
-- **Colour isn't alone:** each kind of mistake has its own mark as well as its colour (a badge with the key typed, a dashed box for a missed letter, ⇄ for swapped letters, a small tab for an extra one), and the keyboard picture names its keys.
-- **Text size:** text is sized in `rem`, so the Text size option makes it bigger.
+- **Colour isn't alone:** each kind of mistake has its own mark as well as its colour (a badge with the key typed, a dashed box for a missed letter, ⇄ for swapped letters, a small tab for an extra one), and the keyboard picture names its keys. The sentences and lessons done have a ! on their key, and a passed lesson has a badge and its best result.
+- **Text size:** text is sized in `rem`, so the Text size option makes it bigger. The sentence and the keyboard grow too, as far as the window has room.
+- **Nothing jumps:** the box with the sentence and the keyboard stay in one place for the whole lesson.
+- **The new keys in words:** on the page with the hands, a screen reader hears which finger types each new key. The lion, the logos, and the small keys on the menu's cards are left out, since the words beside them say the same; the menu reads how many of each group are passed.
 - **Motion:** on a lesson's first page, the hands' movement and the changing pictures stop when the device asks for less
   motion.
 - **Time:** the clock only runs while you type a sentence, and stops between sentences.

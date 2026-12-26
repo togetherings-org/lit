@@ -166,29 +166,28 @@
     return box;
   }
 
-  // A picture floated to the right of the text. "which" is the setting in config.js (intro / passed /
-  // failed); "cls" sets its size in the CSS. Returns null if no file name was given.
-  function sideImage(which, cls) {
-    var name = cfg.images && cfg.images[which];
-    if (!name) { return null; }
-    var img = make("img", "side-image " + cls);
-    img.src = (cfg.images.folder || "") + name;
-    img.alt = "";                                    // decorative picture
-    img.onerror = function () { if (img.parentNode) { img.parentNode.removeChild(img); } };   // missing file: just no picture
-    return img;
-  }
+  // The lion's faces are the kit's (edugame.json: look.mascot): waiting, right, wrong, shown (a wink), almost, won, lost
+  function face(img, mood, still) { EduGame.look.face(img, mood, still); }
+  document.querySelectorAll(".lion[data-face-at]").forEach(function (img) { face(img, img.getAttribute("data-face-at"), true); });
 
   var PAGES = ["touch", "keys", "practice", "results"];
   function showPage(name) {
     if (name !== "touch") { stopFrames(); }
     PAGES.forEach(function (p) { el("page-" + p).hidden = (p !== name); });
     window.scrollTo(0, 0);
+    layout();
   }
 
   // Words that are not rebuilt page by page. (The kit fills in the buttons marked data-t, and the title.)
   function applyStaticText() {
     el("timer").title = t("timerLabel");
     el("timer").setAttribute("aria-label", t("timerLabel"));
+    // The lesson's own logo: its number and the keys it teaches. (Gallium's lessons have none, and no Page 1 to put it on.)
+    var logo = el("lessonLogo"), pkg = EduGame.config["package"];
+    if (pkg && hasTouchPage() && !logo.getAttribute("src")) {
+      logo.onload = function () { logo.hidden = false; layout(); };
+      logo.src = "images/logo/" + (lesson.logo || pkg.id) + ".svg";     // ("logo": an edition that teaches other keys)
+    }
   }
 
   // Page 1 belongs to the lesson: its "intro", in each edition (title, paragraphs and picture). A lesson without
@@ -208,7 +207,17 @@
     while ((m = re.exec(text))) {
       if (m.index > last) { box.appendChild(document.createTextNode(text.slice(last, m.index))); }
       if (m[1] !== undefined) { box.appendChild(make("strong", null, m[1])); }
-      else { box.appendChild(make("kbd", "keycap", keycap(m[2]))); }
+      else {
+        var key = make("kbd", "keycap", keycap(m[2])), mark = /^[.,;:!?)]+/.exec(text.slice(re.lastIndex));
+        if (mark) {                                                        // "[E]." never starts a line with the period
+          var both = make("span", "keep");
+          both.appendChild(key);
+          both.appendChild(document.createTextNode(mark[0]));
+          re.lastIndex += mark[0].length;
+          key = both;
+        }
+        box.appendChild(key);
+      }
       last = re.lastIndex;
     }
     if (last < text.length) { box.appendChild(document.createTextNode(text.slice(last))); }
@@ -335,6 +344,7 @@
         if (altGrOn) { k.appendChild(make("span", "ag", agChar || "")); k.appendChild(make("span", "as", agsChar || "")); }   // blank when the key has no character in that layer
       }
       if (bumps.indexOf(token) >= 0) { k.appendChild(make("span", "bump")); }          // the raised bar on F and J
+      if (special && special.label.length / width >= 4) { k.classList.add("long"); }       // "Verr. maj", "Entr\u00E9e": smaller letters
       if (width !== 1) { k.style.setProperty("--w", width); }                // wider keys (Tab, Enter, Shift, space ...)
       if (state !== "locked" && fingers.length) { k.setAttribute("data-finger", fingers.join(" ")); }   // Page 2 highlights these fingers on hover
       if (letter || symbol) {
@@ -378,33 +388,61 @@
   }
 
   // ---------------------------------------------------------------- Page 1: the lesson's intro
-  // "picture": "hands" (the default: config.js's side picture, and the hands resting on the home row), "none" (just
-  // the text), or a picture file in the images folder (that picture beside the text, and no hands).
+  // The lesson's logo and the lion on the left; the words and the picture in the lion's bubble.
+  // "picture": "hands" (the default: the hands over the lesson's keyboard), "none" (just the text), or a picture file in
+  // the images folder.
   function showTouchPage() {
     stopPractice();
     var box = el("touchBody"), page = intro(), picture = page.picture || "hands";
     clear(box);
-    // The picture comes FIRST so it floats to the right of the title as well as the paragraphs
-    var pic = null;
-    if (picture === "hands") { pic = sideImage("intro", "intro"); }
-    else if (picture !== "none") {
-      pic = make("img", "side-image intro own");
-      pic.src = (cfg.images && cfg.images.folder || "") + picture;
-      pic.alt = page.pictureAlt || "";
-      pic.onerror = function () { if (pic.parentNode) { pic.parentNode.removeChild(pic); } };   // missing file: no picture
-    }
-    if (pic) { box.appendChild(pic); }
     box.appendChild(make("h2", null, page.title || ""));
-    page.paragraphs.forEach(function (p) { box.appendChild(rich("p", p)); });
-    if (picture !== "hands") { showPage("touch"); return; }
+    var cols = make("div", "cols"), words = make("div", "words"), beside = make("div", "beside");
+    page.paragraphs.forEach(function (p) { words.appendChild(rich("p", p)); });
+    cols.appendChild(words);
+    box.appendChild(cols);
+    if (cfg.phoneVersion) { box.appendChild(typingOn()); }
+    introHolder = null;
+    if (picture === "none") { cols.classList.add("only"); showPage("touch"); return; }
+    cols.appendChild(beside);
+    if (picture !== "hands") {
+      var pic = make("img");
+      pic.src = "images/" + picture;
+      pic.alt = page.pictureAlt || "";
+      pic.onerror = function () { cols.classList.add("only"); beside.parentNode.removeChild(beside); };   // missing file: no picture
+      beside.appendChild(pic);
+      showPage("touch");
+      return;
+    }
 
-    // The hands picture starts below the text and the image: the lesson's own keyboard (so every layout, ANSI or
-    // ISO, comes out right), keys coloured by finger (config.js colorKeysOnPage1), with the hands over it.
-    box.appendChild(introKeyboard(page));
-    if (introFrames) { box.appendChild(frameButtons()); }
-    showPage("touch");
-    drawIntroHands();
+    // The hands picture: the lesson's own keyboard (so every layout, ANSI or ISO, comes out right), keys coloured by
+    // finger (config.js colorKeysOnPage1), with the hands over it.
+    beside.appendChild(introKeyboard(page));
+    if (introFrames) { beside.appendChild(frameButtons()); }
+    showPage("touch");                               // (which sizes the keyboard and draws the hands: layoutTouch)
     startFrames();
+  }
+
+  // "I'm typing on: Computer / Phone", at the bottom of the bubble on every lesson's first page. Its place and look are
+  // ready, but it isn't shown (config.js phoneVersion: false) until there's a phone version to choose.
+  var typingOnPhone = false;
+  function typingOn() {
+    var box = make("div", "typing-on");
+    box.setAttribute("role", "group");
+    box.setAttribute("aria-label", t("typingOn"));
+    box.appendChild(make("b", null, t("typingOn")));
+    [["onComputer", false, "M3 5h18v11H3zM1 19h22"], ["onPhone", true, "M7 2h10v20H7zM11 19h2"]].forEach(function (one) {
+      var b = make("button", "eg-button");
+      b.type = "button";
+      b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + one[2] + '"/></svg>';      // (fixed drawings)
+      b.appendChild(make("span", null, t(one[0])));
+      b.setAttribute("aria-pressed", String(typingOnPhone === one[1]));
+      b.addEventListener("click", function () {
+        typingOnPhone = one[1];
+        box.querySelectorAll("button").forEach(function (other) { other.setAttribute("aria-pressed", String(other === b)); });
+      });
+      box.appendChild(b);
+    });
+    return box;
   }
 
   // The keyboard for Page 1. intro.keys says which keys show (the others keep their place, empty):
@@ -454,6 +492,7 @@
     var bar = make("div", "reach-frames");
     introFrames.forEach(function (f, i) {
       var b = rich("button", f.caption || "");
+      b.className = "eg-button";
       b.type = "button";
       b.setAttribute("data-frame", i);
       b.addEventListener("click", function () { stopFrames(); showFrame(i); });
@@ -496,7 +535,7 @@
     return home;
   }
 
-  // Draw (or draw again: the page was resized, the fonts loaded) the hands over Page 1's keyboard.
+  // Draw (or draw again: the page was resized) the hands over Page 1's keyboard.
   function drawIntroHands() {
     if (!introHolder || !introHolder.isConnected || el("page-touch").hidden) { return; }
     introHolder.style.height = "";
@@ -512,69 +551,66 @@
     }
     TT.hands.onKeyboard(introHolder, { key: key, home: home, reach: introReach, alt: t("handsRestAlt") });
   }
-  window.addEventListener("resize", function () { clearTimeout(drawIntroHands.t); drawIntroHands.t = setTimeout(drawIntroHands, 100); });
-  if (document.fonts && document.fonts.ready) { document.fonts.ready.then(function () { drawIntroHands(); }); }
 
   // ---------------------------------------------------------------- Page 2: new keys
+  // The lion says how to press them, with the hands beside its words: each new key is over the finger that types it, and
+  // only those fingers are coloured. The keyboard is under the bubble, as on Page 3. A review's keys aren't new, so it has
+  // no hands.
+  var lastClick = null;
+  document.addEventListener("click", function (e) { lastClick = [e.clientX, e.clientY]; }, true);
   function showKeysPage() {
     stopPractice();
-    var box = el("keysBody");
+    var page = el("page-keys"), box = el("keysBody"), cols = make("div", "cols"), words = make("div", "words");
     clear(box);
 
-    box.appendChild(make("h2", null, lesson.title));
+    // 1. The lesson's advice, in its bubble
+    words.appendChild(make("h2", null, t(lesson.review ? "reviewKeysHeading" : "newKeysHeading")));
+    lesson.advice.forEach(function (p) { words.appendChild(rich("p", p)); });
+    cols.appendChild(words);
+    box.appendChild(cols);
 
-    // If already completed, show the best completed attempt (best accuracy, and its speed)
-    var best = TT.progress.get();
-    if (best.done) {
-      box.appendChild(make("p", "note", t("alreadyCompleted", { acc: best.acc, wpm: best.wpm })));
-    }
-
-    // 1. The lesson's advice text
-    box.appendChild(make("h3", null, t(lesson.review ? "reviewKeysHeading" : "newKeysHeading")));
-    lesson.advice.forEach(function (p) { box.appendChild(rich("p", p)); });
-
-    // 2. The keyboard, straight under the text, with this lesson's keys highlighted
-    var kb = make("div", "keyboard");
-    buildKeyboard(kb);
-    box.appendChild(kb);
-
-    // 3. The new keys and the hands, side by side: new left-hand keys on the left, the hands (350px wide) in
-    //    the middle, new right-hand keys on the right. A key is listed once for EACH finger that can press it,
-    //    so the space bar appears under both "Left hand" (left thumb) and "Right hand" (right thumb).
-    //    lesson.hideHand ("left" / "right") leaves out that hand, its fingertips, highlights and key column.
+    // 2. The hands. lesson.hideHand ("left" / "right") leaves out that hand and its keys.
     var hide = String(lesson.hideHand || "").toLowerCase();
     if (hide !== "left" && hide !== "right") { hide = ""; }
-    var layout = make("div", "keylayout" + (hide ? " one-hand hide-" + hide : ""));
-    var cols = { left: make("div", "keycol left"), right: make("div", "keycol right") };
-    var lists = { left: make("ul", "newkeys"), right: make("ul", "newkeys") };
-    lesson.newKeys.forEach(function (ch) {
-      var special = specials[ch];
-      fingersForToken(ch).forEach(function (finger) {
-        var side = (lang.fingerHands || {})[finger] === "right" ? "right" : "left";
-        if (side === hide) { return; }                       // that hand is hidden: its keys are not listed
-        var li = make("li");
-        var chip = make("span", "chip f-" + finger, special ? special.label : keyLabel(ch));
-        chip.setAttribute("data-finger", finger);     // hovering it highlights this finger on the hands
-        li.appendChild(chip);
-        li.appendChild(make("span", null, t("finger." + finger)));
-        lists[side].appendChild(li);
+    if (lesson.review) { cols.classList.add("only"); }
+    else {
+      var fingers = [];                               // each new key, once for EACH finger that can press it (the space bar: both thumbs)
+      lesson.newKeys.forEach(function (ch) {
+        fingersForToken(ch).forEach(function (finger) {
+          var side = (lang.fingerHands || {})[finger] === "right" ? "right" : "left";
+          if (side !== hide) { fingers.push({ finger: finger, side: side, label: specials[ch] ? specials[ch].label : keyLabel(ch) }); }
+        });
       });
-    });
-    [["left", t("leftHeading")], ["right", t("rightHeading")]].forEach(function (side) {
-      if (!lists[side[0]].children.length) { return; }          // no new keys on this side: no heading, no list
-      cols[side[0]].appendChild(make("h4", null, side[1]));
-      cols[side[0]].appendChild(lists[side[0]]);
-    });
-    var hands = figure(TT.hands.backOfHands(t("handsBackAlt"), hide));
-    hands.classList.add("small");
-    // one hand keeps the same size as a hand in the two-hand picture (350px for two)
-    hands.style.width = Math.round(350 * TT.hands.openWidth(hide) / TT.hands.openWidth("")) + "px";
-    if (hide !== "left") { layout.appendChild(cols.left); }
-    layout.appendChild(hands);
-    if (hide !== "right") { layout.appendChild(cols.right); }
-    box.appendChild(layout);
+      // The same in words, for screen readers: "Left hand: E (middle finger). Right hand: I (middle finger)."
+      var said = [["left", "leftHeading"], ["right", "rightHeading"]].map(function (side) {
+        var keys = fingers.filter(function (f) { return f.side === side[0]; });
+        return keys.length ? t(side[1]) + ": " + keys.map(function (f) { return f.label + " (" + t("finger." + f.finger) + ")"; }).join(", ") + "." : "";
+      }).filter(Boolean).join(" ");
+      var hands = make("div", "beside new-key-hands");
+      hands.innerHTML = TT.hands.newKeys(t("handsBackAlt") + " " + said, hide, fingers);       // (SVG made by hands.js)
+      cols.appendChild(hands);
+    }
 
-    // Hovering a coloured key (or one of the new keys in the list) outlines that finger's tip on the hands.
+    // 3. The keyboard, with this lesson's keys highlighted. A new key typed with Shift shows its symbol: @ on the 2 key
+    var kb = el("keysKeyboard"), keys = buildKeyboard(kb);
+    lesson.newKeys.forEach(function (ch) {
+      var base = baseOfShifted[ch], key = base && keys[base];
+      if (!key) { return; }
+      key.classList.add(lesson.newKeys.indexOf(base) >= 0 ? "shows-both" : "shows-shifted");
+      kb._layerKeys.forEach(function (rec) { if (rec.el === key) { rec.states.base = "new"; } });
+    });
+    setShiftState(kb, false, false);
+
+    // 4. The best result so far, over the buttons
+    var best = TT.progress.get(), bestLine = el("keysBest");
+    clear(bestLine);
+    bestLine.hidden = !best.done;
+    if (best.done) {
+      bestLine.appendChild(EduGame.look.badge());
+      bestLine.appendChild(make("span", null, t("menuBest", { acc: EduGame.number(best.acc), wpm: EduGame.number(best.wpm) })));
+    }
+
+    // Hovering a coloured key outlines that finger's tip on the hands.
     // Hovering a Shift key (even a locked one) shows capitals AND shifted symbols; hovering CAPS shows
     // capital letters only. Keys that are not taught in the state being shown turn grey.
     // AltGr mode: hovering the AltGr key shows the AltGr layer. The layer stays for up to ONE SECOND after the
@@ -585,7 +621,10 @@
       if (altGrOn && (over.altgr || grace || combo)) { setShiftState(kb, false, false, over.shift ? "ags" : "ag"); }
       else { setShiftState(kb, over.shift || over.caps, over.shift, null); }
     }
-    box.onmouseover = function (e) {
+    var clicked = lastClick;                          // the mouse is still where it pressed Next, maybe over a Shift key: not pointing yet
+    page.onmouseover = function (e) {
+      if (clicked && e.clientX === clicked[0] && e.clientY === clicked[1]) { return; }
+      clicked = null;
       var inKey = function (sel) { return !!(e.target.closest && e.target.closest(sel)); };
       var now = { shift: inKey(".key.shift"), caps: inKey(".key.caps"), altgr: altGrOn && inKey(".key.altgr") };
       if (over.altgr && !now.altgr) {                                // the pointer has just left AltGr: start the grace second
@@ -599,11 +638,11 @@
       over = now;
       updateLayers();
       var t = e.target.closest ? e.target.closest("[data-finger]") : null;
-      TT.hands.highlightFinger(box, t ? t.getAttribute("data-finger") : null);
+      TT.hands.highlightFinger(page, t ? t.getAttribute("data-finger") : null);
     };
-    box.onmouseout = function (e) {
-      if (!e.relatedTarget || !box.contains(e.relatedTarget)) {
-        TT.hands.highlightFinger(box, null);
+    page.onmouseout = function (e) {
+      if (!e.relatedTarget || !page.contains(e.relatedTarget)) {
+        TT.hands.highlightFinger(page, null);
         over = { shift: false, caps: false, altgr: false }; grace = false; combo = false; clearTimeout(graceTimer);
         updateLayers();
       }
@@ -620,10 +659,7 @@
     var allowBack = lesson.allowBackspace !== undefined ? lesson.allowBackspace : cfg.allowBackspace;
     // "Fix every mistake" mode: Backspace is allowed AND the accuracy pass mark is 100
     var strict = !!allowBack && cfg.thresholds.accuracy >= 100;
-    el("strictNote").textContent = t("strictNotice");
-    el("strictNote").hidden = true;                 // shown in render(), for the sentences it's about
-    el("capsWarning").textContent = t("capsWarning");
-    el("capsWarning").hidden = true;
+    capsOn = false;
 
     // A new random selection every attempt: all picks from list 1, then list 2, and so on
     var attempt = TT.buildAttempt(lesson.sentenceLists);
@@ -637,13 +673,14 @@
     });
     var kb = el("practiceKeyboard");
     kb.hidden = !cfg.showKeyboard;
+    el("practiceDeck").hidden = !cfg.showKeyboard;
     keyMap = buildKeyboard(kb);
     setShiftState(kb, false, false);
     if (ev && ev.getModifierState) { showShift(ev); }      // pick up Caps Lock / Shift already on when the page opens
     el("timer").hidden = !cfg.showTimer;
     if (!attempt.sentences.length) {                    // every list is empty or has a count of 0
       session = null;
-      el("progressText").textContent = ""; el("listName").hidden = true;
+      el("progressText").textContent = ""; el("listName").hidden = true; clear(el("counter")); el("message").textContent = "";
       el("sentence").textContent = t("noSentences");
       showPage("practice");
       return;
@@ -700,20 +737,13 @@
         holder.appendChild(x);
       });
     }
-    var note = isCurrent ? noteFor(al) : null, holder = text, wrap = null;
+    var note = isCurrent ? noteFor(al) : null, holder = null;
     var deleting = isCurrent && session.currentStage().kind === "delete";    // the letters already deleted don't show
-    text.className = note ? "with-note" : "";
+    // Each word is one piece, with the space after it, so a word that doesn't fit goes down to the next line whole
+    function newWord() { holder = make("span", "word"); text.appendChild(holder); }
+    newWord();
     for (var i = 0; i < sentence.length; i++) {
       if (deleting && i >= al.at) { break; }
-      if (note && i === note.from) {
-        wrap = make("span", "tn-wrap");
-        var bubble = rich("span", note.text);
-        bubble.className = "type-note";
-        wrap.appendChild(bubble);
-        text.appendChild(wrap);
-        holder = wrap;
-      }
-      if (note && i === note.to) { holder = text; }
       extras(i);
       var cls = "ch", mark = i < al.at ? al.marks[i] : null, typedKey = null;
       if (mark && mark.ok) { cls += " ok"; }
@@ -727,9 +757,9 @@
       var span = make("span", cls, sentence.charAt(i) === " " ? "\u00a0" : sentence.charAt(i));
       if (typedKey !== null) { span.appendChild(make("span", "typed", typedKey)); }
       holder.appendChild(span);
-      if (specialByChar[sentence.charAt(i)] === "Enter") { holder.appendChild(make("br")); }   // a new line after Enter, as typed
+      if (specialByChar[sentence.charAt(i)] === "Enter") { text.appendChild(make("br")); }   // a new line after Enter, as typed
+      if (i + 1 < sentence.length && (sentence.charAt(i) === " " || specialByChar[sentence.charAt(i)])) { newWord(); }
     }
-    holder = text;
     extras(sentence.length);
     if (isCurrent && session.wantsBackspace() && (deleting || al.at >= sentence.length)) { holder.appendChild(make("span", "ch cur", "\u00a0")); }
     // For the tests: the key expected next (a character, or "Backspace")
@@ -737,15 +767,19 @@
 
     el("progressText").textContent = t("sentenceOf", { n: showing + 1, total: session.sentences.length });
 
-    // The name of the list this sentence came from, above the typing box (nothing if it has no name)
+    // The name of the list this sentence came from, under it (nothing if it has no name)
     var name = listNames[showing] || "";
     el("listName").textContent = name;
     el("listName").hidden = !name;
-
-    // Caps Lock on: a warning, or (in a list of words in capitals) a reminder to turn it off after the word
-    var list = listOf[showing] || {};
-    el("strictNote").hidden = !session.isStrict(showing);       // "fix every mistake": the lesson, or this list
-    el("capsWarning").textContent = t(list.caps ? "capsWordsHint" : "capsWarning");
+    // A key for each sentence, gold when it's done. (Screen readers get "Sentence 3 of 6".)
+    var done = isCurrent ? showing : showing + 1, count = el("counter");
+    if (count.getAttribute("data-done") !== done + "/" + session.sentences.length || !count.firstChild) {
+      clear(count);
+      count.appendChild(EduGame.look.progress(done, session.sentences.length));
+      count.setAttribute("data-done", done + "/" + session.sentences.length);
+    }
+    keepInView();
+    tell(showing, isCurrent, note, al);
 
     // Highlight the next key(s) on the on-screen keyboard (not during the pause)
     Object.keys(keyMap).forEach(function (t) { keyMap[t].className = keyMap[t].className.replace(" next", ""); });
@@ -757,32 +791,83 @@
     }
   }
 
+  // The box never grows. If a sentence needs more lines than it was made for (many extra keys typed, a very small window),
+  // it scrolls to keep the next letter in view.
+  function keepInView() {
+    var box = el("sentence"), at = box.querySelector(".cur") || box.lastElementChild;
+    if (!at || box.scrollHeight <= box.clientHeight + 2) { box.scrollTop = 0; return; }
+    var a = at.getBoundingClientRect(), b = box.getBoundingClientRect();
+    if (a.bottom > b.bottom - 4 || a.top < b.top) { box.scrollTop += a.top - b.top - (b.height - a.height) / 2; }
+  }
+
+  // The words in the middle, over the box: one thing at a time, the most pressing first. They're big and on yellow, so
+  // they're hard to miss. data-about says what it is (for the CSS and the tests).
+  var capsOn = false, told = null;
+  function tell(showing, isCurrent, note, al) {
+    if (showing !== undefined) { told = { showing: showing, isCurrent: isCurrent, note: note, al: al }; }
+    if (!session || !told) { return; }
+    var box = el("message"), lion = el("typingLion"), list = listOf[told.showing] || {}, about = "", words = "", mood = "waiting";
+    if (document.activeElement !== capture && !optionsOpen()) { about = "click"; words = t("clickToType"); }
+    else if (!told.isCurrent) {
+      // How the sentence went, during the pause after it
+      var n = told.al.mistakes || 0, len = session.target(told.showing).length;
+      about = n ? "wrong" : "right";
+      words = n ? t("mistakesLine", { list: mistakeList(told.al.count) }) : t("noMistakes");
+      mood = 100 * (len - n) / len >= cfg.thresholds.accuracy ? "right" : "wrong";
+    }
+    // Caps Lock on: a warning, or (in a list of words in capitals) a reminder to turn it off after the word
+    else if (capsOn) { about = "caps"; words = t(list.caps ? "capsWordsHint" : "capsWarning"); mood = "almost"; }
+    else if (told.note) { about = "note"; }
+    else if (session.isStrict(told.showing)) { about = "strict"; words = t("strictNotice"); }      // "fix every mistake": the lesson, or this list
+    clear(box);
+    box.className = "";
+    if (about === "note") { var line = rich("span", told.note.text); while (line.firstChild) { box.appendChild(line.firstChild); } }
+    else if (about === "right" || about === "wrong") { box.className = "eg-answer"; EduGame.look.answer(box, words.replace(/\.$/, ""), about); }
+    else { box.textContent = words; }
+    box.setAttribute("data-about", about);
+    if (lion.getAttribute("data-face") !== mood) { face(lion, mood, mood === "waiting"); }
+    fitMessage();
+  }
+  // As big as the room between the sentence's number and the counter allows, on one line or two
+  function fitMessage() {
+    var box = el("message"), strip = el("strip");
+    box.style.fontSize = "";
+    if (!box.firstChild) { return; }
+    for (var size = parseFloat(getComputedStyle(box).fontSize); size > 13 &&
+         (box.scrollWidth > box.clientWidth + 1 || strip.scrollWidth > strip.clientWidth + 1 ||
+          box.offsetHeight > strip.clientHeight || box.offsetTop + box.offsetHeight > strip.offsetTop + strip.clientHeight + 1); size -= 1) {
+      box.style.fontSize = size + "px";
+    }
+  }
+  // The mistakes in words, by kind: "wrong keys 2, missed letters 1"
+  function mistakeList(count) {
+    return ["wrong", "missed", "extra", "swapped"].filter(function (k) { return count[k]; })
+      .map(function (k) { return t("mistakes_" + k, { n: count[k] }); }).join(", ");
+  }
+
   // The note above the typing: what to do next with a planned change (the Backspace lesson), or how to fix a mistake
-  // in "fix every mistake" mode. {from, to}: the letters it stands over; change: [from, to] of the letters to delete;
-  // text: the words (with **bold** and [Backspace] drawn as a key).
+  // in "fix every mistake" mode. change: [from, to] of the letters to delete; text: the words (with **bold** and
+  // [Backspace] drawn as a key).
   function noteFor(al) {
     var k = session.sentenceIndex, typed = session.typed[k], target = session.target(k), st = session.currentStage();
     var plan = session.plans[k], stages = plan.stages, at = session.stage[k];
     if (session.isStrict() && al.mistakes > 0 && st.kind === "type") {
-      var bad = 0;
-      while (bad < al.at && al.marks[bad] && al.marks[bad].ok) { bad++; }
-      bad = Math.min(bad, target.length - 1);
-      return { from: bad, to: bad + 1, text: t("noteFix") };
+      return { text: t("noteFix") };
     }
     if (!plan.changes.length) { return null; }
     if (st.kind === "delete") {
       var c = st.change, left = typed.length - st.target.length;
-      return { from: c.at, to: c.at + c.from.length, change: [c.at + c.keep, c.at + c.from.length],
+      return { change: [c.at + c.keep, c.at + c.from.length],
                text: t(typed === st.shown ? "notePress" : "noteMore", { n: left }) };
     }
     var done = at > 0 ? stages[at - 1].change : null;      // the change just made: type the rest of the new word
     if (done && session.pos < done.at + done.to.length) {
       var rest = target.slice(Math.max(session.pos, done.at + done.keep), done.at + done.to.length);
-      if (rest) { return { from: done.at, to: done.at + done.to.length, text: t("noteType", { word: rest }) }; }
+      if (rest) { return { text: t("noteType", { word: rest }) }; }
     }
     if (st.change) {
       var w = st.change;
-      return { from: w.at, to: w.at + w.from.length, text: t("noteChange", { from: w.from, to: w.to }) };
+      return { text: t("noteChange", { from: w.from, to: w.to }) };
     }
     return null;
   }
@@ -837,6 +922,7 @@
   }
 
   // ---------------------------------------------------------------- Page 4: results
+  function percent(n) { return t("percent", { n: EduGame.number(n) }); }
   function showResults() {
     var st = session.stats(Date.now());
     var need = cfg.thresholds;
@@ -845,18 +931,22 @@
 
     var box = el("resultsBody");
     clear(box);
-    // Text on the left; the picture (a different one for success and failure) centred in the space to its right
-    var layout = make("div", "result-layout"), text = make("div", "result-text");
+    // The words and the figures on the left, and the badge for a goal reached on the right
+    var text = make("div", "result-text"), figures = make("div", "eg-figures");
     text.appendChild(make("h2", passed ? "pass" : "notyet", passed ? t(lesson.review ? "reviewPassed" : "resultsPassed") : t("resultsNotYet")));
-    text.appendChild(make("p", st.accuracy >= need.accuracy ? "met" : "unmet",
-      t("accuracyLine", { acc: st.accuracy, needAcc: need.accuracy })));
-    text.appendChild(make("p", st.wpm >= need.wpm ? "met" : "unmet",
-      t("wpmLine", { wpm: st.wpm, needWpm: need.wpm })));
+    [["score.accuracy", percent(st.accuracy), percent(need.accuracy), st.accuracy >= need.accuracy],
+     ["score.speed", EduGame.number(st.wpm), EduGame.number(need.wpm), st.wpm >= need.wpm]].forEach(function (f, i) {
+      var one = make("div"), number = make("b", null, f[1]);
+      one.appendChild(make("span", "name", t(f[0])));
+      if (i) { number.appendChild(make("small", null, " " + t("score.wpm_unit"))); }
+      one.appendChild(number);
+      one.appendChild(make("span", f[3] ? "met" : "unmet", t("goal", { goal: f[2] })));
+      figures.appendChild(one);
+    });
+    text.appendChild(figures);
     // The mistakes, by kind, and the keys that went wrong most often
-    var kinds = ["wrong", "missed", "extra", "swapped"].filter(function (k) { return st.count[k]; });
-    text.appendChild(make("p", "mistakes", kinds.length ?
-      t("mistakesLine", { list: kinds.map(function (k) { return t("mistakes_" + k, { n: st.count[k] }); }).join(", ") }) :
-      t("noMistakes")));
+    var kinds = mistakeList(st.count);
+    text.appendChild(make("p", "mistakes", kinds ? t("mistakesLine", { list: kinds }) : t("noMistakes")));
     var practise = Object.keys(st.wrongKeys).sort(function (x, y) { return st.wrongKeys[y] - st.wrongKeys[x]; }).slice(0, 3);
     if (practise.length) {
       var line = make("p", "practise", t("keysToPractise") + " ");
@@ -877,15 +967,19 @@
       });
       text.appendChild(line);
     }
-    layout.appendChild(text);
-    var pic = sideImage(passed ? "passed" : "failed", "result");
-    if (pic) { var space = make("div", "result-pic"); space.appendChild(pic); layout.appendChild(space); }
-    box.appendChild(layout);
+    box.appendChild(text);
+    if (passed) {
+      var won = make("div", "goal-badge");
+      won.appendChild(EduGame.look.badge(true));
+      won.appendChild(make("span", null, t("goalReached")));
+      box.appendChild(won);
+    }
+    face(el("resultsLion"), passed ? "won" : "lost");
     // On the website (and the standalone copy), a passed lesson leads on to the next one
     var site = EduGame.site && EduGame.site();
     var next = passed && site && site.next;
     el("nextLessonBtn").hidden = !next;
-    el("retryBtn").className = next ? "" : "primary";
+    el("retryBtn").className = "eg-button" + (next ? "" : " eg-next");
     if (next) { nextLessonUrl = next; }
 
     stopPractice();   // this attempt is over
@@ -926,7 +1020,7 @@
     var shift = !!e.shiftKey, caps = !!(e.getModifierState && e.getModifierState("CapsLock"));
     var alt = altGrOn && !!((e.getModifierState && e.getModifierState("AltGraph")) || (e.ctrlKey && e.altKey));
     setShiftState(el("practiceKeyboard"), shift !== caps, shift, alt ? (shift ? "ags" : "ag") : null);
-    el("capsWarning").hidden = !caps;
+    if (caps !== capsOn) { capsOn = caps; tell(); }
   }
 
   capture.addEventListener("keydown", function (e) {
@@ -949,16 +1043,116 @@
   });
   capture.addEventListener("keyup", showShift);
 
-  // Show a reminder if the typing box loses focus; clicking the page gives it back.
-  // The hint is hidden with CSS "visibility" (class "show"), so it never moves the buttons.
+  // The message over the box says so if the typing box loses focus; clicking the page gives it back.
   function practiceVisible() { return !el("page-practice").hidden; }
   capture.addEventListener("blur", function () {
     resetDead(); composing = false; capture.value = "";
     setShiftState(el("practiceKeyboard"), false, false);
-    if (practiceVisible()) { el("focusHint").className = "show"; }
+    if (practiceVisible()) { tell(); }
   });
-  capture.addEventListener("focus", function () { el("focusHint").className = ""; });
+  capture.addEventListener("focus", function () { if (practiceVisible()) { tell(); } });
   document.addEventListener("click", function () { if (practiceVisible() && !optionsOpen()) { capture.focus(); } });
+
+  // ---------------------------------------------------------------- sizes that depend on the window and the lesson
+  // Page 3 is worked out once for a lesson, not for a sentence: one letter size, and a box as tall as its longest sentence
+  // needs. So the box and the keyboard under it never move or change size between sentences. The box has two lines (four on an
+  // upright phone); more only in a lesson whose sentences have more lines of their own (lesson 20's lists, Review #5).
+  var LINE = 1.62, PAD = 0.62, SIDE = 0.6;         // the box's line height, and the space over and beside its text (css/style.css), in letter sizes
+  function linesOf(text, perLine) {                // how many lines a sentence takes, with whole words
+    var lines = 0;
+    (text.match(/[^\u21B5]*\u21B5|[^\u21B5]+$/g) || []).forEach(function (part) {
+      var at = 0;
+      lines++;
+      (part.match(/[^ \u21E5]*[ \u21E5]?/g) || []).forEach(function (word) {
+        var long = word.length + (/[\u21B5\u21E5]/.test(word) ? 1 : 0);       // (the Tab and Enter symbols are wider)
+        if (long > perLine + 1) { lines = Infinity; }                         // (its last space may hang over the edge)
+        if (at && at + long > perLine) { lines++; at = 0; }
+        at += long;
+      });
+    });
+    return lines;
+  }
+  function setKey(kb, size) { kb.style.setProperty("--key", Math.max(12, Math.floor(size * 10) / 10) + "px"); }
+  function scale() { return parseFloat(getComputedStyle(document.documentElement).fontSize) / 16; }       // the text size (Options), or a big window
+  function rows(kb) { return kb.children.length || 5; }
+
+  function layoutPractice(room, upright, low) {
+    var box = el("sentence"), page = el("page-practice");
+    var longest = [], own = 1;
+    lesson.sentenceLists.forEach(function (list) {
+      if (!+list.count) { return; }
+      list.sentences.forEach(function (s) {
+        var plan = TT.parseChanges(s);
+        plan.stages.forEach(function (st) { longest.push(st.target); });
+        own = Math.max(own, plan.text.replace(/\u21B5$/, "").split("\u21B5").length);
+      });
+    });
+    var probe = make("span", "ch", "m");
+    probe.style.cssText = "position:absolute;visibility:hidden;font-size:100px";
+    box.appendChild(probe);
+    var letter = probe.getBoundingClientRect().width / 100 || 0.6;
+    box.removeChild(probe);
+    var lines = Math.max(upright ? 4 : 2, own);
+    var size = Math.min((upright || low ? 28 : 56) * scale(), room * (own > 2 ? 0.5 : 0.4) / (LINE * lines + PAD)), least = upright || low ? 16 : 20;
+    function fits() {
+      var perLine = Math.floor((box.clientWidth - 1 - 2 * SIDE * size) / (size * letter));
+      return longest.every(function (s) { return linesOf(s, perLine) <= lines; });
+    }
+    while (size > least && !fits()) { size -= 0.5; }
+    box.style.fontSize = size + "px";
+    box.style.height = Math.ceil(size * (LINE * lines + PAD)) + "px";
+    page.style.minHeight = Math.max(0, room) + "px";
+    var kb = el("practiceKeyboard");
+    if (!kb.hidden) {
+      var gap = parseFloat(getComputedStyle(page).rowGap) || 0;
+      var left = room - el("strip").offsetHeight - page.querySelector(".say").offsetHeight - 2 * gap - 6;
+      setKey(kb, Math.min(el("practiceDeck").clientWidth / 15 - 4, left / rows(kb) / 1.12 - 4, 58 * scale()));
+    }
+    keepInView();
+    fitMessage();
+  }
+
+  function layoutTouch() {
+    var kb = document.querySelector("#touchBody .intro-kb"), beside = document.querySelector("#touchBody .beside");
+    if (!kb || !beside.clientWidth) { return; }
+    // A row with no key showing takes no room. Without the keys at the ends, the letters are 11 keys wide, not 15
+    var whole = false;
+    [].forEach.call(kb.children, function (row) {
+      row.style.display = row.querySelector(".key:not(.off)") ? "" : "none";
+      if (row.querySelector(".key.shift:not(.off), .key.caps:not(.off)")) { whole = true; }
+    });
+    var across = whole ? 15 : 11, size = Math.min(beside.clientWidth / across - 3, 54 * scale());
+    setKey(kb, size);
+    introHolder.style.marginLeft = (beside.clientWidth - across * (size + 3)) / 2 - (whole ? 0 : 1.45 * (size + 3)) + "px";
+    drawIntroHands();
+  }
+
+  function layoutKeys(room, wide) {
+    var kb = el("keysKeyboard"), deck = el("keysDeck"), size = deck.clientWidth / 15 - 4;
+    if (wide) {                                     // as big as the window has room for under the bubble
+      setKey(kb, 12);
+      size = Math.min(size, (room - document.querySelector("#page-keys .say").offsetHeight - 18) / rows(kb) / 1.12 - 4);
+      size = Math.max(size, 26);
+    }
+    setKey(kb, Math.min(size, 58 * scale()));
+  }
+
+  function layout() {
+    var shown = currentPage(), page = el("page-" + shown);
+    if (page.hidden) { return; }
+    var width = document.documentElement.clientWidth, height = document.documentElement.clientHeight, upright = width < 600, low = height <= 480, wide = width >= 1000;
+    var top = 0;
+    for (var node = page; node; node = node.offsetParent) { top += node.offsetTop; }
+    var room = Math.floor(height - top - parseFloat(getComputedStyle(page.parentNode).paddingBottom));
+    if (shown === "practice") { if (session) { layoutPractice(room, upright, low); } return; }
+    page.style.minHeight = upright || low ? "" : Math.max(0, room) + "px";       // (in the middle of the window)
+    if (shown === "touch") { layoutTouch(); }
+    if (shown === "keys") { layoutKeys(room, wide); }
+  }
+  window.addEventListener("resize", layout);
+  if (window.ResizeObserver) { new ResizeObserver(layout).observe(document.querySelector("header.eg-header") || document.body); }   // (its pictures loaded, or a long title)
+  document.addEventListener("edugame:textsizechange", layout);
+  if (document.fonts && document.fonts.ready) { document.fonts.ready.then(layout); }
 
   // ---------------------------------------------------------------- another language (Options)
   // The Options button and panel are the Edugame Kit's (appearance, language, and the skin tone from prefs.js).

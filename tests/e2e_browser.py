@@ -103,6 +103,15 @@ def check_hands(game, page, code):
                 assert key == reach[finger], (code, finger, key)
 
 
+def check_new_keys(game, ed, code):
+    """Page 2: every new key is over a finger of the hands in the lion's bubble, and marked on the keyboard."""
+    tips = game.locator("#keysBody .new-key-hands .tip text").evaluate_all("a => a.map(t => t.textContent)")
+    new = [k for k in ed["newKeys"] if k != "space"]
+    assert len(set(tips)) >= len({k.replace("ShiftL", "Shift").replace("ShiftR", "Shift") for k in new}), (code, tips, new)
+    assert game.locator("#keysKeyboard .key.new").count() >= 1, code
+    assert game.locator("#keysKeyboard").evaluate("k => k.getBoundingClientRect().width <= k.parentElement.getBoundingClientRect().width + 1"), code
+
+
 # Reaches no lesson uses yet, drawn on lesson 1's keyboard in each of its languages: every fingertip must
 # still land on its key (Shift: the palm turns and slides; the number row: the palm lifts; the bottom row:
 # fingers slide back under their knuckles).
@@ -120,6 +129,7 @@ def check_more_reaches(game, code, shots, page):
     for n, reach in enumerate(REACHES):
         misses = game.locator(".intro-keyboard").evaluate("""(holder, [reach, home]) => {
           holder.querySelectorAll(".key.off").forEach(k => k.classList.remove("off"));
+          window.dispatchEvent(new Event("resize"));               // (rows with no key showing take no room: js/app.js)
           const key = t => holder.querySelector('.key[data-key="' + CSS.escape(t) + '"]');
           const want = {};
           Object.keys(reach).forEach(f => { if (key(reach[f])) { want[f] = reach[f]; } });   // keys this layout has
@@ -168,6 +178,19 @@ def type_text(page, text, delay=70):
     page.keyboard.type(piece, delay=delay)
 
 
+def where(game):
+    """Where the box with the sentence and the keyboard are, and how big: a lesson keeps both in one place, however long
+    its sentences are. Also checks that no word is cut in two at the end of a line, and that the whole sentence shows."""
+    found = game.locator("#sentence").evaluate("""box => {
+      const at = e => { const r = e.getBoundingClientRect(); return [r.left, r.top, r.width, r.height].map(Math.round); };
+      const cut = [...box.querySelectorAll(".word")].filter(w => new Set([...w.querySelectorAll(".ch")].map(c => Math.round(c.getBoundingClientRect().top))).size > 1);
+      return { places: [at(box), at(document.getElementById("practiceKeyboard"))], cut: cut.map(w => w.textContent), hidden: box.scrollHeight > box.clientHeight + 2 };
+    }""")
+    assert not found["cut"], found["cut"]
+    assert not found["hidden"], "part of the sentence is out of sight"
+    return json.dumps(found["places"])
+
+
 def play_stepwise(page, game, ed):
     """Plays a lesson with planned changes ({typed>fixed}: the Backspace lesson) or "fix every mistake", one key
     at a time as the page asks (#sentence's data-next: a character, or "Backspace"). In the last list it makes a
@@ -181,19 +204,18 @@ def play_stepwise(page, game, ed):
         if not nxt:
             page.wait_for_timeout(100)
             continue
-        note = game.locator("#sentence .type-note")
+        note = game.locator("#message[data-about=note]")
         if note.count():
             kind = note.inner_text().split()[0]
             if kind not in notes:
                 check_contrast(game, "the note \"%s ...\"" % kind)
             notes.add(kind)
-        if not slipped and game.locator("#strictNote").is_visible() and nxt not in ("q", "Backspace") \
-                and not game.locator("#sentence .type-note").count():
+        if not slipped and game.locator("#message[data-about=strict]").count() and nxt not in ("q", "Backspace"):
             slipped = True
             page.keyboard.type("q")                                         # a real mistake
             assert sentence.get_attribute("data-next") == "Backspace"
             assert game.locator("#sentence .ch.bad").count() == 1
-            assert "fix" in game.locator("#sentence .type-note").inner_text()
+            assert "fix" in game.locator("#message[data-about=note]").inner_text()
             check_contrast(game, "a mistake to fix")
             continue
         if nxt == "Backspace":
@@ -209,6 +231,7 @@ def play(page, game, lesson, slips=False):
     """Plays the lesson. With slips, the first sentence has two (a missed letter and a swap): each must count as
     one mistake and be marked, and the sentence must end at its last letter, with no extra key."""
     game.locator("#startBtn").click()
+    places = {where(game)}
     if slips:
         # The kit's list of keys, opened and closed again first: typing must still reach the lesson (before kit
         # 0.6.1 the closed list stayed on the page, hidden, and Lit Typing ignored the keyboard).
@@ -225,8 +248,10 @@ def play(page, game, lesson, slips=False):
             assert marks == 2, "two slips, two marks (%d)" % marks
             assert game.locator("#sentence .ok").count() == len(text) - 3, "everything else stays right"
             check_contrast(game, "Page 3 with mistakes")
+        places.add(where(game))
         page.wait_for_timeout(700)                   # the pause between sentences
     game.locator("#resultsBody .pass").wait_for()
+    assert len(places) == 1, "the box or the keyboard moved: %s" % places
     if slips:
         assert game.locator("#resultsBody .mistakes").inner_text().count("1") >= 2      # one missed, one swapped
         assert game.locator("#resultsBody .practise kbd").count() >= 1
@@ -283,7 +308,9 @@ def check(browser, base, package, lesson, shots):
             game.locator("#touchNext").click()
         if shots and code == languages(package)[0]:
             page.screenshot(path=os.path.join(shots, "%s-keys.png" % package))
-        assert game.locator("#keysBody h2").inner_text() == ed["title"], code
+        assert game.locator("#keysBody h2").inner_text() == GAME.text("reviewKeysHeading" if ed.get("review") else "newKeysHeading", code), code
+        if not ed.get("review"):
+            check_new_keys(game, ed, code)
         check_contrast(game, "%s, %s, Page 2" % (package, code))
         # planned changes ({typed>fixed}) or "fix every mistake": played key by key as the page asks
         lists = [l for l in ed.get("sentenceLists", []) if l.get("count")]
@@ -328,7 +355,7 @@ def check_options(browser, base, lesson, shots):
         page.screenshot(path=os.path.join(shots, "options.png"))
     card.locator(".eg-primary").click()
     fr = edition(lesson, "fr")
-    game.locator("#keysBody h2:has-text('%s')" % fr["title"]).wait_for()
+    game.locator("#keysBody:has-text('%s')" % fr["advice"][0].replace("'", "\\'")).wait_for()
     assert game.locator("#page-keys .key.caps").first.inner_text().strip() == "Verr. maj"       # the AZERTY keyboard
     page.locator("#reload").click()
     page.frame_locator("#game").locator("html[lang=fr]").wait_for()                   # kept with the learner
@@ -371,6 +398,11 @@ def check_site(browser, shots):
         lessons.first.wait_for()
         assert lessons.count() == len([p for p in GAME.packages() if "en" in languages(p["id"])]), lessons.count()
         assert page.locator("button.lesson.next").get_attribute("data-lesson") == "lesson-01"
+        # Each group has its review's name, and a key for each of its lessons, gold with ! once it's passed
+        groups = page.locator(".group")
+        assert groups.count() == 5 and groups.first.locator("h3").inner_text() == "Home row and first reaches"
+        assert groups.first.locator(".group-top img").count() == 5
+        assert page.locator("button[data-lesson=lesson-03] .keys i").all_inner_texts() == ["E", "I"]
         assert page.locator("#moreNote").is_hidden()
         assert page.locator("#menuGet a").first.get_attribute("href").endswith("/lit/releases/latest")
         assert "lit-standalone-" in page.locator("#menuGet").inner_text()
@@ -391,6 +423,7 @@ def check_site(browser, shots):
         assert page.locator("button.lesson.passed").count() == 1
         assert page.locator("button.lesson.next").get_attribute("data-lesson") == "lesson-02"
         assert "%" in page.locator("button.lesson.passed .best").inner_text()
+        assert "1 of 5" in page.locator(".group-top .only-heard").first.text_content()
         page.locator("button.lesson.passed").hover()
         check_contrast(page, "the menu, pointing at a passed lesson")
         if shots:
@@ -407,6 +440,7 @@ def check_site(browser, shots):
         page.wait_for_url("**/lit/fr/")
         page.locator("button.lesson").first.wait_for()
         assert page.locator("button.lesson").count() == 1 and page.locator("#moreNote").is_visible()
+        assert page.locator("button.lesson .keys i").all_inner_texts() == ["Q", "S", "D", "F"]      # the AZERTY keys
         assert "Gallium" not in page.locator("#moreNote").inner_text()     # its own lessons: never suggested
         assert page.title() == GAME.text("title", "fr")
         if shots:
@@ -416,7 +450,6 @@ def check_site(browser, shots):
         page.goto(base + "lit/en-gb/lesson-18/")
         page.locator("#touchNext").click()
         assert "on a UK keyboard" in page.locator("#keysBody").inner_text()        # the UK advice: " is Shift and 2
-        assert page.locator("#keysBody h2").inner_text() == edition("18", "en-GB")["title"]
         play(page, page, "18")
         page.goto(base + "lit/en-gb/")
         page.locator("button.lesson").first.wait_for()

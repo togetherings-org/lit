@@ -59,17 +59,21 @@ Lit Typing is a Scored Game made with Edugame Kit. Three kinds of material, each
 ```
 edugame.json               the version, languages, scoring, and the packages: one zip per lesson
 config.js                  the DEFAULT settings (pass marks, timer, pictures, skin tones ...)
-index.html  css/  js/  images/      the page frame, look, program and pictures (the same for every lesson)
+index.html  css/  js/      the page frame, the look and the program (the same for every lesson)
+images/logo/               each lesson's logo, for its first page, and the menu's (made by tools/pictures.py)
+fonts/                     the titles' letters (DejaVu Sans Bold, only the ones the game uses: edugame fonts)
 lang/<language>.json       the wording on screen in one language, and the finger and skin tone names
 keyboards/<language>.json  one physical keyboard: rows, Shift/AltGr layers, dead keys, which finger types which key
 lessons/
   01/                      LESSON 1, one edition per language:
     en.json  fr.json  es-la.json        the introduction page, keys taught, advice, practice sentences
   02/  03/  ...            the next lessons (English only so far: en.json, used by en and en-GB)
-art/                       the hand drawings (Inkscape SVGs), the source for js/hand-art.js, the wide logos, and each
-                           lesson's wide picture (art/wide/); none of it goes in the zips
+art/                       the hand drawings (Inkscape SVGs), the source for js/hand-art.js, the wide logos, each lesson's
+                           wide picture (art/wide/), the lion's faces (art/lion/), and the keys that count sentences; Edugame
+                           Kit puts the faces and the counting keys into the game's look, and the rest isn't in the zips
 tools/import_hands.py      rebuilds js/hand-art.js from art/
-tools/pictures.py          draws art/wide/ from the keys each lesson teaches (its letters are in glyphs.json)
+tools/pictures.py          draws art/wide/, images/logo/ and the counting keys, and lists the keys each lesson teaches for the
+                           menu's cards (js/lesson-keys.js), from the lessons (its letters are in glyphs.json)
 tests/                     check_lessons.js and engine_test.js (no browser needed), e2e_browser.py (plays every
                            lesson and language), contrast.js (which text is hard to read: e2e_browser.py runs it),
                            kolibri_play.py (play steps for the kit's real-Kolibri test)
@@ -89,6 +93,13 @@ bundle (`lit-en-gallium-...zip`, never in `lit-all-languages`) and its own menu 
 the menu never suggests it for the other lessons, or the other way round. Its keyboard (`keyboards/en-gallium.json`) is drawn split, with the keys in straight columns: the
 Colstag letters from [Gallium](https://github.com/GalileoBlues/Gallium), and the other keys where a US keyboard has
 them. Its lessons have no Page 1 (Gallium learners can already touch type), so they start at the new keys.
+
+**The look** is Edugame Kit's bold look, in Lit Typing's colours: `"look"` in `edugame.json` has the colours for both
+themes, the title font, the lion's faces, the badge, and the keys that count sentences and lessons (the kit's
+docs/LOOK.md). `css/style.css` has what only Lit Typing needs: the typing, the keyboard, the hands, and where things go.
+Every page has the lion on the left and what it says in a bubble beside it. `layout()` in `js/app.js` sizes the letters and
+the keyboard to fill the window: the box for the sentence is always tall enough for the lesson's longest sentence, so
+nothing moves while typing.
 
 **Every page of a lesson is the lesson's own**, in each edition: Page 1 (`intro`: a title, paragraphs and a picture, for
 anything that doesn't fit on Page 2, like lesson 1's "what is touch typing?" or lesson 3's "leaving the home row";
@@ -131,7 +142,7 @@ zip):
 
 ```
 faya.games/lit/                  the menu in the visitor's language (the last one chosen, or the browser's)
-faya.games/lit/en/               the menu in English: every lesson as one button
+faya.games/lit/en/               the menu in English: every lesson as one card, in groups that each end with a review
 faya.games/lit/en/lesson-03/     lesson 3, English, US keyboard (en-gb: UK keyboard; fr; es-la)
 faya.games/lit/play/lesson-03/   an old address: goes to the new one
 ```
@@ -157,8 +168,7 @@ merge it when **Checks passed** passes, after reading the release's **What games
 2. In each edition change `id` (`en-02` ... the lesson's scoreboard and the learner's best result are kept under it:
    never change it later), `title`, `intro` (or leave it out to start at the new keys), `knownKeys` (keys taught
    in earlier lessons), `newKeys`, `advice` and the practice sentences.
-   - `intro`: `title`, `paragraphs`, and `picture`: `"hands"` (the default: config.js's side picture, and the hands
-     over the lesson's own keyboard), `"none"`, or a picture file in `images/` (with `pictureAlt`, saying what it
+   - `intro`: `title`, `paragraphs`, and `picture`: `"hands"` (the default: the hands over the lesson's own keyboard), `"none"`, or a picture file in `images/` (with `pictureAlt`, saying what it
      shows). Lessons written before it was called `intro` call it `touchTyping`, which still works.
    - With `"hands"`: `reach` sends fingers to the keys the lesson teaches, like `{"lm": "e", "rm": "i"}` (finger ids:
      `lp lr lm li` left little, ring, middle, index; `rp rr rm ri` right). Other fingers rest on their home keys.
@@ -179,7 +189,7 @@ merge it when **Checks passed** passes, after reading the release's **What games
      review takes a whole row under the lessons it covers.
    - `{typed>fixed}` in a sentence is a planned change, for the Backspace lesson (14): the learner types the first
      word, deletes back to what the two words share, and types the rest. Only the sentence up to the next change
-     shows, with a note above it saying what to do. With `"allowBackspace": true` in the lesson and an accuracy pass
+     shows, with a note over the box saying what to do. With `"allowBackspace": true` in the lesson and an accuracy pass
      mark of 100, every mistake must be fixed before the sentence ends; with `"fixAll": true` on a sentence list,
      only in that part (Review #4's "Fix it"). Lessons from 15 on set `"allowBackspace": true`: fixing is optional,
      and a fixed mistake doesn't count.
@@ -194,7 +204,9 @@ merge it when **Checks passed** passes, after reading the release's **What games
    `config.lesson`), with its title and description in each `lang/<language>.json` (`package.lesson_02` ...), and
    its scoreboards to `scoring.boards.names` (`"en-02": "board.en_02"` ...). Settings that differ for this lesson go in
    its package's `config.settings`, like `{"thresholds": {"accuracy": 95, "wpm": 12}}`.
-4. Run `python3 tools/pictures.py` for its wide picture, and add `"icon_wide": "art/wide/lesson-02.svg"` to its package.
+4. Run `python3 tools/pictures.py` for its wide picture and its logo, and add `"icon_wide": "art/wide/lesson-02.svg"` and,
+   in `files`, `"images/logo/lesson-02.svg"` to its package. An edition that teaches other keys (French lesson 1: Q S D F)
+   has a logo of its own: `"logo": "lesson-01-fr"` in its lesson file, and that file in the package's `files` too.
 5. Run `node tests/check_lessons.js`: it warns about any sentence using a key that has not been taught, and about
    keys without a finger. Then `edugame preview . --package lesson-02`.
 
@@ -259,7 +271,14 @@ edugame kolibri-test .             plays every lesson in a throwaway real Kolibr
   for Lit's folder in the Faya Games channel on Kolibri, and works in every language. `art/lit-wide-typing.svg` has a bar
   that says "Typing" under the keys, so it's for English only; nothing uses it yet. The letters are outlines, so they
   need no font. The game's own icon is `icon.svg`.
-* The picture beside the text (`images/lion-placeholder.png`) is a placeholder; the file names are set in `config.js` (`images`).
+* The lion (`art/lion/`): five faces, `smiling`, `surprised`, `excited`, `confused`, and `winking`. They're all the same size
+  and in the same place, so one can be swapped for another. `"look": {"mascot": ...}` in `edugame.json` says which face
+  goes with what (waiting, right, wrong, won ...). The smiling face was made with Google's Gemini
+  for Lit Typing, then redrawn as shapes; the other faces were made from it.
+* The titles' font (`fonts/title.woff2`) has only the letters that the game's titles use. After adding a language or a title
+  with a new letter, run `edugame fonts . --title DejaVuSans-Bold.ttf --family "Lit title"` (`edugame fonts . --check` says
+  when one is missing). Its licence is beside it.
+* Computer or Phone (`phoneVersion` in `config.js`) is a choice for the first page, off until there's a phone version.
 * The AltGr layers of the UK and Latin American keyboards are not yet checked against the manufacturers' charts.
 
 ## Licence
